@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Duck Merge - Telegram Mini App</title>
+  <!-- اسکریپت رسمی مینی‌اپ تلگرام -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- اسکریپت شبکه تبلیغاتی AdsGram (در زمان انتشار فعال کنید) -->
+  <!-- <script src="https://sad.adsgram.ai/js/sad.min.js"></script> -->
+  <style>
+    :root {
+      --bg-dark: #0f111a;
+      --card-bg: #1a1d2d;
+      --card-border: #2a2f45;
+      --gold: #f5b700;
+      --gold-dark: #c98f00;
+      --blue: #2ea6ff;
+      --green: #00c875;
+      --red: #ff4757;
+      --text-main: #ffffff;
+      --text-muted: #9aa0b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 80px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* هدر و آمار بالا */
+    .header {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #ff7b00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #000;
+      font-size: 16px;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .user-rank {
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .balance-box {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .coin-amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .income-rate {
+      font-size: 11px;
+      color: var(--green);
+    }
+
+    /* نوار انرژی */
+    .energy-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .energy-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .energy-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #0b0d14;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #00c875, #2ea6ff);
+      transition: width 0.25s ease;
+    }
+
+    /* تب‌ها */
+    .section {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section.active {
+      display: flex;
+    }
+
+    /* صفحه بازی Merge 4x3 */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #141724;
+      padding: 10px;
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
+    }
+
+    .slot {
+      aspect-ratio: 1 / 1;
+      background: var(--card-bg);
+      border: 2px dashed #2d334d;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: #3a4163;
+      background: linear-gradient(180deg, #21263b 0%, #171a29 100%);
+    }
+
+    .slot.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(245, 183, 0, 0.45);
+      transform: scale(1.04);
+    }
+
+    .slot.legendary {
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(245, 183, 0, 0.4);
+    }
+
+    .item-emoji {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .item-lvl {
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 1px 5px;
+      border-radius: 6px;
+      color: var(--gold);
+    }
+
+    /* دکمه‌های اصلی */
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffd026 0%, #f5a600 100%);
+      color: #141100;
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+
+    .btn-ad {
+      background: linear-gradient(135deg, #2ea6ff, #0077ff);
+      color: #fff;
+      box-shadow: 0 4px 0 #0051b3;
+    }
+
+    .btn-sell {
+      background: #252a40;
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      padding: 9px;
+    }
+
+    .btn-sell.ready {
+      background: rgba(255, 71, 87, 0.15);
+      color: #ff6b81;
+      border-color: var(--red);
+    }
+
+    /* کارت‌های ماموریت و فروشگاه */
+    .list-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .list-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mini-btn {
+      background: var(--green);
+      color: #041d11;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-btn.done {
+      background: #2b314a;
+      color: var(--text-muted);
+    }
+
+    .ref-box {
+      background: #121521;
+      border: 1px dashed var(--blue);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      color: var(--blue);
+      direction: ltr;
+      text-align: center;
+      word-break: break-all;
+      margin-top: 6px;
+    }
+
+    /* نوار ناوبری پایین */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: #181b2c;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px;
+      gap: 6px;
+      z-index: 50;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 4px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-item.active {
+      background: #262b45;
+      color: var(--gold);
+    }
+
+    /* مودال تبلیغ شبیه‌سازی‌شده */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #242942;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">پیام</div>
+
+  <div class="app-container">
+    <!-- هدر کاربر و موجودی -->
+    <div class="header">
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">U</div>
+        <div>
+          <div class="user-name" id="userName">بازیکن مهمان</div>
+          <div class="user-rank" id="highestTitle">سطح ۱: تخم طلایی</div>
+        </div>
+      </div>
+      <div class="balance-box">
+        <div class="coin-amount">🪙 <span id="coins">0</span></div>
+        <div class="income-rate">+<span id="incomePerSec">0</span> / sec</div>
+      </div>
+    </div>
+
+    <!-- نوار انرژی -->
+    <div class="energy-card">
+      <div class="energy-top">
+        <span>⚡ انرژی ساخت آیتم</span>
+        <span><strong id="energy">20</strong> / <span id="maxEnergy">20</span></span>
+      </div>
+      <div class="energy-bar-bg">
+        <div class="energy-bar-fill" id="energyBar"></div>
+      </div>
+    </div>
+
+    <!-- تب ۱: صفحه بازی -->
+    <div id="tab-game" class="section active">
+      <div class="board" id="board"></div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" id="spawnBtn" onclick="spawnItem()">
+          🥚 ساخت آیتم (-2 ⚡)
+        </button>
+        <button class="btn btn-ad" id="watchAdBtn" onclick="triggerRewardedAd()">
+          🎬 تبلیغ (+10 ⚡)
+        </button>
+      </div>
+
+      <button class="btn btn-sell" id="sellBtn" onclick="sellSelectedItem()">
+        برای فروش یا ادغام، روی یک آیتم بزنید (دو آیتم هم‌سطح را ادغام کنید)
+      </button>
+    </div>
+
+    <!-- تب ۲: ماموریت‌ها و دعوت دوستان -->
+    <div id="tab-tasks" class="section">
+      <div class="list-card" style="flex-direction: column; align-items: stretch;">
+        <div>
+          <div class="list-title">👥 دعوت از دوستان (+500 سکه)</div>
+          <div class="list-desc">با ارسال لینک اختصاصی خود، به ازای هر دوست پاداش بگیرید:</div>
+          <div class="ref-box" id="refLink">https://t.me/YourBot?start=ref_guest</div>
+        </div>
+        <button class="mini-btn" style="margin-top: 8px; width: 100%;" onclick="copyRefLink()">
+          کپی لینک دعوت
+        </button>
+      </div>
+
+      <div class="list-card">
+        <div>
+          <div class="list-title">📅 پاداش ورود روزانه</div>
+          <div class="list-desc">+250 سکه رایگان برای سر زدن امروز</div>
+        </div>
+        <button class="mini-btn" id="taskDailyBtn" onclick="claimTask('daily', 250)">دریافت</button>
+      </div>
+
+      <div class="list-card">
+        <div>
+          <div class="list-title">📢 عضویت در کانال رسمی</div>
+          <div class="list-desc">+400 سکه پس از بررسی عضویت</div>
+        </div>
+        <button class="mini-btn" id="taskChannelBtn" onclick="claimTask('channel', 400)">انجام</button>
+      </div>
+
+      <div class="list-card">
+        <div>
+          <div class="list-title">🎬 تماشای ۳ تبلیغ امروز (<span id="adsWatchedCount">0</span>/3)</div>
+          <div class="list-desc">+600 سکه جایزه ویژه تبلیغات</div>
+        </div>
+        <button class="mini-btn" id="taskAdsBtn" onclick="claimAdsTask()">بررسی</button>
+      </div>
+    </div>
+
+    <!-- تب ۳: ارتقا و فروشگاه -->
+    <div id="tab-shop" class="section">
+      <div class="list-card">
+        <div>
+          <div class="list-title">🔋 افزایش سقف انرژی (سطح <span id="upgEnergyLvl">1</span>)</div>
+          <div class="list-desc">+5 ظرفیت کل انرژی</div>
+        </div>
+        <button class="mini-btn" id="upgEnergyBtn" onclick="buyUpgrade('energy')">300 🪙</button>
+      </div>
+
+      <div class="list-card">
+        <div>
+          <div class="list-title">⚡ شارژ سریع‌تر انرژی (سطح <span id="upgRegenLvl">1</span>)</div>
+          <div class="list-desc">کاهش زمان بازیابی هر واحد انرژی</div>
+        </div>
+        <button class="mini-btn" id="upgRegenBtn" onclick="buyUpgrade('regen')">500 🪙</button>
+      </div>
+
+      <div class="list-card">
+        <div>
+          <div class="list-title">🐣 ارتقای سطح تخم اولیه (سطح <span id="upgSpawnLvl">1</span>)</div>
+          <div class="list-desc">ساخت مستقیم آیتم‌های سطح بالاتر</div>
+        </div>
+        <button class="mini-btn" id="upgSpawnBtn" onclick="buyUpgrade('spawn')">1200 🪙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ناوبری پایین -->
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('game', this)">
+      <span>🎮</span>
+      <span>بازی Merge</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('tasks', this)">
+      <span>🎯</span>
+      <span>ماموریت و دعوت</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('shop', this)">
+      <span>🚀</span>
+      <span>ارتقاها</span>
+    </button>
+  </div>
+
+  <!-- مودال نمایش تبلیغ آزمایشی -->
+  <div class="modal-overlay" id="adModal">
+    <div class="modal-box">
+      <div style="font-size: 12px; color: var(--blue); margin-bottom: 6px;">ADSGRAM REWARDED AD (DEMO)</div>
+      <h3 style="margin-bottom: 10px;">در حال پخش تبلیغ اسپانسر...</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+        در نسخه نهایی، اینجا تبلیغ ویدیویی واقعی AdsGram نمایش داده می‌شود.
+      </p>
+      <div style="font-size: 28px; font-weight: 800; color: var(--gold); margin-bottom: 14px;" id="adCountdown">5</div>
+      <button class="btn btn-primary" style="width: 100%;" id="claimAdRewardBtn" disabled onclick="finishDemoAd()">
+        لطفاً صبر کنید...
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // تنظیمات آیتم‌های بازی (از سطح 1 تا 8)
+    const ITEMS = [
+      null,
+      { name: "تخم طلایی", emoji: "🥚", income: 1, sell: 15 },
+      { name: "جوجه کنجکاو", emoji: "🐣", income: 3, sell: 40 },
+      { name: "اردک مبارز", emoji: "🦆", income: 8, sell: 100 },
+      { name: "اردک عینکی", emoji: "🕶️", income: 20, sell: 250 },
+      { name: "اردک ثروتمند", emoji: "🎩", income: 50, sell: 600 },
+      { name: "فرمانده اردک‌ها", emoji: "⚔️", income: 130, sell: 1500 },
+      { name: "شاهزاده طلایی", emoji: "🤴", income: 320, sell: 3800 },
+      { name: "پادشاه افسانه‌ای", emoji: "👑", income: 850, sell: 10000 }
+    ];
+
+    const MAX_DAILY_ADS = 12;
+    const BOARD_SIZE = 12; // شبکه 4x3
+
+    // وضعیت بازی (ذخیره موقت در مرورگر برای MVP - در نسخه نهایی باید به بک‌اند متصل شود)
+    let state = JSON.parse(localStorage.getItem("duck_merge_mvp_v1")) || {
+      coins: 100,
+      energy: 20,
+      maxEnergy: 20,
+      regenSeconds: 6,
+      spawnLevel: 1,
+      board: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      highestLevel: 1,
+      adsToday: 0,
+      tasks: { daily: false, channel: false, ads3: false },
+      upgrades: { energy: 1, regen: 1, spawn: 1 }
+    };
+
+    let selectedSlot = null;
+    let regenCounter = 0;
+    let tgUser = { id: "guest", first_name: "بازیکن مهمان" };
+
+    // اتصال به Telegram WebApp API
+    if (window.Telegram && window.Telegram.WebApp) {
+      const tg = window.Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        tgUser = tg.initDataUnsafe.user;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("duck_merge_mvp_v1", JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function getIncomePerSec() {
+      return state.board.reduce((sum, lvl) => sum + (lvl > 0 ? ITEMS[lvl].income : 0), 0);
+    }
+
+    function renderBoard() {
+      const boardEl = document.getElementById("board");
+      boardEl.innerHTML = "";
+
+      state.board.forEach((lvl, idx) => {
+        const slot = document.createElement("div");
+        slot.className = "slot" + (lvl > 0 ? " filled" : "") + (selectedSlot === idx ? " selected" : "") + (lvl >= 7 ? " legendary" : "");
+        slot.onclick = () => handleSlotClick(idx);
+
+        if (lvl > 0) {
+          slot.innerHTML = `
+            <div class="item-emoji">${ITEMS[lvl].emoji}</div>
+            <div class="item-lvl">Lv.${lvl}</div>
+          `;
+        }
+        boardEl.appendChild(slot);
+      });
+
+      const sellBtn = document.getElementById("sellBtn");
+      if (selectedSlot !== null && state.board[selectedSlot] > 0) {
+        const item = ITEMS[state.board[selectedSlot]];
+        sellBtn.classList.add("ready");
+        sellBtn.textContent = `🗑️ فروش ${item.name} (+${item.sell} سکه)`;
+      } else {
+        sellBtn.classList.remove("ready");
+        sellBtn.textContent = "دو آیتم هم‌سطح را برای ارتقا روی هم بزنید";
+      }
+    }
+
+    function renderUI() {
+      document.getElementById("userName").textContent = tgUser.first_name || "بازیکن";
+      document.getElementById("userAvatar").textContent = (tgUser.first_name || "U")[0].toUpperCase();
+      document.getElementById("refLink").textContent = `https://t.me/YourBot?start=ref_${tgUser.id}`;
+
+      document.getElementById("coins").textContent = Math.floor(state.coins).toLocaleString("en-US");
+      document.getElementById("incomePerSec").textContent = getIncomePerSec();
+      document.getElementById("highestTitle").textContent = `بالاترین سطح: ${ITEMS[state.highestLevel].name}`;
+
+      document.getElementById("energy").textContent = state.energy;
+      document.getElementById("maxEnergy").textContent = state.maxEnergy;
+      document.getElementById("energyBar").style.width = `${Math.min(100, (state.energy / state.maxEnergy) * 100)}%`;
+
+      document.getElementById("watchAdBtn").textContent = `🎬 تبلیغ (${MAX_DAILY_ADS - state.adsToday}/${MAX_DAILY_ADS})`;
+      document.getElementById("adsWatchedCount").textContent = Math.min(3, state.adsToday);
+
+      // وضعیت دکمه‌های ماموریت
+      if (state.tasks.daily) {
+        const b = document.getElementById("taskDailyBtn");
+        b.textContent = "دریافت شد";
+        b.classList.add("done");
+      }
+      if (state.tasks.channel) {
+        const b = document.getElementById("taskChannelBtn");
+        b.textContent = "تایید شد";
+        b.classList.add("done");
+      }
+      if (state.tasks.ads3) {
+        const b = document.getElementById("taskAdsBtn");
+        b.textContent = "دریافت شد";
+        b.classList.add("done");
+      }
+
+      // وضعیت ارتقاها
+      document.getElementById("upgEnergyLvl").textContent = state.upgrades.energy;
+      document.getElementById("upgEnergyBtn").textContent = `${state.upgrades.energy * 300} 🪙`;
+
+      document.getElementById("upgRegenLvl").textContent = state.upgrades.regen;
+      document.getElementById("upgRegenBtn").textContent = `${state.upgrades.regen * 500} 🪙`;
+
+      document.getElementById("upgSpawnLvl").textContent = state.upgrades.spawn;
+      document.getElementById("upgSpawnBtn").textContent = `${state.upgrades.spawn * 1200} 🪙`;
+
+      renderBoard();
+    }
+
+    function spawnItem() {
+      if (state.energy < 2) {
+        showToast("انرژی کافی نیست! تبلیغ ببینید یا کمی صبر کنید.");
+        return;
+      }
+      const emptyIdx = state.board.findIndex(v => v === 0);
+      if (emptyIdx === -1) {
+        showToast("زمین بازی پر است! آیتم‌ها را ادغام کنید.");
+        return;
+      }
+      state.energy -= 2;
+      state.board[emptyIdx] = state.spawnLevel;
+      if (state.spawnLevel > state.highestLevel) state.highestLevel = state.spawnLevel;
+      saveState();
+      renderUI();
+    }
+
+    function handleSlotClick(idx) {
+      const clickedLvl = state.board[idx];
+
+      if (selectedSlot === null) {
+        if (clickedLvl > 0) {
+          selectedSlot = idx;
+          renderBoard();
+        }
+        return;
+      }
+
+      if (selectedSlot === idx) {
+        selectedSlot = null;
+        renderBoard();
+        return;
+      }
+
+      const sourceLvl = state.board[selectedSlot];
+
+      // اگر خانه مقصد خالی بود -> جابه‌جایی
+      if (clickedLvl === 0) {
+        state.board[idx] = sourceLvl;
+        state.board[selectedSlot] = 0;
+        selectedSlot = null;
+        saveState();
+        renderUI();
+        return;
+      }
+
+      // اگر هم‌سطح بودند -> ادغام (Merge)
+      if (clickedLvl === sourceLvl && sourceLvl < ITEMS.length - 1) {
+        const nextLvl = sourceLvl + 1;
+        state.board[idx] = nextLvl;
+        state.board[selectedSlot] = 0;
+        selectedSlot = null;
+        state.coins += nextLvl * 15;
+        if (nextLvl > state.highestLevel) {
+          state.highestLevel = nextLvl;
+          showToast(`🎉 تبریک! ${ITEMS[nextLvl].name} آزاد شد!`);
+        }
+        saveState();
+        renderUI();
+        return;
+      }
+
+      // در غیر این صورت انتخاب آیتم جدید
+      selectedSlot = idx;
+      renderBoard();
+    }
+
+    function sellSelectedItem() {
+      if (selectedSlot === null || state.board[selectedSlot] === 0) return;
+      const lvl = state.board[selectedSlot];
+      const price = ITEMS[lvl].sell;
+      state.coins += price;
+      state.board[selectedSlot] = 0;
+      selectedSlot = null;
+      showToast(`+${price} سکه از فروش دریافت شد`);
+      saveState();
+      renderUI();
+    }
+
+    // تبلیغات جایزه‌دار (AdsGram)
+    function triggerRewardedAd() {
+      if (state.adsToday >= MAX_DAILY_ADS) {
+        showToast("سقف تبلیغات امروز تمام شده است.");
+        return;
+      }
+
+      // در نسخه واقعی، کد AdsGram را اینجا فعال کنید:
+      // const AdController = window.Adsgram.init({ blockId: "YOUR_ADSGRAM_BLOCK_ID" });
+      // AdController.show().then(() => { grantAdReward(); }).catch(() => { showToast("تبلیغ کامل دیده نشد"); });
+
+      // شبیه‌ساز تبلیغ برای تست MVP:
+      const modal = document.getElementById("adModal");
+      const countEl = document.getElementById("adCountdown");
+      const claimBtn = document.getElementById("claimAdRewardBtn");
+      modal.classList.add("show");
+      claimBtn.disabled = true;
+      claimBtn.textContent = "لطفاً صبر کنید...";
+
+      let sec = 5;
+      countEl.textContent = sec;
+      const timer = setInterval(() => {
+        sec--;
+        countEl.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(timer);
+          claimBtn.disabled = false;
+          claimBtn.textContent = "دریافت +10 انرژی و +100 سکه";
+        }
+      }, 1000);
+    }
+
+    function finishDemoAd() {
+      document.getElementById("adModal").classList.remove("show");
+      grantAdReward();
+    }
+
+    function grantAdReward() {
+      state.adsToday += 1;
+      state.energy = Math.min(state.maxEnergy, state.energy + 10);
+      state.coins += 100;
+      showToast("⚡ +10 انرژی و +100 سکه اضافه شد!");
+      saveState();
+      renderUI();
+    }
+
+    // ماموریت‌ها
+    function claimTask(key, reward) {
+      if (state.tasks[key]) return;
+      state.tasks[key] = true;
+      state.coins += reward;
+      showToast(`+${reward} سکه پاداش ماموریت دریافت شد!`);
+      saveState();
+      renderUI();
+    }
+
+    function claimAdsTask() {
+      if (state.tasks.ads3) return;
+      if (state.adsToday < 3) {
+        showToast(`هنوز ${3 - state.adsToday} تبلیغ دیگر باید ببینید.`);
+        return;
+      }
+      state.tasks.ads3 = true;
+      state.coins += 600;
+      showToast("+600 سکه پاداش تماشای ۳ تبلیغ!");
+      saveState();
+      renderUI();
+    }
+
+    function copyRefLink() {
+      const link = document.getElementById("refLink").textContent;
+      navigator.clipboard.writeText(link).then(() => {
+        showToast("لینک دعوت کپی شد!");
+      });
+    }
+
+    // ارتقاها
+    function buyUpgrade(type) {
+      if (type === "energy") {
+        const cost = state.upgrades.energy * 300;
+        if (state.coins < cost) return showToast("سکه کافی نیست!");
+        state.coins -= cost;
+        state.upgrades.energy += 1;
+        state.maxEnergy += 5;
+        state.energy = state.maxEnergy;
+      } else if (type === "regen") {
+        const cost = state.upgrades.regen * 500;
+        if (state.coins < cost) return showToast("سکه کافی نیست!");
+        if (state.regenSeconds <= 2) return showToast("حداکثر سرعت بازیابی!");
+        state.coins -= cost;
+        state.upgrades.regen += 1;
+        state.regenSeconds -= 1;
+      } else if (type === "spawn") {
+        const cost = state.upgrades.spawn * 1200;
+        if (state.coins < cost) return showToast("سکه کافی نیست!");
+        if (state.spawnLevel >= 4) return showToast("حداکثر سطح تخم اولیه!");
+        state.coins -= cost;
+        state.upgrades.spawn += 1;
+        state.spawnLevel += 1;
+      }
+      showToast("ارتقا با موفقیت انجام شد!");
+      saveState();
+      renderUI();
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    // حلقه تولید سکه و شارژ انرژی در هر ثانیه
+    setInterval(() => {
+      const inc = getIncomePerSec();
+      if (inc > 0) {
+        state.coins += inc;
+      }
+      if (state.energy < state.maxEnergy) {
+        regenCounter++;
+        if (regenCounter >= state.regenSeconds) {
+          state.energy++;
+          regenCounter = 0;
+        }
+      }
+      saveState();
+      renderUI();
+    }, 1000);
+
+    renderUI();
+  </script>
+</body>
+</html>
