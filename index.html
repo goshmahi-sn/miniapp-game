@@ -3,898 +3,775 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Duck Merge - Telegram Mini App</title>
-  <!-- اسکریپت رسمی مینی‌اپ تلگرام -->
+  <title>Merge Economy Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- اسکریپت شبکه تبلیغاتی AdsGram (در زمان انتشار فعال کنید) -->
-  <!-- <script src="https://sad.adsgram.ai/js/sad.min.js"></script> -->
   <style>
     :root {
-      --bg-dark: #0f111a;
-      --card-bg: #1a1d2d;
-      --card-border: #2a2f45;
-      --gold: #f5b700;
-      --gold-dark: #c98f00;
-      --blue: #2ea6ff;
-      --green: #00c875;
-      --red: #ff4757;
-      --text-main: #ffffff;
-      --text-muted: #9aa0b8;
+      --bg: #0f131a;
+      --card: #181f2c;
+      --card-2: #20293a;
+      --accent: #f5b942;
+      --accent-2: #38bdf8;
+      --locked: #a855f7;
+      --ok: #22c55e;
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px 14px 80px;
-      overflow-x: hidden;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Vazirmatn", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
     }
 
-    .app-container {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* هدر و آمار بالا */
-    .header {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 19, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
-    .user-info {
-      display: flex;
-      align-items: center;
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      margin-bottom: 8px;
     }
 
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), #ff7b00);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      color: #000;
-      font-size: 16px;
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
     }
 
-    .user-name {
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-val {
       font-size: 14px;
       font-weight: 700;
+      margin-top: 2px;
     }
 
-    .user-rank {
-      font-size: 11px;
-      color: var(--gold);
-    }
-
-    .balance-box {
-      text-align: left;
-      direction: ltr;
-    }
-
-    .coin-amount {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .income-rate {
-      font-size: 11px;
-      color: var(--green);
-    }
-
-    /* نوار انرژی */
-    .energy-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 10px 14px;
-    }
-
-    .energy-top {
+    .sub-stats {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 12px;
-      margin-bottom: 6px;
-      color: var(--text-muted);
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .energy-bar-bg {
-      width: 100%;
-      height: 10px;
-      background: #0b0d14;
-      border-radius: 99px;
-      overflow: hidden;
+    .container {
+      padding: 14px;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
-    .energy-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #00c875, #2ea6ff);
-      transition: width 0.25s ease;
-    }
-
-    /* تب‌ها */
     .section {
       display: none;
-      flex-direction: column;
-      gap: 12px;
     }
 
     .section.active {
-      display: flex;
+      display: block;
     }
 
-    /* صفحه بازی Merge 4x3 */
-    .board {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      background: #141724;
-      padding: 10px;
-      border-radius: 18px;
-      border: 1px solid var(--card-border);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
     }
 
-    .slot {
-      aspect-ratio: 1 / 1;
-      background: var(--card-bg);
-      border: 2px dashed #2d334d;
+    .cell {
+      aspect-ratio: 1;
       border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.2s, box-shadow 0.2s;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .slot.filled {
-      border-style: solid;
-      border-color: #3a4163;
-      background: linear-gradient(180deg, #21263b 0%, #171a29 100%);
+    .cell.selected {
+      border-color: var(--accent);
+      transform: scale(0.97);
+      box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.25);
     }
 
-    .slot.selected {
-      border-color: var(--gold);
-      box-shadow: 0 0 14px rgba(245, 183, 0, 0.45);
-      transform: scale(1.04);
-    }
-
-    .slot.legendary {
-      border-color: var(--gold);
-      box-shadow: 0 0 16px rgba(245, 183, 0, 0.4);
-    }
-
-    .item-emoji {
-      font-size: 30px;
-      line-height: 1;
+    .cell.locked-slot {
+      background: repeating-linear-gradient(
+        -45deg,
+        #151a24,
+        #151a24 8px,
+        #1b2230 8px,
+        #1b2230 16px
+      );
+      border-style: dashed;
     }
 
     .item-lvl {
-      position: absolute;
-      bottom: 4px;
-      right: 6px;
-      font-size: 10px;
+      font-size: 11px;
+      color: var(--accent);
       font-weight: 700;
-      background: rgba(0, 0, 0, 0.55);
-      padding: 1px 5px;
-      border-radius: 6px;
-      color: var(--gold);
     }
 
-    /* دکمه‌های اصلی */
-    .actions-row {
+    .item-icon {
+      font-size: 26px;
+      margin: 2px 0;
+    }
+
+    .item-rate {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .actions {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .btn {
+    button {
       border: none;
-      border-radius: 14px;
-      padding: 13px 12px;
-      font-size: 14px;
-      font-weight: 800;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s, opacity 0.2s;
+      color: var(--text);
+      background: var(--card-2);
+      border: 1px solid var(--border);
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    button.primary {
+      background: var(--accent);
+      color: #111;
+      border: none;
     }
 
-    .btn:disabled {
-      opacity: 0.5;
+    button.ad-btn {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      border: none;
+    }
+
+    button:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: linear-gradient(180deg, #ffd026 0%, #f5a600 100%);
-      color: #141100;
-      box-shadow: 0 4px 0 var(--gold-dark);
-    }
-
-    .btn-ad {
-      background: linear-gradient(135deg, #2ea6ff, #0077ff);
-      color: #fff;
-      box-shadow: 0 4px 0 #0051b3;
-    }
-
-    .btn-sell {
-      background: #252a40;
-      color: var(--text-muted);
-      border: 1px solid var(--card-border);
-      font-size: 12px;
-      padding: 9px;
-    }
-
-    .btn-sell.ready {
-      background: rgba(255, 71, 87, 0.15);
-      color: #ff6b81;
-      border-color: var(--red);
-    }
-
-    /* کارت‌های ماموریت و فروشگاه */
-    .list-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .list-title {
+    .card-title {
       font-size: 14px;
       font-weight: 700;
-      margin-bottom: 3px;
     }
 
-    .list-desc {
+    .card-desc {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
     }
 
-    .mini-btn {
-      background: var(--green);
-      color: #041d11;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent);
       white-space: nowrap;
     }
 
-    .mini-btn.done {
-      background: #2b314a;
-      color: var(--text-muted);
-    }
-
-    .ref-box {
-      background: #121521;
-      border: 1px dashed var(--blue);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 12px;
-      color: var(--blue);
-      direction: ltr;
-      text-align: center;
-      word-break: break-all;
-      margin-top: 6px;
-    }
-
-    /* نوار ناوبری پایین */
     .bottom-nav {
       position: fixed;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 440px;
-      background: #181b2c;
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 6px;
-      gap: 6px;
-      z-index: 50;
+      padding: 6px 8px;
+      z-index: 20;
     }
 
-    .nav-item {
+    .nav-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      padding: 8px 4px;
-      border-radius: 12px;
+      padding: 6px;
       font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+      color: var(--muted);
     }
 
-    .nav-item.active {
-      background: #262b45;
-      color: var(--gold);
-    }
-
-    /* مودال تبلیغ شبیه‌سازی‌شده */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--card-bg);
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 20px;
-      width: 100%;
-      max-width: 340px;
-      text-align: center;
+    .nav-btn.active {
+      color: var(--accent);
     }
 
     .toast {
       position: fixed;
-      top: 16px;
+      top: 76px;
       left: 50%;
       transform: translateX(-50%);
-      background: #242942;
+      background: #1e293b;
       color: #fff;
-      border: 1px solid var(--gold);
-      padding: 8px 16px;
-      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: 10px;
       font-size: 12px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
+      z-index: 50;
+      display: none;
+      max-width: 90%;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast">پیام</div>
-
-  <div class="app-container">
-    <!-- هدر کاربر و موجودی -->
-    <div class="header">
-      <div class="user-info">
-        <div class="avatar" id="userAvatar">U</div>
-        <div>
-          <div class="user-name" id="userName">بازیکن مهمان</div>
-          <div class="user-rank" id="highestTitle">سطح ۱: تخم طلایی</div>
-        </div>
+  <div class="topbar">
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">سکه آزاد</div>
+        <div class="stat-val" id="ui-coins">0</div>
       </div>
-      <div class="balance-box">
-        <div class="coin-amount">🪙 <span id="coins">0</span></div>
-        <div class="income-rate">+<span id="incomePerSec">0</span> / sec</div>
+      <div class="stat-box">
+        <div class="stat-label">سکه قفل‌شده 🔒</div>
+        <div class="stat-val" id="ui-locked" style="color:#c084fc">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">مدال فصل 🏅</div>
+        <div class="stat-val" id="ui-medals" style="color:#4ade80">0</div>
       </div>
     </div>
-
-    <!-- نوار انرژی -->
-    <div class="energy-card">
-      <div class="energy-top">
-        <span>⚡ انرژی ساخت آیتم</span>
-        <span><strong id="energy">20</strong> / <span id="maxEnergy">20</span></span>
-      </div>
-      <div class="energy-bar-bg">
-        <div class="energy-bar-fill" id="energyBar"></div>
-      </div>
-    </div>
-
-    <!-- تب ۱: صفحه بازی -->
-    <div id="tab-game" class="section active">
-      <div class="board" id="board"></div>
-
-      <div class="actions-row">
-        <button class="btn btn-primary" id="spawnBtn" onclick="spawnItem()">
-          🥚 ساخت آیتم (-2 ⚡)
-        </button>
-        <button class="btn btn-ad" id="watchAdBtn" onclick="triggerRewardedAd()">
-          🎬 تبلیغ (+10 ⚡)
-        </button>
-      </div>
-
-      <button class="btn btn-sell" id="sellBtn" onclick="sellSelectedItem()">
-        برای فروش یا ادغام، روی یک آیتم بزنید (دو آیتم هم‌سطح را ادغام کنید)
-      </button>
-    </div>
-
-    <!-- تب ۲: ماموریت‌ها و دعوت دوستان -->
-    <div id="tab-tasks" class="section">
-      <div class="list-card" style="flex-direction: column; align-items: stretch;">
-        <div>
-          <div class="list-title">👥 دعوت از دوستان (+500 سکه)</div>
-          <div class="list-desc">با ارسال لینک اختصاصی خود، به ازای هر دوست پاداش بگیرید:</div>
-          <div class="ref-box" id="refLink">https://t.me/YourBot?start=ref_guest</div>
-        </div>
-        <button class="mini-btn" style="margin-top: 8px; width: 100%;" onclick="copyRefLink()">
-          کپی لینک دعوت
-        </button>
-      </div>
-
-      <div class="list-card">
-        <div>
-          <div class="list-title">📅 پاداش ورود روزانه</div>
-          <div class="list-desc">+250 سکه رایگان برای سر زدن امروز</div>
-        </div>
-        <button class="mini-btn" id="taskDailyBtn" onclick="claimTask('daily', 250)">دریافت</button>
-      </div>
-
-      <div class="list-card">
-        <div>
-          <div class="list-title">📢 عضویت در کانال رسمی</div>
-          <div class="list-desc">+400 سکه پس از بررسی عضویت</div>
-        </div>
-        <button class="mini-btn" id="taskChannelBtn" onclick="claimTask('channel', 400)">انجام</button>
-      </div>
-
-      <div class="list-card">
-        <div>
-          <div class="list-title">🎬 تماشای ۳ تبلیغ امروز (<span id="adsWatchedCount">0</span>/3)</div>
-          <div class="list-desc">+600 سکه جایزه ویژه تبلیغات</div>
-        </div>
-        <button class="mini-btn" id="taskAdsBtn" onclick="claimAdsTask()">بررسی</button>
-      </div>
-    </div>
-
-    <!-- تب ۳: ارتقا و فروشگاه -->
-    <div id="tab-shop" class="section">
-      <div class="list-card">
-        <div>
-          <div class="list-title">🔋 افزایش سقف انرژی (سطح <span id="upgEnergyLvl">1</span>)</div>
-          <div class="list-desc">+5 ظرفیت کل انرژی</div>
-        </div>
-        <button class="mini-btn" id="upgEnergyBtn" onclick="buyUpgrade('energy')">300 🪙</button>
-      </div>
-
-      <div class="list-card">
-        <div>
-          <div class="list-title">⚡ شارژ سریع‌تر انرژی (سطح <span id="upgRegenLvl">1</span>)</div>
-          <div class="list-desc">کاهش زمان بازیابی هر واحد انرژی</div>
-        </div>
-        <button class="mini-btn" id="upgRegenBtn" onclick="buyUpgrade('regen')">500 🪙</button>
-      </div>
-
-      <div class="list-card">
-        <div>
-          <div class="list-title">🐣 ارتقای سطح تخم اولیه (سطح <span id="upgSpawnLvl">1</span>)</div>
-          <div class="list-desc">ساخت مستقیم آیتم‌های سطح بالاتر</div>
-        </div>
-        <button class="mini-btn" id="upgSpawnBtn" onclick="buyUpgrade('spawn')">1200 🪙</button>
-      </div>
+    <div class="sub-stats">
+      <span>⚡ انرژی: <b id="ui-energy">0/0</b></span>
+      <span>📈 ضریب: <b id="ui-mult">1.0x</b></span>
+      <span>⏳ پایان دوره: <b id="ui-cycle-left">7d</b></span>
     </div>
   </div>
 
-  <!-- ناوبری پایین -->
-  <div class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('game', this)">
-      <span>🎮</span>
-      <span>بازی Merge</span>
-    </button>
-    <button class="nav-item" onclick="switchTab('tasks', this)">
-      <span>🎯</span>
-      <span>ماموریت و دعوت</span>
-    </button>
-    <button class="nav-item" onclick="switchTab('shop', this)">
-      <span>🚀</span>
-      <span>ارتقاها</span>
-    </button>
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <!-- بخش بازی Merge -->
+    <section class="section active" id="tab-game">
+      <div class="actions">
+        <button class="primary" id="btn-spawn" onclick="spawnItem()">➕ ساخت آیتم (⚡10)</button>
+        <button class="ad-btn" onclick="watchAdForEconomy()">🎬 تبلیغ: انرژی + آزادسازی</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">راهنمای سریع Merge</span>
+          <span class="badge">واحد پیشرفت بازی</span>
+        </div>
+        <div class="card-desc">
+          روی یک آیتم بزن و روی آیتم هم‌سطح دیگر بزن تا ادغام شوند و سطح بالاتری بسازند. بخشی از تولید سکه به صورت قفل‌شده ذخیره می‌شود تا با تبلیغ یا تسک آزاد شود و از تورم سکه جلوگیری کند.
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش ارتقاها و اقتصاد -->
+    <section class="section" id="tab-upgrades">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">ارتقای ضریب تولید (پایان‌ناپذیر)</div>
+            <div class="card-desc">سطح فعلی: <span id="ui-mult-lvl">1</span> | جذب دائمی سکه‌های مازاد</div>
+          </div>
+          <button class="primary" id="btn-up-mult" onclick="buyMultUpgrade()">ارتقا</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">افزایش سقف انرژی و سرعت بازیابی</div>
+            <div class="card-desc">سطح فعلی: <span id="ui-eng-lvl">1</span> | هزینه پلکانی</div>
+          </div>
+          <button class="primary" id="btn-up-eng" onclick="buyEnergyUpgrade()">ارتقا</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">بوستر کوتاه‌مدت ۲x (۳ دقیقه)</div>
+            <div class="card-desc" id="ui-boost-status">غیرفعال</div>
+          </div>
+          <button onclick="buyShortBooster()">فعال‌سازی</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">تسک روزانه (با سقف و بازده نزولی)</div>
+            <div class="card-desc" id="ui-daily-task-desc">امروز: 0/5 بار دریافت</div>
+          </div>
+          <button onclick="claimDailyTask()">دریافت</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">تبدیل مازاد دوره به مدال فصل 🏅</div>
+            <div class="card-desc">هر 500 سکه آزاد = 1 مدال (حداکثر 20 مدال در هر دوره)</div>
+          </div>
+          <button onclick="convertToSeasonMedal()">تبدیل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش قوانین و وضعیت دوره -->
+    <section class="section" id="tab-economy">
+      <div class="card">
+        <div class="card-title">چرا این مدل اقتصاد بازی را متعادل نگه می‌دارد؟</div>
+        <div class="card-desc">
+          1. <b>هزینه‌های پلکانی:</b> قیمت ارتقاها و اسلات‌های قفل‌شده با رشد سطح افزایش می‌یابد.<br/>
+          2. <b>مخزن جذب بی‌نهایت:</b> ارتقای ضریب تولید بدون سقف است تا همیشه دلیل منطقی برای خرج کردن سکه در بازی وجود داشته باشد.<br/>
+          3. <b>سقف و کاهش بازده روزانه:</b> دریافت‌های تکراری روزانه محدود و از یک حد به بعد کم‌بازده‌تر می‌شوند.<br/>
+          4. <b>سکه قفل‌شده:</b> آزادسازی تدریجی با تبلیغ، ارزش تعامل واقعی را بالا می‌برد.<br/>
+          5. <b>چرخه دوره‌ای (۷ روزه):</b> در پایان دوره، بخش مازاد به مدال و بوستر تبدیل می‌شود تا اقتصاد بازی کهنه نشود.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">شبیه‌سازی پایان دوره هفتگی</span>
+          <button onclick="runCycleReset(true)">اعمال چرخه دوره</button>
+        </div>
+        <div class="card-desc">
+          در پایان هر دوره ۷ روزه، سکه‌های مازاد به مدال تبدیل و بخش باقیمانده تا سطح پایه متعادل می‌شود.
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- مودال نمایش تبلیغ آزمایشی -->
-  <div class="modal-overlay" id="adModal">
-    <div class="modal-box">
-      <div style="font-size: 12px; color: var(--blue); margin-bottom: 6px;">ADSGRAM REWARDED AD (DEMO)</div>
-      <h3 style="margin-bottom: 10px;">در حال پخش تبلیغ اسپانسر...</h3>
-      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-        در نسخه نهایی، اینجا تبلیغ ویدیویی واقعی AdsGram نمایش داده می‌شود.
-      </p>
-      <div style="font-size: 28px; font-weight: 800; color: var(--gold); margin-bottom: 14px;" id="adCountdown">5</div>
-      <button class="btn btn-primary" style="width: 100%;" id="claimAdRewardBtn" disabled onclick="finishDemoAd()">
-        لطفاً صبر کنید...
-      </button>
-    </div>
-  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('game', this)">🎮 بازی</button>
+    <button class="nav-btn" onclick="switchTab('upgrades', this)">⬆️ ارتقا و تسک</button>
+    <button class="nav-btn" onclick="switchTab('economy', this)">⚖️ تعادل اقتصاد</button>
+  </nav>
 
   <script>
-    // تنظیمات آیتم‌های بازی (از سطح 1 تا 8)
-    const ITEMS = [
-      null,
-      { name: "تخم طلایی", emoji: "🥚", income: 1, sell: 15 },
-      { name: "جوجه کنجکاو", emoji: "🐣", income: 3, sell: 40 },
-      { name: "اردک مبارز", emoji: "🦆", income: 8, sell: 100 },
-      { name: "اردک عینکی", emoji: "🕶️", income: 20, sell: 250 },
-      { name: "اردک ثروتمند", emoji: "🎩", income: 50, sell: 600 },
-      { name: "فرمانده اردک‌ها", emoji: "⚔️", income: 130, sell: 1500 },
-      { name: "شاهزاده طلایی", emoji: "🤴", income: 320, sell: 3800 },
-      { name: "پادشاه افسانه‌ای", emoji: "👑", income: 850, sell: 10000 }
-    ];
-
-    const MAX_DAILY_ADS = 12;
-    const BOARD_SIZE = 12; // شبکه 4x3
-
-    // وضعیت بازی (ذخیره موقت در مرورگر برای MVP - در نسخه نهایی باید به بک‌اند متصل شود)
-    let state = JSON.parse(localStorage.getItem("duck_merge_mvp_v1")) || {
-      coins: 100,
-      energy: 20,
-      maxEnergy: 20,
-      regenSeconds: 6,
-      spawnLevel: 1,
-      board: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      highestLevel: 1,
-      adsToday: 0,
-      tasks: { daily: false, channel: false, ads3: false },
-      upgrades: { energy: 1, regen: 1, spawn: 1 }
-    };
-
-    let selectedSlot = null;
-    let regenCounter = 0;
-    let tgUser = { id: "guest", first_name: "بازیکن مهمان" };
-
-    // اتصال به Telegram WebApp API
-    if (window.Telegram && window.Telegram.WebApp) {
-      const tg = window.Telegram.WebApp;
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        tgUser = tg.initDataUnsafe.user;
+    }
+
+    const STORAGE_KEY = "merge_eco_state_v1";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const CYCLE_MS = 7 * DAY_MS;
+    const ICONS = ["", "🥚", "🐣", "🐥", "🦆", "🦢", "🦅", "👑"];
+
+    function defaultState() {
+      const now = Date.now();
+      return {
+        coins: 120,
+        lockedCoins: 80,
+        medals: 0,
+        seasonMedalsEarned: 0,
+        energy: 50,
+        lastTick: now,
+        cycleStart: now,
+        dayKey: new Date(now).toISOString().slice(0, 10),
+        dailyClaims: 0,
+        multLvl: 1,
+        engLvl: 1,
+        boostUntil: 0,
+        selectedIdx: null,
+        // 9 خانه: 6 خانه اول باز، 3 خانه آخر قفل با هزینه پلکانی
+        slots: [
+          { unlocked: true, level: 1, unlockCost: 0 },
+          { unlocked: true, level: 1, unlockCost: 0 },
+          { unlocked: true, level: 0, unlockCost: 0 },
+          { unlocked: true, level: 0, unlockCost: 0 },
+          { unlocked: true, level: 0, unlockCost: 0 },
+          { unlocked: true, level: 0, unlockCost: 0 },
+          { unlocked: false, level: 0, unlockCost: 250 },
+          { unlocked: false, level: 0, unlockCost: 600 },
+          { unlocked: false, level: 0, unlockCost: 1400 }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
       }
     }
 
     function saveState() {
-      localStorage.setItem("duck_merge_mvp_v1", JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.style.display = "none";
+      }, 2200);
     }
 
-    function getIncomePerSec() {
-      return state.board.reduce((sum, lvl) => sum + (lvl > 0 ? ITEMS[lvl].income : 0), 0);
+    function getMaxEnergy() {
+      return 50 + (state.engLvl - 1) * 15;
     }
 
-    function renderBoard() {
-      const boardEl = document.getElementById("board");
-      boardEl.innerHTML = "";
+    function getEnergyRegenPerSec() {
+      // هر 12 ثانیه 1 انرژی پایه + ارتقا
+      return (1 + (state.engLvl - 1) * 0.25) / 12;
+    }
 
-      state.board.forEach((lvl, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "slot" + (lvl > 0 ? " filled" : "") + (selectedSlot === idx ? " selected" : "") + (lvl >= 7 ? " legendary" : "");
-        slot.onclick = () => handleSlotClick(idx);
+    function getProductionMultiplier() {
+      const boostActive = Date.now() < state.boostUntil ? 2 : 1;
+      const baseMult = 1 + (state.multLvl - 1) * 0.35;
+      return +(baseMult * boostActive).toFixed(2);
+    }
 
-        if (lvl > 0) {
-          slot.innerHTML = `
-            <div class="item-emoji">${ITEMS[lvl].emoji}</div>
-            <div class="item-lvl">Lv.${lvl}</div>
-          `;
+    function getGridIncomePerSec() {
+      let sum = 0;
+      for (const s of state.slots) {
+        if (s.unlocked && s.level > 0) {
+          sum += Math.pow(1.65, s.level - 1) * 1.2;
         }
-        boardEl.appendChild(slot);
-      });
-
-      const sellBtn = document.getElementById("sellBtn");
-      if (selectedSlot !== null && state.board[selectedSlot] > 0) {
-        const item = ITEMS[state.board[selectedSlot]];
-        sellBtn.classList.add("ready");
-        sellBtn.textContent = `🗑️ فروش ${item.name} (+${item.sell} سکه)`;
-      } else {
-        sellBtn.classList.remove("ready");
-        sellBtn.textContent = "دو آیتم هم‌سطح را برای ارتقا روی هم بزنید";
       }
+      return sum * getProductionMultiplier();
     }
 
-    function renderUI() {
-      document.getElementById("userName").textContent = tgUser.first_name || "بازیکن";
-      document.getElementById("userAvatar").textContent = (tgUser.first_name || "U")[0].toUpperCase();
-      document.getElementById("refLink").textContent = `https://t.me/YourBot?start=ref_${tgUser.id}`;
+    function getMultUpgradeCost() {
+      // رشد پلکانی هزینه ارتقای بی‌نهایت
+      return Math.round(80 * Math.pow(1.42, state.multLvl - 1));
+    }
 
-      document.getElementById("coins").textContent = Math.floor(state.coins).toLocaleString("en-US");
-      document.getElementById("incomePerSec").textContent = getIncomePerSec();
-      document.getElementById("highestTitle").textContent = `بالاترین سطح: ${ITEMS[state.highestLevel].name}`;
+    function getEnergyUpgradeCost() {
+      return Math.round(100 * Math.pow(1.5, state.engLvl - 1));
+    }
 
-      document.getElementById("energy").textContent = state.energy;
-      document.getElementById("maxEnergy").textContent = state.maxEnergy;
-      document.getElementById("energyBar").style.width = `${Math.min(100, (state.energy / state.maxEnergy) * 100)}%`;
-
-      document.getElementById("watchAdBtn").textContent = `🎬 تبلیغ (${MAX_DAILY_ADS - state.adsToday}/${MAX_DAILY_ADS})`;
-      document.getElementById("adsWatchedCount").textContent = Math.min(3, state.adsToday);
-
-      // وضعیت دکمه‌های ماموریت
-      if (state.tasks.daily) {
-        const b = document.getElementById("taskDailyBtn");
-        b.textContent = "دریافت شد";
-        b.classList.add("done");
-      }
-      if (state.tasks.channel) {
-        const b = document.getElementById("taskChannelBtn");
-        b.textContent = "تایید شد";
-        b.classList.add("done");
-      }
-      if (state.tasks.ads3) {
-        const b = document.getElementById("taskAdsBtn");
-        b.textContent = "دریافت شد";
-        b.classList.add("done");
+    function syncTimeAndEconomy() {
+      const now = Date.now();
+      const todayKey = new Date(now).toISOString().slice(0, 10);
+      if (state.dayKey !== todayKey) {
+        state.dayKey = todayKey;
+        state.dailyClaims = 0;
       }
 
-      // وضعیت ارتقاها
-      document.getElementById("upgEnergyLvl").textContent = state.upgrades.energy;
-      document.getElementById("upgEnergyBtn").textContent = `${state.upgrades.energy * 300} 🪙`;
+      const elapsedSec = Math.max(0, (now - state.lastTick) / 1000);
+      if (elapsedSec > 0) {
+        const maxE = getMaxEnergy();
+        state.energy = Math.min(maxE, +(state.energy + elapsedSec * getEnergyRegenPerSec()).toFixed(1));
 
-      document.getElementById("upgRegenLvl").textContent = state.upgrades.regen;
-      document.getElementById("upgRegenBtn").textContent = `${state.upgrades.regen * 500} 🪙`;
+        const totalProduced = getGridIncomePerSec() * elapsedSec;
+        // 75% سکه آزاد و 25% سکه قفل‌شده برای کنترل تورم
+        const freePart = totalProduced * 0.75;
+        const lockedPart = totalProduced * 0.25;
+        state.coins = Math.floor(state.coins + freePart);
+        state.lockedCoins = Math.floor(state.lockedCoins + lockedPart);
+        state.lastTick = now;
+      }
 
-      document.getElementById("upgSpawnLvl").textContent = state.upgrades.spawn;
-      document.getElementById("upgSpawnBtn").textContent = `${state.upgrades.spawn * 1200} 🪙`;
+      if (now - state.cycleStart >= CYCLE_MS) {
+        runCycleReset(false);
+      }
 
-      renderBoard();
+      saveState();
+    }
+
+    function runCycleReset(manual) {
+      const leftoverBonus = Math.min(5, Math.floor(state.coins / 1000));
+      state.medals += leftoverBonus;
+      state.coins = 120 + leftoverBonus * 50;
+      state.lockedCoins = Math.min(state.lockedCoins, 150);
+      state.seasonMedalsEarned = 0;
+      state.cycleStart = Date.now();
+      saveState();
+      render();
+      if (manual) {
+        showToast(`چرخه جدید شروع شد (+${leftoverBonus} مدال از مازاد)`);
+      }
     }
 
     function spawnItem() {
-      if (state.energy < 2) {
-        showToast("انرژی کافی نیست! تبلیغ ببینید یا کمی صبر کنید.");
+      syncTimeAndEconomy();
+      const costE = 10;
+      if (state.energy < costE) {
+        showToast("انرژی کافی نیست! تبلیغ ببین یا صبر کن.");
         return;
       }
-      const emptyIdx = state.board.findIndex(v => v === 0);
+      const emptyIdx = state.slots.findIndex(s => s.unlocked && s.level === 0);
       if (emptyIdx === -1) {
-        showToast("زمین بازی پر است! آیتم‌ها را ادغام کنید.");
+        showToast("جای خالی در زمین بازی نیست! دو آیتم هم‌سطح را ادغام کن.");
         return;
       }
-      state.energy -= 2;
-      state.board[emptyIdx] = state.spawnLevel;
-      if (state.spawnLevel > state.highestLevel) state.highestLevel = state.spawnLevel;
+      state.energy = +(state.energy - costE).toFixed(1);
+      state.slots[emptyIdx].level = 1;
       saveState();
-      renderUI();
+      render();
     }
 
-    function handleSlotClick(idx) {
-      const clickedLvl = state.board[idx];
+    function onCellClick(idx) {
+      syncTimeAndEconomy();
+      const slot = state.slots[idx];
 
-      if (selectedSlot === null) {
-        if (clickedLvl > 0) {
-          selectedSlot = idx;
-          renderBoard();
+      if (!slot.unlocked) {
+        if (state.coins < slot.unlockCost) {
+          showToast(`برای باز کردن این خانه ${slot.unlockCost} سکه نیاز است.`);
+          return;
         }
-        return;
-      }
-
-      if (selectedSlot === idx) {
-        selectedSlot = null;
-        renderBoard();
-        return;
-      }
-
-      const sourceLvl = state.board[selectedSlot];
-
-      // اگر خانه مقصد خالی بود -> جابه‌جایی
-      if (clickedLvl === 0) {
-        state.board[idx] = sourceLvl;
-        state.board[selectedSlot] = 0;
-        selectedSlot = null;
+        state.coins -= slot.unlockCost;
+        slot.unlocked = true;
+        slot.level = 1;
+        state.selectedIdx = null;
         saveState();
-        renderUI();
+        render();
+        showToast("اسلات جدید باز شد!");
         return;
       }
 
-      // اگر هم‌سطح بودند -> ادغام (Merge)
-      if (clickedLvl === sourceLvl && sourceLvl < ITEMS.length - 1) {
-        const nextLvl = sourceLvl + 1;
-        state.board[idx] = nextLvl;
-        state.board[selectedSlot] = 0;
-        selectedSlot = null;
-        state.coins += nextLvl * 15;
-        if (nextLvl > state.highestLevel) {
-          state.highestLevel = nextLvl;
-          showToast(`🎉 تبریک! ${ITEMS[nextLvl].name} آزاد شد!`);
+      if (state.selectedIdx === null) {
+        if (slot.level > 0) {
+          state.selectedIdx = idx;
+          render();
         }
-        saveState();
-        renderUI();
         return;
       }
 
-      // در غیر این صورت انتخاب آیتم جدید
-      selectedSlot = idx;
-      renderBoard();
-    }
-
-    function sellSelectedItem() {
-      if (selectedSlot === null || state.board[selectedSlot] === 0) return;
-      const lvl = state.board[selectedSlot];
-      const price = ITEMS[lvl].sell;
-      state.coins += price;
-      state.board[selectedSlot] = 0;
-      selectedSlot = null;
-      showToast(`+${price} سکه از فروش دریافت شد`);
-      saveState();
-      renderUI();
-    }
-
-    // تبلیغات جایزه‌دار (AdsGram)
-    function triggerRewardedAd() {
-      if (state.adsToday >= MAX_DAILY_ADS) {
-        showToast("سقف تبلیغات امروز تمام شده است.");
+      if (state.selectedIdx === idx) {
+        state.selectedIdx = null;
+        render();
         return;
       }
 
-      // در نسخه واقعی، کد AdsGram را اینجا فعال کنید:
-      // const AdController = window.Adsgram.init({ blockId: "YOUR_ADSGRAM_BLOCK_ID" });
-      // AdController.show().then(() => { grantAdReward(); }).catch(() => { showToast("تبلیغ کامل دیده نشد"); });
+      const fromSlot = state.slots[state.selectedIdx];
+      if (fromSlot.level > 0 && slot.level === 0) {
+        slot.level = fromSlot.level;
+        fromSlot.level = 0;
+        state.selectedIdx = null;
+      } else if (fromSlot.level > 0 && fromSlot.level === slot.level && slot.level < ICONS.length - 1) {
+        slot.level += 1;
+        fromSlot.level = 0;
+        state.selectedIdx = null;
+        const mergeReward = slot.level * 12;
+        state.coins += mergeReward;
+        showToast(`ادغام موفق! سطح ${slot.level} (+${mergeReward} سکه)`);
+      } else {
+        state.selectedIdx = slot.level > 0 ? idx : null;
+      }
 
-      // شبیه‌ساز تبلیغ برای تست MVP:
-      const modal = document.getElementById("adModal");
-      const countEl = document.getElementById("adCountdown");
-      const claimBtn = document.getElementById("claimAdRewardBtn");
-      modal.classList.add("show");
-      claimBtn.disabled = true;
-      claimBtn.textContent = "لطفاً صبر کنید...";
-
-      let sec = 5;
-      countEl.textContent = sec;
-      const timer = setInterval(() => {
-        sec--;
-        countEl.textContent = sec;
-        if (sec <= 0) {
-          clearInterval(timer);
-          claimBtn.disabled = false;
-          claimBtn.textContent = "دریافت +10 انرژی و +100 سکه";
-        }
-      }, 1000);
-    }
-
-    function finishDemoAd() {
-      document.getElementById("adModal").classList.remove("show");
-      grantAdReward();
-    }
-
-    function grantAdReward() {
-      state.adsToday += 1;
-      state.energy = Math.min(state.maxEnergy, state.energy + 10);
-      state.coins += 100;
-      showToast("⚡ +10 انرژی و +100 سکه اضافه شد!");
       saveState();
-      renderUI();
+      render();
     }
 
-    // ماموریت‌ها
-    function claimTask(key, reward) {
-      if (state.tasks[key]) return;
-      state.tasks[key] = true;
+    function watchAdForEconomy() {
+      // محل اتصال SDK واقعی تبلیغات (مانند AdsGram) در آینده
+      syncTimeAndEconomy();
+      const maxE = getMaxEnergy();
+      state.energy = Math.min(maxE, +(state.energy + 20).toFixed(1));
+      const unlockAmt = Math.min(state.lockedCoins, 60);
+      state.lockedCoins -= unlockAmt;
+      state.coins += unlockAmt;
+      saveState();
+      render();
+      showToast(`+20 انرژی و ${unlockAmt} سکه قفل‌شده آزاد شد!`);
+    }
+
+    function buyMultUpgrade() {
+      syncTimeAndEconomy();
+      const cost = getMultUpgradeCost();
+      if (state.coins < cost) {
+        showToast("سکه آزاد کافی نیست.");
+        return;
+      }
+      state.coins -= cost;
+      state.multLvl += 1;
+      saveState();
+      render();
+      showToast(`ضریب تولید به سطح ${state.multLvl} رسید!`);
+    }
+
+    function buyEnergyUpgrade() {
+      syncTimeAndEconomy();
+      const cost = getEnergyUpgradeCost();
+      if (state.coins < cost) {
+        showToast("سکه آزاد کافی نیست.");
+        return;
+      }
+      state.coins -= cost;
+      state.engLvl += 1;
+      state.energy = Math.min(getMaxEnergy(), state.energy + 15);
+      saveState();
+      render();
+      showToast(`سقف انرژی به ${getMaxEnergy()} افزایش یافت!`);
+    }
+
+    function buyShortBooster() {
+      syncTimeAndEconomy();
+      const cost = 150;
+      if (state.coins < cost) {
+        showToast("برای بوستر ۲x به 150 سکه نیاز است.");
+        return;
+      }
+      state.coins -= cost;
+      const base = Math.max(Date.now(), state.boostUntil);
+      state.boostUntil = base + 3 * 60 * 1000;
+      saveState();
+      render();
+      showToast("بوستر ۲x به مدت ۳ دقیقه فعال شد!");
+    }
+
+    function claimDailyTask() {
+      syncTimeAndEconomy();
+      // سقف روزانه 5 بار + کاهش بازده نزولی از بار سوم به بعد
+      const dailyCap = 5;
+      if (state.dailyClaims >= dailyCap) {
+        showToast("سقف دریافت روزانه تکمیل شده است.");
+        return;
+      }
+      const n = state.dailyClaims + 1;
+      const reward = n <= 2 ? 70 : n <= 4 ? 40 : 20;
+      state.dailyClaims = n;
       state.coins += reward;
-      showToast(`+${reward} سکه پاداش ماموریت دریافت شد!`);
       saveState();
-      renderUI();
+      render();
+      showToast(`+${reward} سکه دریافت شد (${n}/${dailyCap})`);
     }
 
-    function claimAdsTask() {
-      if (state.tasks.ads3) return;
-      if (state.adsToday < 3) {
-        showToast(`هنوز ${3 - state.adsToday} تبلیغ دیگر باید ببینید.`);
+    function convertToSeasonMedal() {
+      syncTimeAndEconomy();
+      const maxSeasonMedals = 20;
+      const unitCost = 500;
+      if (state.seasonMedalsEarned >= maxSeasonMedals) {
+        showToast("به سقف مدال این دوره رسیده‌اید.");
         return;
       }
-      state.tasks.ads3 = true;
-      state.coins += 600;
-      showToast("+600 سکه پاداش تماشای ۳ تبلیغ!");
-      saveState();
-      renderUI();
-    }
-
-    function copyRefLink() {
-      const link = document.getElementById("refLink").textContent;
-      navigator.clipboard.writeText(link).then(() => {
-        showToast("لینک دعوت کپی شد!");
-      });
-    }
-
-    // ارتقاها
-    function buyUpgrade(type) {
-      if (type === "energy") {
-        const cost = state.upgrades.energy * 300;
-        if (state.coins < cost) return showToast("سکه کافی نیست!");
-        state.coins -= cost;
-        state.upgrades.energy += 1;
-        state.maxEnergy += 5;
-        state.energy = state.maxEnergy;
-      } else if (type === "regen") {
-        const cost = state.upgrades.regen * 500;
-        if (state.coins < cost) return showToast("سکه کافی نیست!");
-        if (state.regenSeconds <= 2) return showToast("حداکثر سرعت بازیابی!");
-        state.coins -= cost;
-        state.upgrades.regen += 1;
-        state.regenSeconds -= 1;
-      } else if (type === "spawn") {
-        const cost = state.upgrades.spawn * 1200;
-        if (state.coins < cost) return showToast("سکه کافی نیست!");
-        if (state.spawnLevel >= 4) return showToast("حداکثر سطح تخم اولیه!");
-        state.coins -= cost;
-        state.upgrades.spawn += 1;
-        state.spawnLevel += 1;
+      if (state.coins < unitCost) {
+        showToast("حداقل 500 سکه آزاد برای 1 مدال لازم است.");
+        return;
       }
-      showToast("ارتقا با موفقیت انجام شد!");
+      state.coins -= unitCost;
+      state.medals += 1;
+      state.seasonMedalsEarned += 1;
       saveState();
-      renderUI();
+      render();
+      showToast("+1 مدال فصل دریافت شد!");
     }
 
     function switchTab(tabName, btnEl) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       document.getElementById("tab-" + tabName).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       btnEl.classList.add("active");
     }
 
-    // حلقه تولید سکه و شارژ انرژی در هر ثانیه
-    setInterval(() => {
-      const inc = getIncomePerSec();
-      if (inc > 0) {
-        state.coins += inc;
-      }
-      if (state.energy < state.maxEnergy) {
-        regenCounter++;
-        if (regenCounter >= state.regenSeconds) {
-          state.energy++;
-          regenCounter = 0;
-        }
-      }
-      saveState();
-      renderUI();
-    }, 1000);
+    function render() {
+      const maxE = getMaxEnergy();
+      document.getElementById("ui-coins").textContent = state.coins.toLocaleString("fa-IR");
+      document.getElementById("ui-locked").textContent = state.lockedCoins.toLocaleString("fa-IR");
+      document.getElementById("ui-medals").textContent = state.medals.toLocaleString("fa-IR");
+      document.getElementById("ui-energy").textContent = `${Math.floor(state.energy)}/${maxE}`;
+      document.getElementById("ui-mult").textContent = `${getProductionMultiplier()}x`;
 
-    renderUI();
+      const remMs = Math.max(0, CYCLE_MS - (Date.now() - state.cycleStart));
+      const remDays = Math.ceil(remMs / DAY_MS);
+      document.getElementById("ui-cycle-left").textContent = `${remDays} روز`;
+
+      const gridEl = document.getElementById("grid");
+      gridEl.innerHTML = "";
+      state.slots.forEach((slot, idx) => {
+        const div = document.createElement("div");
+        div.className = "cell" +
+          (state.selectedIdx === idx ? " selected" : "") +
+          (!slot.unlocked ? " locked-slot" : "");
+        div.onclick = () => onCellClick(idx);
+
+        if (!slot.unlocked) {
+          div.innerHTML = `<div class="item-icon">🔒</div><div class="item-rate">${slot.unlockCost} سکه</div>`;
+        } else if (slot.level > 0) {
+          const rate = (Math.pow(1.65, slot.level - 1) * 1.2 * getProductionMultiplier()).toFixed(1);
+          div.innerHTML = `
+            <div class="item-lvl">Lv.${slot.level}</div>
+            <div class="item-icon">${ICONS[slot.level] || "✨"}</div>
+            <div class="item-rate">+${rate}/s</div>
+          `;
+        } else {
+          div.innerHTML = `<div class="item-rate">خالی</div>`;
+        }
+        gridEl.appendChild(div);
+      });
+
+      document.getElementById("ui-mult-lvl").textContent = state.multLvl;
+      const multCost = getMultUpgradeCost();
+      const btnMult = document.getElementById("btn-up-mult");
+      btnMult.textContent = `${multCost} سکه`;
+      btnMult.disabled = state.coins < multCost;
+
+      document.getElementById("ui-eng-lvl").textContent = state.engLvl;
+      const engCost = getEnergyUpgradeCost();
+      const btnEng = document.getElementById("btn-up-eng");
+      btnEng.textContent = `${engCost} سکه`;
+      btnEng.disabled = state.coins < engCost;
+
+      const boostLeftSec = Math.max(0, Math.ceil((state.boostUntil - Date.now()) / 1000));
+      document.getElementById("ui-boost-status").textContent =
+        boostLeftSec > 0 ? `فعال (${boostLeftSec} ثانیه باقی‌مانده)` : "غیرفعال (هزینه: 150 سکه)";
+
+      const nextClaim = state.dailyClaims + 1;
+      const nextReward = nextClaim <= 2 ? 70 : nextClaim <= 4 ? 40 : 20;
+      document.getElementById("ui-daily-task-desc").textContent =
+        `امروز: ${state.dailyClaims}/5 بار | دریافت بعدی: +${nextReward} سکه`;
+    }
+
+    syncTimeAndEconomy();
+    render();
+    setInterval(() => {
+      syncTimeAndEconomy();
+      render();
+    }, 1000);
   </script>
 </body>
 </html>
