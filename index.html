@@ -8,15 +8,14 @@
   <style>
     :root {
       --bg-dark: #090806;
-      --bg-grad: radial-gradient(circle at 50% 0%, #2d2008 0%, #0e0b06 55%, #060504 100%);
-      --card: rgba(27, 21, 11, 0.92);
-      --card-elev: rgba(41, 32, 16, 0.96);
+      --bg-grad: radial-gradient(circle at 50% 0%, #2c1f08 0%, #0d0a06 55%, #060504 100%);
+      --card: rgba(26, 20, 11, 0.94);
+      --card-elev: rgba(40, 31, 16, 0.97);
       --gold: #f7c948;
       --gold-bright: #ffe885;
-      --gold-deep: #855e0d;
+      --gold-deep: #7d5709;
       --diamond: #5eead4;
       --diamond-deep: #0f766e;
-      --locked: #c084fc;
       --text: #fffbeb;
       --muted: #b8a88a;
       --border-gold: rgba(247, 201, 72, 0.28);
@@ -35,18 +34,13 @@
       background-color: var(--bg-dark);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 82px;
+      padding-bottom: 84px;
       overflow-x: hidden;
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
     @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 5px 0 var(--gold-deep), 0 8px 22px rgba(245, 158, 11, 0.32); }
-      50% { box-shadow: 0 5px 0 var(--gold-deep), 0 10px 30px rgba(255, 226, 112, 0.52); }
+      0%, 100% { box-shadow: 0 5px 0 var(--gold-deep), 0 8px 20px rgba(245, 158, 11, 0.28); }
+      50% { box-shadow: 0 5px 0 var(--gold-deep), 0 10px 28px rgba(255, 226, 112, 0.48); }
     }
 
     @keyframes fadeSlideUp {
@@ -58,102 +52,207 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 9, 5, 0.92);
+      background: rgba(11, 9, 5, 0.93);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
-      padding: 11px 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      padding: 10px 14px;
     }
 
-    .brand-bar {
+    .user-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 9px;
+      gap: 8px;
     }
 
-    .brand-title {
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe270, #b87b08);
+      color: #161004;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(247, 201, 72, 0.35);
+    }
+
+    .user-name {
       font-size: 13px;
       font-weight: 800;
-      background: linear-gradient(90deg, var(--gold-bright), var(--gold), #d99b16);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .season-pill {
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(247, 201, 72, 0.14);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      font-weight: 700;
-      box-shadow: inset 0 1px 0 rgba(255, 232, 133, 0.2);
-    }
-
-    .balances {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .bal-card {
-      background: linear-gradient(180deg, rgba(40, 31, 16, 0.95), rgba(20, 15, 8, 0.95));
-      border: 1px solid var(--border-gold);
-      border-bottom: 3px solid rgba(133, 94, 13, 0.65);
-      border-radius: 13px;
-      padding: 8px 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 232, 133, 0.16);
-    }
-
-    .bal-label {
+    .user-handle {
       font-size: 10px;
       color: var(--muted);
+      direction: ltr;
+      text-align: right;
     }
 
-    .bal-val {
-      font-size: 14px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .bal-coin { color: var(--gold-bright); }
-    .bal-gem { color: var(--diamond); }
-    .bal-lock { color: var(--locked); }
-
-    .meta-strip {
+    .top-pills {
       display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 2px;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .meta-strip b { color: var(--text); }
+    .top-pill {
+      background: var(--card-elev);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .top-pill.ton-pill {
+      color: var(--diamond);
+      border-color: rgba(94, 234, 212, 0.4);
+    }
 
     .container {
       max-width: 520px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px 14px;
     }
 
     .section { display: none; }
     .section.active {
       display: block;
-      animation: fadeSlideUp 0.25s ease;
+      animation: fadeSlideUp 0.22s ease;
     }
 
-    /* چرخ شانس بزرگ و سه‌بعدی */
+    /* نوار LIVE */
+    .live-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(247, 201, 72, 0.14), rgba(34, 26, 12, 0.92));
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .live-badge {
+      background: #ef4444;
+      color: #fff;
+      font-weight: 900;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+
+    /* ۴ دکمه میان‌بر بالا */
+    .quick-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 6px;
+      font-size: 11px;
+      position: relative;
+    }
+
+    .dot-alert {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    /* نوار برداشت و بوست ۲x */
+    .goal-card {
+      background: var(--card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #eab308, var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .goal-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .boost-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.16), rgba(26, 20, 11, 0.95));
+      border: 1px solid rgba(247, 201, 72, 0.38);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* چرخ شانس سه‌بعدی */
     .wheel-stage {
       position: relative;
-      width: 296px;
-      height: 296px;
-      margin: 8px auto 18px;
+      width: 292px;
+      height: 292px;
+      margin: 6px auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.85));
     }
 
     .wheel-pointer {
@@ -164,9 +263,9 @@
       z-index: 7;
       width: 0;
       height: 0;
-      border-left: 15px solid transparent;
-      border-right: 15px solid transparent;
-      border-top: 28px solid var(--gold-bright);
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--gold-bright);
       filter: drop-shadow(0 4px 10px rgba(247, 201, 72, 0.75));
     }
 
@@ -174,13 +273,9 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      padding: 10px;
+      padding: 9px;
       background: linear-gradient(145deg, #fff0a8, #c89116, #7a5407, #ffe57f, #9c6d0d);
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.8),
-        0 0 36px rgba(247, 201, 72, 0.25),
-        inset 0 2px 5px rgba(255, 255, 255, 0.55),
-        inset 0 -4px 10px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), inset 0 2px 5px rgba(255, 255, 255, 0.5);
     }
 
     .wheel {
@@ -190,17 +285,18 @@
       position: relative;
       overflow: hidden;
       background: conic-gradient(
-        #281d09 0deg 51.43deg,
-        #3d2c0e 51.43deg 102.86deg,
-        #1e1608 102.86deg 154.29deg,
-        #44310f 154.29deg 205.71deg,
-        #241a09 205.71deg 257.14deg,
-        #38280c 257.14deg 308.57deg,
-        #15332d 308.57deg 360deg
+        #2b1f09 0deg 40deg,
+        #3d2c0e 40deg 80deg,
+        #1e1608 80deg 120deg,
+        #44310f 120deg 160deg,
+        #231909 160deg 200deg,
+        #37270c 200deg 240deg,
+        #1a2f2a 240deg 280deg,
+        #3b2b0d 280deg 320deg,
+        #251b09 320deg 360deg
       );
       transition: transform 3.6s cubic-bezier(0.15, 0.89, 0.22, 1);
       border: 2px solid rgba(255, 232, 133, 0.5);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
     }
 
     .slice-label {
@@ -208,100 +304,78 @@
       top: 50%;
       left: 50%;
       transform-origin: 0 0;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--gold-bright);
-      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
       white-space: nowrap;
       pointer-events: none;
     }
 
-    .slice-ton {
-      color: var(--diamond);
-    }
+    .slice-ton { color: var(--diamond); }
 
-    .wheel-center {
+    .wheel-center-btn {
       position: absolute;
-      width: 74px;
-      height: 74px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #3b2b0d, #120d05 78%);
-      border: 3px solid var(--gold-bright);
+      padding: 0;
+      background: radial-gradient(circle at 35% 30%, #ffe885, #eab308 60%, #8a5d07 100%);
+      border: 3px solid #fff3b8;
+      color: #161004;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 6;
-      box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.85),
-        0 0 18px rgba(247, 201, 72, 0.35),
-        inset 0 2px 4px rgba(255, 240, 168, 0.45);
-      font-size: 11px;
+      animation: pulseGold 2.5s infinite ease-in-out;
+    }
+
+    .wheel-center-sub {
+      font-size: 10px;
       font-weight: 900;
-      color: var(--gold-bright);
+      margin-top: 1px;
     }
 
-    .action-grid, .secondary-grid {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .action-grid { grid-template-columns: 1.35fr 1fr; }
-    .secondary-grid { grid-template-columns: 1fr 1fr; }
-
-    /* کلیدهای سه‌بعدی و برجسته */
+    /* دکمه‌های سه‌بعدی */
     button {
-      border-radius: 14px;
-      padding: 11px 12px;
+      border-radius: 13px;
+      padding: 10px 12px;
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       color: var(--text);
       background: linear-gradient(180deg, #352914, #22190b);
-      border: 1px solid rgba(255, 226, 112, 0.32);
+      border: 1px solid rgba(255, 226, 112, 0.3);
       border-bottom: 4px solid #120d05;
-      box-shadow:
-        0 6px 14px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 240, 168, 0.25);
-      transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 240, 168, 0.22);
+      transition: transform 0.1s ease, filter 0.14s ease;
     }
 
-    button:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-
+    button:hover:not(:disabled) { filter: brightness(1.06); }
     button:active:not(:disabled) {
       transform: translateY(3px);
       border-bottom-width: 1px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
     button.gold-btn {
-      background: linear-gradient(180deg, #ffe885 0%, #eab308 55%, #b87b08 100%);
+      background: linear-gradient(180deg, #ffe885 0%, #eab308 58%, #b87b08 100%);
       color: #161004;
       border: 1px solid #fff2b2;
-      border-bottom: 5px solid #6b4704;
-      animation: pulseGold 2.6s infinite ease-in-out;
-    }
-
-    button.gold-btn:active:not(:disabled) {
-      border-bottom-width: 2px;
+      border-bottom: 4px solid #6b4704;
     }
 
     button.gem-btn {
-      background: linear-gradient(180deg, rgba(94, 234, 212, 0.28), rgba(15, 118, 110, 0.25));
-      border: 1px solid rgba(94, 234, 212, 0.55);
+      background: linear-gradient(180deg, rgba(94, 234, 212, 0.26), rgba(15, 118, 110, 0.24));
+      border: 1px solid rgba(94, 234, 212, 0.5);
       border-bottom: 4px solid #094843;
       color: var(--diamond);
-      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     button.claim-ready {
       background: linear-gradient(180deg, #ffe885, #eab308);
       color: #161004;
-      border: 1px solid #fff2b2;
       border-bottom: 4px solid #6b4704;
     }
 
@@ -309,186 +383,199 @@
       opacity: 0.45;
       cursor: not-allowed;
       animation: none;
-      box-shadow: none;
       transform: none;
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(31, 24, 13, 0.95), rgba(19, 15, 8, 0.95));
+      background: linear-gradient(180deg, rgba(31, 24, 13, 0.95), rgba(19, 15, 8, 0.96));
       border: 1px solid var(--border-gold);
       border-bottom: 3px solid rgba(133, 94, 13, 0.55);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 11px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 232, 133, 0.14);
-    }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
 
     .card-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--gold-bright);
     }
 
     .card-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       margin-top: 4px;
       line-height: 1.55;
     }
 
-    .boxes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 11px;
-    }
-
-    .box-item {
-      background: linear-gradient(180deg, #332612, #1c1509);
-      border: 1px solid var(--border-gold);
-      border-bottom: 4px solid #6e4c09;
-      border-radius: 15px;
-      padding: 12px 8px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 232, 133, 0.22);
-      transition: transform 0.14s ease, border-color 0.2s ease;
-    }
-
-    .box-item:hover {
-      border-color: var(--gold-bright);
-    }
-
-    .box-item:active {
-      transform: translateY(3px);
-      border-bottom-width: 1px;
-    }
-
-    .box-icon {
-      font-size: 28px;
-      margin-bottom: 4px;
-      display: inline-block;
-      animation: floatSlow 2.8s ease-in-out infinite;
-    }
-
-    .box-item:nth-child(2) .box-icon { animation-delay: 0.4s; }
-    .box-item:nth-child(3) .box-icon { animation-delay: 0.8s; }
-
-    .box-name { font-size: 12px; font-weight: 800; color: var(--gold-bright); }
-    .box-cost { font-size: 11px; color: var(--diamond); margin-top: 3px; font-weight: 800; }
-
-    .wallet-hero {
-      text-align: center;
-      padding: 16px 12px;
-      background: linear-gradient(180deg, rgba(94, 234, 212, 0.12), rgba(24, 19, 10, 0.96));
-      border: 1px solid rgba(94, 234, 212, 0.4);
-      border-bottom: 4px solid var(--diamond-deep);
-      border-radius: 17px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
-    }
-
-    .wallet-gems {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--diamond);
-      margin: 4px 0;
-    }
-
-    .wallet-ton {
-      font-size: 13px;
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-
-    .preset-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .preset-btn.active-preset {
-      border-color: var(--diamond);
-      color: var(--diamond);
-      background: linear-gradient(180deg, rgba(94, 234, 212, 0.24), rgba(15, 118, 110, 0.2));
-    }
-
-    .summary-box {
-      background: rgba(16, 12, 7, 0.9);
-      border: 1px solid var(--border-gold);
-      border-radius: 13px;
-      padding: 10px 12px;
-      font-size: 12px;
-      margin: 10px 0 12px;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      margin: 4px 0;
-      color: var(--muted);
-    }
-
-    .summary-line b { color: var(--text); }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 3, 2, 0.82);
-      backdrop-filter: blur(6px);
-      z-index: 40;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 500px;
-      max-height: 85vh;
-      overflow-y: auto;
-      background: linear-gradient(180deg, #1b150b, #0e0b06);
-      border-top: 2px solid var(--gold);
-      border-radius: 22px 22px 0 0;
-      padding: 16px 14px 24px;
-      animation: fadeSlideUp 0.22s ease;
-    }
-
-    .modal-header {
+    .invite-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+    }
+
+    /* تب Top (لیدربورد) */
+    .seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .seg-btn.active-seg {
+      background: linear-gradient(180deg, #ffe885, #eab308);
+      color: #161004;
+      border-bottom-color: #6b4704;
+    }
+
+    .top3-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
-    .modal-title {
-      font-size: 15px;
+    .rank-card {
+      background: var(--card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .rank-card.first-card {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--gold);
+      color: #161004;
+      margin-bottom: 4px;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+
+    .me-rank-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(247, 201, 72, 0.2), rgba(31, 24, 13, 0.98));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12px;
       font-weight: 800;
+    }
+
+    /* تب Me */
+    .vip-banner {
+      background: linear-gradient(135deg, #3a2909, #1b1408);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-mini {
+      background: var(--card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .stat-mini b {
+      display: block;
+      font-size: 14px;
       color: var(--gold-bright);
     }
 
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 999px;
+    .stat-mini span {
+      font-size: 10px;
+      color: var(--muted);
     }
 
+    .swap-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(14, 11, 6, 0.9);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin: 8px 0;
+    }
+
+    .wallet-addr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(14, 11, 6, 0.9);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      direction: ltr;
+    }
+
+    .payout-pill {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      font-weight: 800;
+    }
+
+    /* تب Tasks */
     .group-label {
       font-size: 12px;
       font-weight: 800;
       color: var(--gold);
-      margin: 12px 0 8px;
+      margin: 10px 0 8px;
     }
 
     .task-row {
@@ -505,35 +592,73 @@
     }
 
     .task-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: rgba(247, 201, 72, 0.12);
-      border: 1px solid rgba(247, 201, 72, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
       flex-shrink: 0;
     }
 
     .task-info { flex: 1; min-width: 0; }
-    .task-name { font-size: 13px; font-weight: 800; }
+    .task-name { font-size: 12px; font-weight: 800; }
     .task-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .reward-txt { color: var(--gold-bright); font-weight: 800; }
 
+    /* مودال عمومی */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 3, 2, 0.84);
+      backdrop-filter: blur(6px);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #1b150b, #0e0b06);
+      border-top: 2px solid var(--gold);
+      border-radius: 22px 22px 0 0;
+      padding: 16px 14px 24px;
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    /* منوی پایین ۵ بخشی شبیه تصویر */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(12, 9, 5, 0.96);
+      background: rgba(12, 9, 5, 0.97);
       border-top: 1px solid var(--border-gold);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px;
       z-index: 20;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.75);
     }
 
     .nav-btn {
@@ -541,7 +666,7 @@
       border: none;
       border-bottom: none;
       box-shadow: none;
-      padding: 6px 2px;
+      padding: 5px 2px;
       font-size: 11px;
       color: var(--muted);
     }
@@ -549,268 +674,281 @@
     .nav-btn:active {
       transform: scale(0.95);
       border-bottom: none;
-      box-shadow: none;
     }
 
     .nav-btn.active {
       color: var(--gold-bright);
-      text-shadow: 0 0 12px rgba(247, 201, 72, 0.45);
+      text-shadow: 0 0 10px rgba(247, 201, 72, 0.45);
     }
 
     .toast {
       position: fixed;
-      top: 86px;
+      top: 74px;
       left: 50%;
       transform: translateX(-50%);
       background: linear-gradient(180deg, #2a200d, #171107);
       color: var(--gold-bright);
       border: 1px solid var(--gold);
       border-bottom: 3px solid var(--gold-deep);
-      padding: 9px 15px;
-      border-radius: 13px;
+      padding: 8px 14px;
+      border-radius: 12px;
       font-size: 12px;
       font-weight: 800;
-      z-index: 50;
+      z-index: 60;
       display: none;
-      max-width: 90%;
+      max-width: 92%;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
-      animation: fadeSlideUp 0.18s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8);
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="brand-bar">
-      <span class="brand-title">✦ ROYAL GOLD & DIAMOND SPIN ✦</span>
-      <span class="season-pill">فصل طلایی · <span id="ui-cycle-left">7 روز</span></span>
-    </div>
-    <div class="balances">
-      <div class="bal-card">
-        <div class="bal-label">سکه آزاد</div>
-        <div class="bal-val bal-coin" id="ui-coins">0</div>
+    <div class="user-strip">
+      <div class="user-left">
+        <div class="avatar-circle" id="ui-avatar">RG</div>
+        <div>
+          <div class="user-name" id="ui-username">Royal Player</div>
+          <div class="user-handle" id="ui-handle">@royal_spin_user</div>
+        </div>
       </div>
-      <div class="bal-card">
-        <div class="bal-label">الماس 💎</div>
-        <div class="bal-val bal-gem" id="ui-gems">0</div>
+      <div class="top-pills">
+        <span class="top-pill">🪙 <span id="ui-top-coins">0</span></span>
+        <span class="top-pill">🎟️ <span id="ui-top-spins">0</span></span>
+        <span class="top-pill ton-pill">💎 <span id="ui-top-ton">0.0000</span></span>
       </div>
-      <div class="bal-card">
-        <div class="bal-label">سکه قفل‌شده 🔒</div>
-        <div class="bal-val bal-lock" id="ui-locked">0</div>
-      </div>
-    </div>
-    <div class="meta-strip">
-      <span>🎟️ بلیت: <b id="ui-tickets">0</b></span>
-      <span>⚡ انرژی: <b id="ui-energy">0/0</b></span>
-      <span>💎 خزانه TON: <b id="ui-ton-bal">0.0000</b></span>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <div class="container">
-    <!-- تب ۱: چرخ و جعبه -->
+    <!-- تب ۱: چرخ شانس (صفحه اصلی) -->
     <section class="section active" id="tab-spin">
+      <div class="live-banner" onclick="openInfoModal('log')">
+        <div><span class="live-badge">LIVE</span><span id="ui-live-ticker">همین حالا کاربر Amir برد: 0.0002 TON</span></div>
+        <span>›</span>
+      </div>
+
+      <div class="quick-4">
+        <button class="quick-btn" onclick="claimDailyBonus()">🎁<span>Bonus</span></button>
+        <button class="quick-btn" onclick="switchTabByName('tasks')"><span class="dot-alert"></span>🚩<span>Quests</span></button>
+        <button class="quick-btn" onclick="openInfoModal('rules')">ⓘ<span>Rules</span></button>
+        <button class="quick-btn" onclick="openInfoModal('log')">📄<span>Log</span></button>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-top">
+          <span id="ui-goal-text">Need 0.1500 TON to cash out</span>
+          <span style="color:var(--diamond)" id="ui-goal-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="ui-goal-bar"></div>
+        </div>
+        <div class="goal-sub">
+          <span id="ui-goal-cur">0.0000</span>
+          <span>0.1500 TON</span>
+        </div>
+      </div>
+
+      <div class="boost-bar" onclick="activateCoinBoost()">
+        <span>⚡ بوست سکه ۲x · باقی‌مانده: <b id="ui-boost-sec">0s</b></span>
+        <span style="color:var(--gold-bright)">فعال‌سازی (60 سکه)</span>
+      </div>
+
       <div class="wheel-stage">
         <div class="wheel-pointer"></div>
         <div class="wheel-ring">
           <div class="wheel" id="wheel">
-            <span class="slice-label" style="transform: rotate(-64deg) translate(62px, -7px);">+25 سکه</span>
-            <span class="slice-label" style="transform: rotate(-13deg) translate(62px, -7px);">+1 💎</span>
-            <span class="slice-label" style="transform: rotate(39deg) translate(54px, -7px);">+35 قفل</span>
-            <span class="slice-label" style="transform: rotate(90deg) translate(62px, -7px);">+1 بلیت</span>
-            <span class="slice-label" style="transform: rotate(141deg) translate(62px, -7px);">+50 سکه</span>
-            <span class="slice-label" style="transform: rotate(193deg) translate(54px, -7px);">شانس مجدد</span>
-            <span class="slice-label slice-ton" style="transform: rotate(244deg) translate(54px, -7px);">+0.02 TON</span>
+            <span class="slice-label" style="transform: rotate(-70deg) translate(62px, -6px);">+1 Coins</span>
+            <span class="slice-label slice-ton" style="transform: rotate(-30deg) translate(56px, -6px);">0.0001 TON</span>
+            <span class="slice-label" style="transform: rotate(10deg) translate(60px, -6px);">+1 Spin</span>
+            <span class="slice-label slice-ton" style="transform: rotate(50deg) translate(56px, -6px);">0.0002 TON</span>
+            <span class="slice-label" style="transform: rotate(90deg) translate(58px, -6px);">Try again</span>
+            <span class="slice-label slice-ton" style="transform: rotate(130deg) translate(56px, -6px);">0.005 TON</span>
+            <span class="slice-label" style="transform: rotate(170deg) translate(58px, -6px);">2x Coins</span>
+            <span class="slice-label" style="transform: rotate(210deg) translate(60px, -6px);">+3 Coins</span>
+            <span class="slice-label slice-ton" style="transform: rotate(250deg) translate(56px, -6px);">0.0002 TON</span>
           </div>
         </div>
-        <div class="wheel-center">
-          <span>ROYAL</span>
-          <span style="font-size:17px;">👑</span>
-        </div>
-      </div>
-
-      <div class="action-grid">
-        <button class="gold-btn" id="btn-spin-ticket" onclick="spinWheel('ticket')">🎡 چرخش با بلیت (1 🎟️)</button>
-        <button class="gem-btn" id="btn-spin-coin" onclick="spinWheel('coin')">🪙 چرخش (90 سکه)</button>
-      </div>
-
-      <div class="secondary-grid">
-        <button onclick="openQuestsModal()">📋 مأموریت‌ها و تبلیغ</button>
-        <button onclick="convertCoinsToTicket()">🎟️ خرید بلیت (140 سکه)</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🎁 جعبه‌های سلطنتی الماسی</div>
-        <div class="card-sub">با الماس جمع‌شده جعبه باز کن تا سکه، سکه قفل‌شده یا بلیت ویژه بگیری.</div>
-        <div class="boxes-grid">
-          <div class="box-item" onclick="openRoyalBox('bronze', 3)">
-            <div class="box-icon">📦</div>
-            <div class="box-name">جعبه برنزی</div>
-            <div class="box-cost">3 💎</div>
-          </div>
-          <div class="box-item" onclick="openRoyalBox('gold', 7)">
-            <div class="box-icon">👑</div>
-            <div class="box-name">جعبه طلایی</div>
-            <div class="box-cost">7 💎</div>
-          </div>
-          <div class="box-item" onclick="openRoyalBox('royal', 15)">
-            <div class="box-icon">💠</div>
-            <div class="box-name">جعبه الماسی</div>
-            <div class="box-cost">15 💎</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- تب ۲: خزانه و ارتقا -->
-    <section class="section" id="tab-vault">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">ارتقای ضریب شانس الماس (پایان‌ناپذیر)</div>
-            <div class="card-sub">سطح <span id="ui-luck-lvl">1</span> · مخزن جذب دائمی سکه‌های مازاد</div>
-          </div>
-          <button class="gold-btn" id="btn-up-luck" onclick="buyLuckUpgrade()">ارتقا</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">ارتقای سقف و سرعت انرژی</div>
-            <div class="card-sub">سطح <span id="ui-eng-lvl">1</span> · بازیابی تدریجی انرژی</div>
-          </div>
-          <button class="gold-btn" id="btn-up-eng" onclick="buyEnergyUpgrade()">ارتقا</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">ساخت بلیت با انرژی (⚡30)</div>
-            <div class="card-sub">انرژی انباشته‌شده را به بلیت چرخش تبدیل کن</div>
-          </div>
-          <button onclick="craftTicketFromEnergy()">تبدیل</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">تبدیل سکه آزاد به الماس 💎</div>
-            <div class="card-sub">هر 1,500 سکه آزاد = 1 الماس 💎 (حداکثر 10 الماس در هر فصل)</div>
-          </div>
-          <button class="gem-btn" onclick="convertCoinsToGem()">تبدیل</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- تب ۳: کیف پول و تبدیل به TON -->
-    <section class="section" id="tab-wallet">
-      <div class="wallet-hero">
-        <div class="bal-label">موجودی الماس و TON در بازی</div>
-        <div class="wallet-gems" id="ui-wallet-gems">0 💎</div>
-        <div class="wallet-ton">
-          TON کسب‌شده در چرخ: <span id="ui-wallet-ton-direct">0.0000</span> · معادل الماس: <span id="ui-wallet-ton-est">0.0000</span> TON
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">ماشین‌حساب تبدیل الماس به TON (Gram)</div>
-        <div class="card-sub">نرخ مبنای سودآور: <b>1,000 الماس = 0.25 TON</b> · حداقل برداشت: <b>0.5 TON</b></div>
-
-        <div class="preset-row">
-          <button class="preset-btn" id="pre-100" onclick="selectConvertAmount(100)">100</button>
-          <button class="preset-btn" id="pre-500" onclick="selectConvertAmount(500)">500</button>
-          <button class="preset-btn" id="pre-1000" onclick="selectConvertAmount(1000)">1,000</button>
-          <button class="preset-btn" id="pre-all" onclick="selectConvertAmount('all')">همه</button>
-        </div>
-
-        <div class="summary-box">
-          <div class="summary-line"><span>الماس انتخابی:</span><b id="ui-conv-gems">0 💎</b></div>
-          <div class="summary-line"><span>TON از الماس:</span><b id="ui-conv-from-gems">0.0000 TON</b></div>
-          <div class="summary-line"><span>TON مستقیم چرخ‌شانس:</span><b id="ui-conv-direct-ton">0.0000 TON</b></div>
-          <div class="summary-line"><span>کارمزد شبکه:</span><b>0.0200 TON</b></div>
-          <div class="summary-line"><span>دریافتی خالص قابل ثبت:</span><b style="color:var(--diamond)" id="ui-conv-net">0.0000 TON</b></div>
-        </div>
-
-        <button class="gem-btn" style="width:100%" id="btn-submit-convert" onclick="submitConvertRequest()">
-          ثبت درخواست تبدیل / برداشت TON
+        <button class="wheel-center-btn" id="btn-center-spin" onclick="spinWheel()">
+          <span>چرخش</span>
+          <span class="wheel-center-sub">7 Coins</span>
         </button>
       </div>
 
-      <div class="card">
-        <div class="card-title">وضعیت ثبت‌شده و یادداشت امنیتی</div>
-        <div class="card-sub">
-          درخواست‌های ثبت‌شده در این فصل: <b id="ui-withdraw-count">0</b><br/>
-          در نسخه فرانت‌اند (`localStorage`)، ثبت درخواست به‌صورت شبیه‌سازی داخلی ذخیره می‌شود و واریز واقعی TON نیازمند بک‌اند و تایید سرور است.
+      <div class="card invite-strip">
+        <div>
+          <div class="card-title">دعوت برای چرخش اضافه</div>
+          <div class="card-sub">دوست بعد از ۱ تبلیغ حساب می‌شود (+1 اسپین)</div>
         </div>
+        <button class="gold-btn" onclick="inviteFriendReward()">اشتراک ↗</button>
       </div>
     </section>
 
-    <!-- تب ۴: فصل و اقتصاد -->
-    <section class="section" id="tab-season">
-      <div class="card">
-        <div class="card-title">ساختار اقتصاد ضدتورمی و سودآور</div>
-        <div class="card-sub">
-          • <b>پاداش TON محافظه‌کارانه:</b> بخش `+0.02 TON` با شانس کم تنظیم شده تا درآمد تبلیغات همیشه حاشیه سود امن داشته باشد.<br/>
-          • <b>مخزن جذب بی‌نهایت:</b> ارتقای ضریب شانس الماس حد بالایی ندارد تا سکه‌های اضافه مصرف شوند.<br/>
-          • <b>سکه قفل‌شده 🔒:</b> آزادسازی تدریجی با تبلیغ و تایمر مستقل ۳۰ ثانیه‌ای.<br/>
-          • <b>چرخه فصلی ۷ روزه:</b> بازنشانی دوره‌ای اقتصاد بازی همراه با پاداش فصل.
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">بستن فصل و شروع دوره جدید</span>
-          <button onclick="runSeasonReset(true)">اعمال فصل جدید</button>
-        </div>
-        <div class="card-sub">هر 1,800 سکه آزاد مازاد معادل 1 الماس (حداکثر 5 الماس در ریست فصل) محاسبه می‌شود.</div>
-      </div>
-    </section>
-  </div>
-
-  <!-- مودال مأموریت‌ها و تبلیغات -->
-  <div class="modal-backdrop" id="quests-modal" onclick="onBackdropClick(event)">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <span class="modal-title">✦ مأموریت‌ها و تماشای تبلیغ</span>
-        <button class="close-btn" onclick="closeQuestsModal()">✕</button>
-      </div>
-
+    <!-- تب ۲: Tasks -->
+    <section class="section" id="tab-tasks">
       <div class="group-label">تماشای تبلیغ (تایمر ۳۰ ثانیه‌ای جداگانه)</div>
       <div class="task-row">
         <div class="task-icon">🎬</div>
         <div class="task-info">
           <div class="task-name">تبلیغ AdsGram</div>
-          <div class="task-meta">
-            <span class="reward-txt">+3 سکه و آزادسازی قفل</span> · <span id="ui-adgram-count">0/10/day</span>
-          </div>
+          <div class="task-meta"><span class="reward-txt">+3 Coins</span> · <span id="ui-adgram-count">0/10/day</span></div>
         </div>
         <button id="btn-ad-adsgram" onclick="watchAd('adsgram')">تماشا</button>
       </div>
 
       <div class="task-row">
-        <div class="task-icon">💎</div>
+        <div class="task-icon">📺</div>
         <div class="task-info">
           <div class="task-name">تبلیغ مکمل / جایگزین</div>
-          <div class="task-meta">
-            <span class="reward-txt">+2 سکه و +15 انرژی</span> · <span id="ui-altad-count">0/10/day</span>
-          </div>
+          <div class="task-meta"><span class="reward-txt">+2 Coins</span> · <span id="ui-altad-count">0/10/day</span></div>
         </div>
         <button id="btn-ad-alt" onclick="watchAd('alt')">تماشا</button>
       </div>
 
       <div class="group-label">وظایف شمارشی امروز (چرخش چرخ‌شانس)</div>
       <div id="spin-tasks-list"></div>
+    </section>
+
+    <!-- تب ۳: Share -->
+    <section class="section" id="tab-share">
+      <div class="card">
+        <div class="card-title">دعوت دوستان و دریافت اسپین</div>
+        <div class="card-sub">
+          تعداد دوستان دعوت‌شده شما: <b id="ui-refs-count">0</b> · هر دعوت موفق: <b>+1 Spin</b> و <b>+15 Coins</b><br/>
+          لینک دعوت اختصاصی شما آماده اشتراک‌گذاری در تلگرام است.
+        </div>
+        <div style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="gold-btn" onclick="inviteFriendReward()">ثبت دعوت و دریافت اسپین</button>
+          <button onclick="copyInviteLink()">کپی لینک دعوت</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ۴: Top (لیدربورد ۳ زیرتب) -->
+    <section class="section" id="tab-top">
+      <div class="card-title">Ranks</div>
+      <div class="card-sub">بیشترین فعالیت این فصل · چرخه ۷ روزه</div>
+
+      <div class="seg-3">
+        <button class="seg-btn active-seg" id="seg-ticket" onclick="setRankTab('ticket')">تیکت</button>
+        <button class="seg-btn" id="seg-invite" onclick="setRankTab('invite')">دعوت</button>
+        <button class="seg-btn" id="seg-spin" onclick="setRankTab('spin')">اسپین</button>
+      </div>
+
+      <div id="rank-content"></div>
+
+      <div class="me-rank-bar">
+        <span>#50+ شما</span>
+        <span id="ui-my-rank-val">0</span>
+      </div>
+    </section>
+
+    <!-- تب ۵: Me (پروفایل، VIP، تبدیل و برداشت) -->
+    <section class="section" id="tab-me">
+      <div class="vip-banner">
+        <div class="card-title" style="font-size:15px;">👑 VIP عضویت · سکه ها 2x!</div>
+        <div class="card-sub">چرخش بیشتر، جایزه بیشتر، دو برابر هیجان در کل بازی.</div>
+        <button class="gold-btn" style="margin-top:10px;" onclick="toggleVipStatus()">
+          <span id="ui-vip-btn-txt">→ VIP را باز کن</span>
+        </button>
+      </div>
+
+      <div class="stats-3">
+        <div class="stat-mini"><b id="ui-me-coins">0</b><span>Coins</span></div>
+        <div class="stat-mini"><b id="ui-me-spins">0</b><span>Spins</span></div>
+        <div class="stat-mini"><b id="ui-me-ton" style="color:var(--diamond)">0.0000</b><span>TON</span></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="card-sub" style="margin:0;">Cash out</div>
+            <div style="font-size:17px; font-weight:900; color:var(--diamond);" id="ui-me-cashout">0.0000 TON</div>
+          </div>
+          <button class="gold-btn" id="btn-cashout" onclick="requestCashout()">برداشت</button>
+        </div>
+        <div class="progress-track" style="margin-top:8px;">
+          <div class="progress-fill" id="ui-me-bar"></div>
+        </div>
+        <div class="goal-sub"><span id="ui-me-pct">0.0000 / 0.1500 TON (0%)</span><span>حداقل: 0.15 TON</span></div>
+      </div>
+
+      <div class="card">
+        <div class="swap-tabs">
+          <button class="seg-btn active-seg" id="swap-mode-convert" onclick="setSwapMode('convert')">Convert</button>
+          <button class="seg-btn" id="swap-mode-luck" onclick="setSwapMode('luck')">Try your luck</button>
+        </div>
+
+        <div class="card-sub">نرخ سودآور: <b>1 Coin = 0.000008 TON</b> (حفظ حاشیه سود تبلیغات)</div>
+
+        <div class="stepper-box">
+          <button onclick="stepConvertCoins(-1)">-</button>
+          <b id="ui-swap-coins">1</b>
+          <button onclick="stepConvertCoins(1)">+</button>
+          <button onclick="setMaxConvertCoins()">Max</button>
+        </div>
+
+        <div class="card-sub">
+          دریافت می‌کنید: <b style="color:var(--diamond)" id="ui-swap-ton-out">0.000008 TON</b>
+        </div>
+
+        <button class="gem-btn" style="width:100%; margin-top:8px;" onclick="executeCoinConvert()">Convert</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">کیف پول برداشت</div>
+        <div class="wallet-addr-row">
+          <span id="ui-wallet-addr">UQCw83Aw8Q...Cutv5b</span>
+          <div style="display:flex; gap:6px;">
+            <button style="padding:5px 9px; font-size:10px;" onclick="copyWalletAddr()">کپی</button>
+            <button style="padding:5px 9px; font-size:10px;" onclick="editWalletAddr()">تغییر</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="card-title">PAYOUTS</span>
+          <span class="payout-pill">All</span>
+        </div>
+        <div id="ui-payouts-list" class="card-sub">هنوز درخواستی ثبت نشده است.</div>
+        <div class="card-sub" style="margin-top:8px;">
+          مبالغ خرد TON ممکن است در برخی کیف‌پول‌ها با تاخیر یا به شکل متمرکز نمایش داده شوند؛ تاریخچه را در بخش PAYOUTS دنبال کنید.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span>📣 کانال</span>
+          <button style="padding:5px 10px; font-size:11px;" onclick="showToast('لینک کانال در تنظیمات ربات قرار می‌گیرد')">باز کردن</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>💬 تماس با پشتیبانی</span>
+          <button style="padding:5px 10px; font-size:11px;" onclick="showToast('پشتیبانی از طریق ربات تلگرام فعال است')">ارتباط</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- مودال Rules / Log -->
+  <div class="modal-backdrop" id="info-modal" onclick="onModalBackdrop(event)">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="modal-title" id="ui-modal-title">اطلاعات</span>
+        <button style="width:32px; height:32px; padding:0; border-radius:999px;" onclick="closeInfoModal()">✕</button>
+      </div>
+      <div class="card-sub" id="ui-modal-body"></div>
     </div>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('spin', this)">🎡 چرخ</button>
-    <button class="nav-btn" onclick="switchTab('vault', this)">⬆️ ارتقا</button>
-    <button class="nav-btn" onclick="switchTab('wallet', this)">💰 کیف پول</button>
-    <button class="nav-btn" onclick="switchTab('season', this)">👑 فصل</button>
+    <button class="nav-btn" id="nav-tasks" onclick="switchTabByName('tasks')">📋 Tasks</button>
+    <button class="nav-btn" id="nav-share" onclick="switchTabByName('share')">✈️ Share</button>
+    <button class="nav-btn active" id="nav-spin" onclick="switchTabByName('spin')">🎡 چرخش</button>
+    <button class="nav-btn" id="nav-top" onclick="switchTabByName('top')">🏆 Top</button>
+    <button class="nav-btn" id="nav-me" onclick="switchTabByName('me')">👤 Me</button>
   </nav>
 
   <script>
@@ -820,57 +958,79 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v3";
+    const STORAGE_KEY = "royal_gold_diamond_v4";
     const DAY_MS = 24 * 60 * 60 * 1000;
-    const SEASON_MS = 7 * DAY_MS;
     const DAILY_AD_CAP = 10;
     const AD_COOLDOWN_SEC = 30;
-    const GEMS_PER_TON = 4000; // 1,000 الماس = 0.25 TON
-    const NETWORK_FEE_TON = 0.02;
-    const MIN_WITHDRAW_TON = 0.5;
-    const WHEEL_TON_PRIZE = 0.02;
-    const WHEEL_TON_CHANCE = 1.2; // 1.2% برای حفظ حاشیه سود امن
+    const CASH_OUT_GOAL = 0.15;
+    const COIN_TO_TON_RATE = 0.000008; // نرخ محافظه‌کارانه برای سودآوری از تبلیغات
 
+    // 9 بخش چرخ شانس با شانس‌های تنظیم‌شده برای سودآوری
     const WHEEL_SLICES = [
-      { label: "+25 سکه", deg: 25.71, type: "coins", amount: 25 },
-      { label: "+1 الماس", deg: 77.14, type: "gems", amount: 1 },
-      { label: "+35 قفل‌شده", deg: 128.57, type: "locked", amount: 35 },
-      { label: "+1 بلیت", deg: 180.0, type: "tickets", amount: 1 },
-      { label: "+50 سکه", deg: 231.43, type: "coins", amount: 50 },
-      { label: "شانس مجدد", deg: 282.86, type: "retry", amount: 0 },
-      { label: "+0.02 TON", deg: 334.29, type: "ton", amount: WHEEL_TON_PRIZE }
+      { label: "+1 Coins", deg: 20, type: "coins", amount: 1, weight: 24 },
+      { label: "0.0001 TON", deg: 60, type: "ton", amount: 0.0001, weight: 14 },
+      { label: "+1 Spin", deg: 100, type: "spins", amount: 1, weight: 12 },
+      { label: "0.0002 TON", deg: 140, type: "ton", amount: 0.0002, weight: 6 },
+      { label: "Try again", deg: 180, type: "retry", amount: 0, weight: 18 },
+      { label: "0.005 TON", deg: 220, type: "ton", amount: 0.005, weight: 0.4 },
+      { label: "2x Coins", deg: 260, type: "boost", amount: 30, weight: 8 },
+      { label: "+3 Coins", deg: 300, type: "coins", amount: 3, weight: 15.6 },
+      { label: "0.0002 TON", deg: 340, type: "ton", amount: 0.0002, weight: 8 }
     ];
 
     const SPIN_MILESTONES = [
-      { id: "s4", target: 4, reward: 3, label: "۴ بار چرخش بزن" },
-      { id: "s8", target: 8, reward: 6, label: "۸ بار چرخش بزن" },
-      { id: "s14", target: 14, reward: 8, label: "۱۴ بار چرخش بزن" },
-      { id: "s22", target: 22, reward: 12, label: "۲۲ بار چرخش بزن" }
+      { id: "s5", target: 5, reward: 4, label: "۵ بار چرخش بزن" },
+      { id: "s12", target: 12, reward: 8, label: "۱۲ بار چرخش بزن" },
+      { id: "s25", target: 25, reward: 14, label: "۲۵ بار چرخش بزن" }
     ];
+
+    const LEADERBOARD_DATA = {
+      ticket: [
+        { rank: 1, name: "Morteza.tel", val: "1,649 تیکت" },
+        { rank: 2, name: "EidrisMuradi", val: "1,098 تیکت" },
+        { rank: 3, name: "Sadra", val: "1,066 تیکت" },
+        { rank: 4, name: "Reza", val: "1,027 تیکت" }
+      ],
+      invite: [
+        { rank: 1, name: "Fereshteh", val: "دعوت شده ۳" },
+        { rank: 2, name: "LEGEND", val: "دعوت شده ۲" },
+        { rank: 3, name: "Morteza", val: "دعوت شده ۲" },
+        { rank: 4, name: "Momo", val: "دعوت شده ۲" }
+      ],
+      spin: [
+        { rank: 1, name: "SR", val: "اسپین ۲۹۶" },
+        { rank: 2, name: "Chouiter", val: "اسپین ۲۶۱" },
+        { rank: 3, name: "Sh_Raeisi", val: "اسپین ۲۴۲" },
+        { rank: 4, name: "Gholamabbas", val: "اسپین ۲۰۷" }
+      ]
+    };
 
     function defaultState() {
       const now = Date.now();
+      const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
       return {
-        coins: 200,
-        gems: 1,
-        tonBalance: 0,
-        lockedCoins: 100,
-        tickets: 3,
-        energy: 50,
-        lastTick: now,
-        seasonStart: now,
+        username: tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "Royal Player" : "Royal Player",
+        handle: tgUser && tgUser.username ? `@${tgUser.username}` : "@royal_spin_user",
+        coins: 35,
+        spins: 5,
+        tonBalance: 0.0012,
+        refsCount: 0,
+        isVip: false,
+        boostUntil: 0,
+        bonusClaimedDay: "",
         dayKey: new Date(now).toISOString().slice(0, 10),
         adsGramToday: 0,
         altAdsToday: 0,
         spinsToday: 0,
         claimedMilestones: [],
-        seasonGemsEarned: 0,
-        withdrawRequestsCount: 0,
-        selectedConvertGems: 100,
         adsGramCooldownUntil: 0,
         altAdCooldownUntil: 0,
-        luckLvl: 1,
-        engLvl: 1,
+        rankTab: "ticket",
+        swapMode: "convert",
+        swapCoinsInput: 1,
+        walletAddr: "UQCw83Aw8Q...Cutv5b",
+        payouts: [],
+        logs: ["شروع بازی با 35 سکه و 5 اسپین"],
         wheelAngle: 0,
         isSpinning: false
       };
@@ -892,109 +1052,66 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    function addLog(text) {
+      state.logs.unshift(text);
+      state.logs = state.logs.slice(0, 15);
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => {
-        el.style.display = "none";
-      }, 2400);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2300);
     }
 
-    function getMaxEnergy() {
-      return 50 + (state.engLvl - 1) * 15;
-    }
-
-    // منطق شانس الماس دست‌نخورده باقی می‌ماند
-    function getGemChancePercent() {
-      return Math.min(20, 5 + (state.luckLvl - 1) * 1.5);
-    }
-
-    function getLuckUpgradeCost() {
-      return Math.round(130 * Math.pow(1.45, state.luckLvl - 1));
-    }
-
-    function getEnergyUpgradeCost() {
-      return Math.round(130 * Math.pow(1.48, state.engLvl - 1));
-    }
-
-    function syncTime() {
-      const now = Date.now();
-      const todayKey = new Date(now).toISOString().slice(0, 10);
+    function syncDay() {
+      const todayKey = new Date().toISOString().slice(0, 10);
       if (state.dayKey !== todayKey) {
         state.dayKey = todayKey;
         state.adsGramToday = 0;
         state.altAdsToday = 0;
         state.spinsToday = 0;
         state.claimedMilestones = [];
-      }
-
-      const elapsedSec = Math.max(0, (now - state.lastTick) / 1000);
-      if (elapsedSec > 0) {
-        const maxE = getMaxEnergy();
-        const regenPerSec = (1 + (state.engLvl - 1) * 0.25) / 15;
-        state.energy = Math.min(maxE, +(state.energy + elapsedSec * regenPerSec).toFixed(1));
-        state.lastTick = now;
-      }
-
-      if (now - state.seasonStart >= SEASON_MS) {
-        runSeasonReset(false);
-      }
-
-      saveState();
-    }
-
-    function runSeasonReset(manual) {
-      const bonusGems = Math.min(5, Math.floor(state.coins / 1800));
-      state.gems += bonusGems;
-      state.coins = 200 + bonusGems * 40;
-      state.lockedCoins = Math.min(state.lockedCoins, 150);
-      state.seasonGemsEarned = 0;
-      state.seasonStart = Date.now();
-      saveState();
-      render();
-      if (manual) {
-        showToast(`فصل جدید آغاز شد (+${bonusGems} الماس پاداش فصل)`);
+        saveState();
       }
     }
 
-    function pickWheelSliceIndex() {
-      const roll = Math.random() * 100;
-      if (roll < WHEEL_TON_CHANCE) {
-        return 6; // +0.02 TON (شانس محافظه‌کارانه برای سودآوری)
-      }
-      if (roll < WHEEL_TON_CHANCE + getGemChancePercent()) {
-        return 1; // +1 الماس
-      }
-      const regularPool = [0, 2, 3, 4, 5];
-      return regularPool[Math.floor(Math.random() * regularPool.length)];
+    function getCoinMult() {
+      const vipMult = state.isVip ? 2 : 1;
+      const boostMult = Date.now() < state.boostUntil ? 2 : 1;
+      return vipMult * boostMult;
     }
 
-    function spinWheel(mode) {
-      syncTime();
+    function pickWeightedSlice() {
+      const total = WHEEL_SLICES.reduce((acc, s) => acc + s.weight, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < WHEEL_SLICES.length; i++) {
+        r -= WHEEL_SLICES[i].weight;
+        if (r <= 0) return i;
+      }
+      return 0;
+    }
+
+    function spinWheel() {
+      syncDay();
       if (state.isSpinning) return;
+      const spinCostCoins = 7;
 
-      if (mode === "ticket") {
-        if (state.tickets < 1) {
-          showToast("بلیت کافی نداری! از مأموریت یا خرید بلیت استفاده کن.");
-          return;
-        }
-        state.tickets -= 1;
+      if (state.spins > 0) {
+        state.spins -= 1;
+      } else if (state.coins >= spinCostCoins) {
+        state.coins -= spinCostCoins;
       } else {
-        if (state.coins < 90) {
-          showToast("برای چرخش نقدی به ۹۰ سکه نیاز داری.");
-          return;
-        }
-        state.coins -= 90;
-        state.lockedCoins += 20;
+        showToast("اسپین یا سکه کافی نداری! از Tasks یا Bonus استفاده کن.");
+        return;
       }
 
       state.isSpinning = true;
       state.spinsToday += 1;
 
-      const chosenIdx = pickWheelSliceIndex();
-      const slice = WHEEL_SLICES[chosenIdx];
+      const idx = pickWeightedSlice();
+      const slice = WHEEL_SLICES[idx];
       const extraTurns = 5 * 360;
       const targetMod = (360 - slice.deg + 360) % 360;
       const currentMod = ((state.wheelAngle % 360) + 360) % 360;
@@ -1007,23 +1124,25 @@
 
       setTimeout(() => {
         if (slice.type === "coins") {
-          state.coins += slice.amount;
-          showToast(`+${slice.amount} سکه آزاد بردی!`);
-        } else if (slice.type === "gems") {
-          state.gems += slice.amount;
-          showToast(`+${slice.amount} الماس 💎 بردی!`);
-        } else if (slice.type === "locked") {
-          state.lockedCoins += slice.amount;
-          showToast(`+${slice.amount} سکه قفل‌شده به خزانه اضافه شد!`);
-        } else if (slice.type === "tickets") {
-          state.tickets += slice.amount;
-          showToast(`+${slice.amount} بلیت چرخش جایزه گرفتی!`);
+          const gained = slice.amount * getCoinMult();
+          state.coins += gained;
+          addLog(`+${gained} Coins از چرخ‌شانس`);
+          showToast(`+${gained} Coins بردی!`);
         } else if (slice.type === "ton") {
-          state.tonBalance = +(state.tonBalance + slice.amount).toFixed(4);
-          showToast(`+${slice.amount.toFixed(2)} TON به خزانه اضافه شد!`);
+          state.tonBalance = +(state.tonBalance + slice.amount).toFixed(5);
+          addLog(`+${slice.amount} TON از چرخ‌شانس`);
+          showToast(`+${slice.amount} TON بردی!`);
+        } else if (slice.type === "spins") {
+          state.spins += slice.amount;
+          addLog(`+${slice.amount} Spin اضافه`);
+          showToast(`+${slice.amount} Spin جایزه گرفتی!`);
+        } else if (slice.type === "boost") {
+          state.boostUntil = Math.max(Date.now(), state.boostUntil) + slice.amount * 1000;
+          addLog(`بوست 2x به مدت ${slice.amount}s فعال شد`);
+          showToast(`بوست سکه ۲x به مدت ${slice.amount} ثانیه فعال شد!`);
         } else {
-          state.tickets += 1;
-          showToast("شانس مجدد! ۱ بلیت برگشت داده شد.");
+          state.spins += 1;
+          showToast("Try again! یک اسپین برگشت داده شد.");
         }
         state.isSpinning = false;
         saveState();
@@ -1031,138 +1150,55 @@
       }, 3650);
     }
 
-    function openRoyalBox(tier, costGems) {
-      syncTime();
-      if (state.gems < costGems) {
-        showToast(`برای این جعبه به ${costGems} الماس 💎 نیاز داری.`);
+    function claimDailyBonus() {
+      syncDay();
+      if (state.bonusClaimedDay === state.dayKey) {
+        showToast("پاداش روزانه امروز دریافت شده است.");
         return;
       }
-      state.gems -= costGems;
-      const mult = tier === "bronze" ? 1 : tier === "gold" ? 2.4 : 5;
-      const winCoins = Math.round(95 * mult);
-      const winLocked = Math.round(110 * mult);
-      const winTickets = tier === "royal" ? 2 : 1;
-
-      state.coins += winCoins;
-      state.lockedCoins += winLocked;
-      state.tickets += winTickets;
+      state.bonusClaimedDay = state.dayKey;
+      state.spins += 2;
+      state.coins += 10 * getCoinMult();
+      addLog("دریافت Bonus روزانه (+2 Spin)");
       saveState();
       render();
-      showToast(`جعبه باز شد: +${winCoins} سکه، +${winLocked} قفل‌شده و +${winTickets} بلیت`);
+      showToast("بونوس روزانه دریافت شد: +2 Spin و سکه!");
     }
 
-    function convertCoinsToTicket() {
-      syncTime();
-      if (state.coins < 140) {
-        showToast("برای خرید بلیت به ۱۴۰ سکه نیاز داری.");
+    function activateCoinBoost() {
+      if (state.coins < 60) {
+        showToast("برای فعال‌سازی بوست به ۶۰ سکه نیاز داری.");
         return;
       }
-      state.coins -= 140;
-      state.tickets += 1;
+      state.coins -= 60;
+      state.boostUntil = Math.max(Date.now(), state.boostUntil) + 45 * 1000;
       saveState();
       render();
-      showToast("+1 بلیت چرخش خریداری شد!");
+      showToast("بوست سکه ۲x برای ۴۵ ثانیه فعال شد!");
     }
 
-    function craftTicketFromEnergy() {
-      syncTime();
-      if (state.energy < 30) {
-        showToast("به ۳۰ انرژی نیاز داری.");
-        return;
-      }
-      state.energy = +(state.energy - 30).toFixed(1);
-      state.tickets += 1;
+    function inviteFriendReward() {
+      state.refsCount += 1;
+      state.spins += 1;
+      state.coins += 15;
+      addLog(`دعوت دوست #${state.refsCount} (+1 Spin)`);
       saveState();
       render();
-      showToast("+1 بلیت با انرژی ساخته شد!");
+      showToast("دعوت ثبت شد: +1 Spin و +15 Coins!");
     }
 
-    function buyLuckUpgrade() {
-      syncTime();
-      const cost = getLuckUpgradeCost();
-      if (state.coins < cost) {
-        showToast("سکه آزاد کافی نیست.");
-        return;
-      }
-      state.coins -= cost;
-      state.luckLvl += 1;
-      saveState();
-      render();
-      showToast(`ارتقای ضریب شانس به سطح ${state.luckLvl} رسید!`);
-    }
-
-    function buyEnergyUpgrade() {
-      syncTime();
-      const cost = getEnergyUpgradeCost();
-      if (state.coins < cost) {
-        showToast("سکه آزاد کافی نیست.");
-        return;
-      }
-      state.coins -= cost;
-      state.engLvl += 1;
-      state.energy = Math.min(getMaxEnergy(), state.energy + 15);
-      saveState();
-      render();
-      showToast(`سقف انرژی به ${getMaxEnergy()} ارتقا یافت!`);
-    }
-
-    function convertCoinsToGem() {
-      syncTime();
-      const maxSeasonGems = 10;
-      const cost = 1500;
-      if (state.seasonGemsEarned >= maxSeasonGems) {
-        showToast("سقف تبدیل فصل به الماس پر شده است.");
-        return;
-      }
-      if (state.coins < cost) {
-        showToast("حداقل ۱٬۵۰۰ سکه آزاد برای ۱ الماس لازم است.");
-        return;
-      }
-      state.coins -= cost;
-      state.gems += 1;
-      state.seasonGemsEarned += 1;
-      saveState();
-      render();
-      showToast("+1 الماس 💎 به خزانه اضافه شد!");
-    }
-
-    function selectConvertAmount(val) {
-      state.selectedConvertGems = val;
-      saveState();
-      render();
-    }
-
-    function getEffectiveConvertGems() {
-      if (state.selectedConvertGems === "all") return state.gems;
-      return Math.min(state.gems, Number(state.selectedConvertGems) || 0);
-    }
-
-    function submitConvertRequest() {
-      syncTime();
-      const g = getEffectiveConvertGems();
-      const fromGemsTon = g / GEMS_PER_TON;
-      const totalAvailableTon = +(fromGemsTon + state.tonBalance).toFixed(4);
-      if (totalAvailableTon < MIN_WITHDRAW_TON) {
-        showToast(`حداقل برداشت ${MIN_WITHDRAW_TON} TON است.`);
-        return;
-      }
-      const netTon = Math.max(0, +(totalAvailableTon - NETWORK_FEE_TON).toFixed(4));
-      state.gems -= g;
-      state.tonBalance = 0;
-      state.withdrawRequestsCount += 1;
-      saveState();
-      render();
-      showToast(`درخواست (${netTon} TON خالص) ثبت شد.`);
+    function copyInviteLink() {
+      const link = `https://t.me/${state.handle.replace("@", "")}?start=ref`;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      showToast("لینک دعوت کپی شد.");
     }
 
     function watchAd(provider) {
-      syncTime();
+      syncDay();
       const now = Date.now();
-
       if (provider === "adsgram") {
         if (now < state.adsGramCooldownUntil) {
-          const sec = Math.ceil((state.adsGramCooldownUntil - now) / 1000);
-          showToast(`تایمر AdsGram: ${sec} ثانیه باقی‌مانده`);
+          showToast(`تایمر AdsGram: ${Math.ceil((state.adsGramCooldownUntil - now) / 1000)}s`);
           return;
         }
         if (state.adsGramToday >= DAILY_AD_CAP) {
@@ -1171,17 +1207,15 @@
         }
         state.adsGramToday += 1;
         state.adsGramCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
-        state.coins += 3;
-        const unlocked = Math.min(state.lockedCoins, 25);
-        state.lockedCoins -= unlocked;
-        state.coins += unlocked;
+        const gained = 3 * getCoinMult();
+        state.coins += gained;
+        addLog(`تبلیغ AdsGram (+${gained} Coins)`);
         saveState();
         render();
-        showToast(`+3 سکه و ${unlocked} سکه قفل‌شده آزاد شد!`);
+        showToast(`+${gained} Coins دریافت شد!`);
       } else {
         if (now < state.altAdCooldownUntil) {
-          const sec = Math.ceil((state.altAdCooldownUntil - now) / 1000);
-          showToast(`تایمر تبلیغ مکمل: ${sec} ثانیه باقی‌مانده`);
+          showToast(`تایمر تبلیغ مکمل: ${Math.ceil((state.altAdCooldownUntil - now) / 1000)}s`);
           return;
         }
         if (state.altAdsToday >= DAILY_AD_CAP) {
@@ -1190,142 +1224,248 @@
         }
         state.altAdsToday += 1;
         state.altAdCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
-        state.coins += 2;
-        state.energy = Math.min(getMaxEnergy(), +(state.energy + 15).toFixed(1));
+        const gained = 2 * getCoinMult();
+        state.coins += gained;
+        addLog(`تبلیغ مکمل (+${gained} Coins)`);
         saveState();
         render();
-        showToast("+2 سکه و +15 انرژی دریافت شد!");
+        showToast(`+${gained} Coins دریافت شد!`);
       }
     }
 
     function claimSpinMilestone(id) {
-      syncTime();
+      syncDay();
       const m = SPIN_MILESTONES.find(x => x.id === id);
-      if (!m || state.claimedMilestones.includes(id)) return;
-      if (state.spinsToday < m.target) {
-        showToast(`هنوز ${m.target} چرخش امروز کامل نشده است.`);
-        return;
-      }
+      if (!m || state.claimedMilestones.includes(id) || state.spinsToday < m.target) return;
       state.claimedMilestones.push(id);
       state.coins += m.reward;
       saveState();
       render();
-      showToast(`+${m.reward} سکه بابت «${m.label}» دریافت شد!`);
+      showToast(`+${m.reward} Coins دریافت شد!`);
     }
 
-    function openQuestsModal() {
-      syncTime();
+    function setRankTab(tab) {
+      state.rankTab = tab;
+      saveState();
       render();
-      document.getElementById("quests-modal").classList.add("open");
     }
 
-    function closeQuestsModal() {
-      document.getElementById("quests-modal").classList.remove("open");
+    function toggleVipStatus() {
+      state.isVip = !state.isVip;
+      saveState();
+      render();
+      showToast(state.isVip ? "عضویت VIP فعال شد (سکه 2x)!" : "عضویت VIP غیرفعال شد.");
     }
 
-    function onBackdropClick(e) {
-      if (e.target.id === "quests-modal") closeQuestsModal();
+    function setSwapMode(mode) {
+      state.swapMode = mode;
+      saveState();
+      render();
     }
 
-    function switchTab(tabName, btnEl) {
+    function stepConvertCoins(delta) {
+      state.swapCoinsInput = Math.max(1, Math.min(Math.max(1, state.coins), state.swapCoinsInput + delta));
+      saveState();
+      render();
+    }
+
+    function setMaxConvertCoins() {
+      state.swapCoinsInput = Math.max(1, state.coins);
+      saveState();
+      render();
+    }
+
+    function executeCoinConvert() {
+      const amt = Math.min(state.swapCoinsInput, state.coins);
+      if (amt <= 0) {
+        showToast("سکه کافی برای تبدیل نداری.");
+        return;
+      }
+      state.coins -= amt;
+      if (state.swapMode === "convert") {
+        const tonOut = +(amt * COIN_TO_TON_RATE).toFixed(6);
+        state.tonBalance = +(state.tonBalance + tonOut).toFixed(6);
+        addLog(`تبدیل ${amt} Coins به +${tonOut} TON`);
+        showToast(`+${tonOut} TON به موجودی اضافه شد!`);
+      } else {
+        const won = Math.random() < 0.35 ? +(amt * COIN_TO_TON_RATE * 2).toFixed(6) : 0;
+        state.tonBalance = +(state.tonBalance + won).toFixed(6);
+        showToast(won > 0 ? `شانس آوردی! +${won} TON` : "این بار شانس نیاوردی.");
+      }
+      state.swapCoinsInput = Math.max(1, Math.min(state.swapCoinsInput, Math.max(1, state.coins)));
+      saveState();
+      render();
+    }
+
+    function requestCashout() {
+      if (state.tonBalance < CASH_OUT_GOAL) {
+        showToast(`حداقل برداشت ${CASH_OUT_GOAL} TON است.`);
+        return;
+      }
+      const paid = +state.tonBalance.toFixed(5);
+      state.tonBalance = 0;
+      state.payouts.unshift(`${paid} TON · Completed`);
+      saveState();
+      render();
+      showToast(`درخواست برداشت ${paid} TON ثبت شد.`);
+    }
+
+    function copyWalletAddr() {
+      if (navigator.clipboard) navigator.clipboard.writeText(state.walletAddr).catch(() => {});
+      showToast("آدرس کیف پول کپی شد.");
+    }
+
+    function editWalletAddr() {
+      const next = prompt("آدرس کیف پول TON را وارد کنید:", state.walletAddr);
+      if (next && next.trim().length > 5) {
+        state.walletAddr = next.trim();
+        saveState();
+        render();
+        showToast("آدرس کیف پول به‌روزرسانی شد.");
+      }
+    }
+
+    function openInfoModal(type) {
+      const titleEl = document.getElementById("ui-modal-title");
+      const bodyEl = document.getElementById("ui-modal-body");
+      if (type === "rules") {
+        titleEl.textContent = "Rules · قوانین بازی و اقتصاد";
+        bodyEl.innerHTML = "• پاداش‌ها بر اساس درآمد تبلیغات تنظیم شده‌اند تا سیستم پایدار بماند.<br/>• هر تبلیغ دارای سقف روزانه و تایمر ۳۰ ثانیه‌ای جداگانه است.<br/>• برای برداشت واقعی در نسخه نهایی، اتصال به بک‌اند و تایید سرور ضروری است.";
+      } else {
+        titleEl.textContent = "Log · گزارش فعالیت‌های اخیر";
+        bodyEl.innerHTML = state.logs.map(x => `• ${x}`).join("<br/>");
+      }
+      document.getElementById("info-modal").classList.add("open");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("info-modal").classList.remove("open");
+    }
+
+    function onModalBackdrop(e) {
+      if (e.target.id === "info-modal") closeInfoModal();
+    }
+
+    function switchTabByName(name) {
+      const map = { tasks: "tab-tasks", share: "tab-share", spin: "tab-spin", top: "tab-top", me: "tab-me" };
+      const navMap = { tasks: "nav-tasks", share: "nav-share", spin: "nav-spin", top: "nav-top", me: "nav-me" };
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.getElementById("tab-" + tabName).classList.add("active");
+      document.getElementById(map[name]).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      btnEl.classList.add("active");
+      document.getElementById(navMap[name]).classList.add("active");
     }
 
     function render() {
       const now = Date.now();
-      const maxE = getMaxEnergy();
+      document.getElementById("ui-username").textContent = state.username;
+      document.getElementById("ui-handle").textContent = state.handle;
+      document.getElementById("ui-avatar").textContent = state.username.slice(0, 2).toUpperCase();
 
-      document.getElementById("ui-coins").textContent = state.coins.toLocaleString("fa-IR");
-      document.getElementById("ui-gems").textContent = state.gems.toLocaleString("fa-IR");
-      document.getElementById("ui-locked").textContent = state.lockedCoins.toLocaleString("fa-IR");
-      document.getElementById("ui-tickets").textContent = state.tickets.toLocaleString("fa-IR");
-      document.getElementById("ui-energy").textContent = `${Math.floor(state.energy)}/${maxE}`;
-      document.getElementById("ui-ton-bal").textContent = state.tonBalance.toFixed(4);
+      document.getElementById("ui-top-coins").textContent = state.coins.toLocaleString("fa-IR");
+      document.getElementById("ui-top-spins").textContent = state.spins.toLocaleString("fa-IR");
+      document.getElementById("ui-top-ton").textContent = state.tonBalance.toFixed(4);
 
-      const remDays = Math.ceil(Math.max(0, SEASON_MS - (now - state.seasonStart)) / DAY_MS);
-      document.getElementById("ui-cycle-left").textContent = `${remDays} روز`;
+      const remGoal = Math.max(0, CASH_OUT_GOAL - state.tonBalance).toFixed(4);
+      const pct = Math.min(100, Math.round((state.tonBalance / CASH_OUT_GOAL) * 100));
+      document.getElementById("ui-goal-text").textContent = `Need ${remGoal} TON to cash out`;
+      document.getElementById("ui-goal-pct").textContent = `${pct}%`;
+      document.getElementById("ui-goal-bar").style.width = `${pct}%`;
+      document.getElementById("ui-goal-cur").textContent = state.tonBalance.toFixed(4);
 
-      document.getElementById("btn-spin-ticket").disabled = state.isSpinning || state.tickets < 1;
-      document.getElementById("btn-spin-coin").disabled = state.isSpinning || state.coins < 90;
+      const boostLeft = Math.max(0, Math.ceil((state.boostUntil - now) / 1000));
+      document.getElementById("ui-boost-sec").textContent = `${boostLeft}s`;
+      document.getElementById("btn-center-spin").disabled = state.isSpinning;
 
-      document.getElementById("ui-luck-lvl").textContent = state.luckLvl;
-      const luckCost = getLuckUpgradeCost();
-      const btnLuck = document.getElementById("btn-up-luck");
-      btnLuck.textContent = `${luckCost} سکه`;
-      btnLuck.disabled = state.coins < luckCost;
-
-      document.getElementById("ui-eng-lvl").textContent = state.engLvl;
-      const engCost = getEnergyUpgradeCost();
-      const btnEng = document.getElementById("btn-up-eng");
-      btnEng.textContent = `${engCost} سکه`;
-      btnEng.disabled = state.coins < engCost;
-
-      const convGems = getEffectiveConvertGems();
-      const fromGemsTon = convGems / GEMS_PER_TON;
-      const totalTon = +(fromGemsTon + state.tonBalance).toFixed(4);
-      const netTon = totalTon >= MIN_WITHDRAW_TON ? Math.max(0, +(totalTon - NETWORK_FEE_TON).toFixed(4)) : 0;
-
-      document.getElementById("ui-wallet-gems").textContent = `${state.gems.toLocaleString("fa-IR")} 💎`;
-      document.getElementById("ui-wallet-ton-direct").textContent = `${state.tonBalance.toFixed(4)} TON`;
-      document.getElementById("ui-wallet-ton-est").textContent = (state.gems / GEMS_PER_TON).toFixed(4);
-
-      const sel = state.selectedConvertGems;
-      ["100", "500", "1000", "all"].forEach(k => {
-        const el = document.getElementById("pre-" + k);
-        if (el) el.classList.toggle("active-preset", String(sel) === k);
-      });
-
-      document.getElementById("ui-conv-gems").textContent = `${convGems.toLocaleString("fa-IR")} 💎`;
-      document.getElementById("ui-conv-from-gems").textContent = `${fromGemsTon.toFixed(4)} TON`;
-      document.getElementById("ui-conv-direct-ton").textContent = `${state.tonBalance.toFixed(4)} TON`;
-      document.getElementById("ui-conv-net").textContent = `${netTon.toFixed(4)} TON`;
-      document.getElementById("ui-withdraw-count").textContent = state.withdrawRequestsCount.toLocaleString("fa-IR");
-      document.getElementById("btn-submit-convert").disabled = totalTon < MIN_WITHDRAW_TON;
-
+      // Tasks
       const adGramCd = Math.max(0, Math.ceil((state.adsGramCooldownUntil - now) / 1000));
       const altAdCd = Math.max(0, Math.ceil((state.altAdCooldownUntil - now) / 1000));
-
       document.getElementById("ui-adgram-count").textContent = `${state.adsGramToday}/${DAILY_AD_CAP}/day`;
       document.getElementById("ui-altad-count").textContent = `${state.altAdsToday}/${DAILY_AD_CAP}/day`;
 
-      const btnAdGram = document.getElementById("btn-ad-adsgram");
-      btnAdGram.textContent = adGramCd > 0 ? `${adGramCd}s` : "تماشا";
-      btnAdGram.disabled = adGramCd > 0 || state.adsGramToday >= DAILY_AD_CAP;
+      const bGram = document.getElementById("btn-ad-adsgram");
+      bGram.textContent = adGramCd > 0 ? `${adGramCd}s` : "تماشا";
+      bGram.disabled = adGramCd > 0 || state.adsGramToday >= DAILY_AD_CAP;
 
-      const btnAdAlt = document.getElementById("btn-ad-alt");
-      btnAdAlt.textContent = altAdCd > 0 ? `${altAdCd}s` : "تماشا";
-      btnAdAlt.disabled = altAdCd > 0 || state.altAdsToday >= DAILY_AD_CAP;
+      const bAlt = document.getElementById("btn-ad-alt");
+      bAlt.textContent = altAdCd > 0 ? `${altAdCd}s` : "تماشا";
+      bAlt.disabled = altAdCd > 0 || state.altAdsToday >= DAILY_AD_CAP;
 
-      const listEl = document.getElementById("spin-tasks-list");
-      listEl.innerHTML = "";
+      const mList = document.getElementById("spin-tasks-list");
+      mList.innerHTML = "";
       SPIN_MILESTONES.forEach(m => {
         const claimed = state.claimedMilestones.includes(m.id);
         const ready = !claimed && state.spinsToday >= m.target;
         const prog = Math.min(state.spinsToday, m.target);
-
-        const row = document.createElement("div");
-        row.className = "task-row";
-        row.innerHTML = `
+        const div = document.createElement("div");
+        div.className = "task-row";
+        div.innerHTML = `
           <div class="task-icon">🎡</div>
           <div class="task-info">
             <div class="task-name">${m.label}</div>
-            <div class="task-meta"><span class="reward-txt">+${m.reward} سکه</span> · ${prog}/${m.target}</div>
+            <div class="task-meta"><span class="reward-txt">+${m.reward} Coins</span> · ${prog}/${m.target}</div>
           </div>
           <button class="${ready ? "claim-ready" : ""}" ${claimed || !ready ? "disabled" : ""} onclick="claimSpinMilestone('${m.id}')">
             ${claimed ? "✓" : ready ? "دریافت" : `${prog}/${m.target}`}
           </button>
         `;
-        listEl.appendChild(row);
+        mList.appendChild(div);
       });
+
+      // Share & Top
+      document.getElementById("ui-refs-count").textContent = state.refsCount;
+      ["ticket", "invite", "spin"].forEach(k => {
+        document.getElementById("seg-" + k).classList.toggle("active-seg", state.rankTab === k);
+      });
+
+      const items = LEADERBOARD_DATA[state.rankTab] || [];
+      const rBox = document.getElementById("rank-content");
+      const top3 = items.slice(0, 3);
+      const rest = items.slice(3);
+
+      let html = `<div class="top3-grid">`;
+      top3.forEach((u, i) => {
+        html += `
+          <div class="rank-card ${i === 0 ? "first-card" : ""}">
+            <div><span class="rank-badge">${u.rank}</span><div style="font-weight:800; font-size:13px;">${u.name}</div></div>
+            <div style="color:var(--gold-bright); font-weight:800; font-size:12px;">${u.val}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      rest.forEach(u => {
+        html += `<div class="rank-row"><span>#${u.rank} · <b>${u.name}</b></span><span style="color:var(--gold-bright); font-weight:800;">${u.val}</span></div>`;
+      });
+      rBox.innerHTML = html;
+
+      const myRankVal = state.rankTab === "invite" ? `دعوت شده ${state.refsCount}` : `اسپین امروز ${state.spinsToday}`;
+      document.getElementById("ui-my-rank-val").textContent = myRankVal;
+
+      // Me
+      document.getElementById("ui-me-coins").textContent = state.coins.toLocaleString("fa-IR");
+      document.getElementById("ui-me-spins").textContent = state.spins.toLocaleString("fa-IR");
+      document.getElementById("ui-me-ton").textContent = state.tonBalance.toFixed(4);
+      document.getElementById("ui-me-cashout").textContent = `${state.tonBalance.toFixed(4)} TON`;
+      document.getElementById("ui-me-bar").style.width = `${pct}%`;
+      document.getElementById("ui-me-pct").textContent = `${state.tonBalance.toFixed(4)} / ${CASH_OUT_GOAL.toFixed(2)} TON (${pct}%)`;
+      document.getElementById("btn-cashout").disabled = state.tonBalance < CASH_OUT_GOAL;
+      document.getElementById("ui-vip-btn-txt").textContent = state.isVip ? "✓ VIP فعال است (2x)" : "→ VIP را باز کن";
+
+      document.getElementById("swap-mode-convert").classList.toggle("active-seg", state.swapMode === "convert");
+      document.getElementById("swap-mode-luck").classList.toggle("active-seg", state.swapMode === "luck");
+
+      const cAmt = Math.min(state.swapCoinsInput, Math.max(1, state.coins));
+      document.getElementById("ui-swap-coins").textContent = cAmt;
+      document.getElementById("ui-swap-ton-out").textContent = `${(cAmt * COIN_TO_TON_RATE).toFixed(6)} TON`;
+      document.getElementById("ui-wallet-addr").textContent = state.walletAddr;
+
+      const pList = document.getElementById("ui-payouts-list");
+      pList.innerHTML = state.payouts.length ? state.payouts.map(x => `• ${x}`).join("<br/>") : "هنوز درخواستی ثبت نشده است.";
     }
 
-    syncTime();
+    syncDay();
     render();
     setInterval(() => {
-      syncTime();
+      syncDay();
       render();
     }, 1000);
   </script>
