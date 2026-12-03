@@ -545,10 +545,11 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "merge_eco_state_v2";
+    const STORAGE_KEY = "merge_eco_state_v3";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const CYCLE_MS = 7 * DAY_MS;
     const DAILY_AD_CAP = 10;
+    const AD_COOLDOWN_SEC = 30;
     const ICONS = ["", "🥚", "🐣", "🐥", "🦆", "🦢", "🦅", "👑"];
 
     const MERGE_MILESTONES = [
@@ -574,7 +575,8 @@
         mergesToday: 0,
         claimedMilestones: [],
         channelClaimedToday: false,
-        adCooldownUntil: 0,
+        adsGramCooldownUntil: 0,
+        altAdCooldownUntil: 0,
         multLvl: 1,
         engLvl: 1,
         boostUntil: 0,
@@ -774,20 +776,20 @@
     function watchQuestAd(provider) {
       syncTimeAndEconomy();
       const now = Date.now();
-      if (now < state.adCooldownUntil) {
-        const sec = Math.ceil((state.adCooldownUntil - now) / 1000);
-        showToast(`کمی صبر کن (${sec} ثانیه)`);
-        return;
-      }
 
       if (provider === "adsgram") {
+        if (now < state.adsGramCooldownUntil) {
+          const sec = Math.ceil((state.adsGramCooldownUntil - now) / 1000);
+          showToast(`AdsGram در حال انتظار است (${sec} ثانیه)`);
+          return;
+        }
         if (state.adsGramToday >= DAILY_AD_CAP) {
           showToast("سقف تبلیغ AdsGram امروز پر شده است.");
           return;
         }
         // محل اتصال SDK واقعی AdsGram
         state.adsGramToday += 1;
-        state.adCooldownUntil = now + 10 * 1000;
+        state.adsGramCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
         state.coins += 3;
         const unlocked = Math.min(state.lockedCoins, 25);
         state.lockedCoins -= unlocked;
@@ -796,12 +798,17 @@
         render();
         showToast(`+3 سکه و ${unlocked} سکه قفل‌شده آزاد شد!`);
       } else {
+        if (now < state.altAdCooldownUntil) {
+          const sec = Math.ceil((state.altAdCooldownUntil - now) / 1000);
+          showToast(`تبلیغ مکمل در حال انتظار است (${sec} ثانیه)`);
+          return;
+        }
         if (state.altAdsToday >= DAILY_AD_CAP) {
           showToast("سقف تبلیغ مکمل امروز پر شده است.");
           return;
         }
         state.altAdsToday += 1;
-        state.adCooldownUntil = now + 10 * 1000;
+        state.altAdCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
         state.coins += 2;
         state.energy = Math.min(getMaxEnergy(), +(state.energy + 10).toFixed(1));
         saveState();
@@ -975,17 +982,20 @@
       document.getElementById("ui-boost-status").textContent =
         boostLeftSec > 0 ? `فعال (${boostLeftSec} ثانیه باقی‌مانده)` : "غیرفعال (هزینه: 150 سکه)";
 
-      const cdSec = Math.max(0, Math.ceil((state.adCooldownUntil - Date.now()) / 1000));
+      const now = Date.now();
+      const adGramCdSec = Math.max(0, Math.ceil((state.adsGramCooldownUntil - now) / 1000));
+      const altAdCdSec = Math.max(0, Math.ceil((state.altAdCooldownUntil - now) / 1000));
+
       document.getElementById("ui-adgram-count").textContent = `${state.adsGramToday}/${DAILY_AD_CAP}/day`;
       document.getElementById("ui-altad-count").textContent = `${state.altAdsToday}/${DAILY_AD_CAP}/day`;
 
       const btnAdGram = document.getElementById("btn-ad-adsgram");
-      btnAdGram.textContent = cdSec > 0 ? `${cdSec}s` : "تماشا";
-      btnAdGram.disabled = cdSec > 0 || state.adsGramToday >= DAILY_AD_CAP;
+      btnAdGram.textContent = adGramCdSec > 0 ? `${adGramCdSec}s` : "تماشا";
+      btnAdGram.disabled = adGramCdSec > 0 || state.adsGramToday >= DAILY_AD_CAP;
 
       const btnAdAlt = document.getElementById("btn-ad-alt");
-      btnAdAlt.textContent = cdSec > 0 ? `${cdSec}s` : "تماشا";
-      btnAdAlt.disabled = cdSec > 0 || state.altAdsToday >= DAILY_AD_CAP;
+      btnAdAlt.textContent = altAdCdSec > 0 ? `${altAdCdSec}s` : "تماشا";
+      btnAdAlt.disabled = altAdCdSec > 0 || state.altAdsToday >= DAILY_AD_CAP;
 
       const tasksContainer = document.getElementById("merge-tasks-list");
       tasksContainer.innerHTML = "";
