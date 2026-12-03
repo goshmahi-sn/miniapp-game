@@ -148,17 +148,17 @@
 
     .actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     button {
       border: none;
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
@@ -174,6 +174,18 @@
 
     button.ad-btn {
       background: linear-gradient(135deg, #7c3aed, #2563eb);
+      border: none;
+    }
+
+    button.quest-btn {
+      background: #27203d;
+      border-color: rgba(192, 132, 252, 0.35);
+      color: #e9d5ff;
+    }
+
+    button.claim-ready {
+      background: var(--accent);
+      color: #111;
       border: none;
     }
 
@@ -216,6 +228,105 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--accent);
       white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 9, 14, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #141923;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 14px 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 8px;
+    }
+
+    .task-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .task-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .task-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .task-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .task-reward {
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .bottom-nav {
@@ -290,8 +401,9 @@
     <!-- بخش بازی Merge -->
     <section class="section active" id="tab-game">
       <div class="actions">
-        <button class="primary" id="btn-spawn" onclick="spawnItem()">➕ ساخت آیتم (⚡10)</button>
-        <button class="ad-btn" onclick="watchAdForEconomy()">🎬 تبلیغ: انرژی + آزادسازی</button>
+        <button class="primary" id="btn-spawn" onclick="spawnItem()">➕ ساخت (⚡10)</button>
+        <button class="ad-btn" onclick="watchAdForEconomy()">🎬 تبلیغ</button>
+        <button class="quest-btn" onclick="openQuestsModal()">📋 مأموریت‌ها</button>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -302,7 +414,7 @@
           <span class="badge">واحد پیشرفت بازی</span>
         </div>
         <div class="card-desc">
-          روی یک آیتم بزن و روی آیتم هم‌سطح دیگر بزن تا ادغام شوند و سطح بالاتری بسازند. بخشی از تولید سکه به صورت قفل‌شده ذخیره می‌شود تا با تبلیغ یا تسک آزاد شود و از تورم سکه جلوگیری کند.
+          روی یک آیتم بزن و روی آیتم هم‌سطح دیگر بزن تا ادغام شوند. بخشی از تولید سکه به صورت قفل‌شده ذخیره می‌شود تا با تبلیغ یا تسک آزاد شود و از تورم سکه جلوگیری کند.
         </div>
       </div>
     </section>
@@ -342,16 +454,6 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">تسک روزانه (با سقف و بازده نزولی)</div>
-            <div class="card-desc" id="ui-daily-task-desc">امروز: 0/5 بار دریافت</div>
-          </div>
-          <button onclick="claimDailyTask()">دریافت</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
             <div class="card-title">تبدیل مازاد دوره به مدال فصل 🏅</div>
             <div class="card-desc">هر 500 سکه آزاد = 1 مدال (حداکثر 20 مدال در هر دوره)</div>
           </div>
@@ -367,9 +469,9 @@
         <div class="card-desc">
           1. <b>هزینه‌های پلکانی:</b> قیمت ارتقاها و اسلات‌های قفل‌شده با رشد سطح افزایش می‌یابد.<br/>
           2. <b>مخزن جذب بی‌نهایت:</b> ارتقای ضریب تولید بدون سقف است تا همیشه دلیل منطقی برای خرج کردن سکه در بازی وجود داشته باشد.<br/>
-          3. <b>سقف و کاهش بازده روزانه:</b> دریافت‌های تکراری روزانه محدود و از یک حد به بعد کم‌بازده‌تر می‌شوند.<br/>
+          3. <b>سقف و پاداش کنترل‌شده روزانه:</b> تبلیغات سقف روزانه دارند و وظایف شمارشی با اعداد کوچک و مرحله‌ای پاداش می‌دهند.<br/>
           4. <b>سکه قفل‌شده:</b> آزادسازی تدریجی با تبلیغ، ارزش تعامل واقعی را بالا می‌برد.<br/>
-          5. <b>چرخه دوره‌ای (۷ روزه):</b> در پایان دوره، بخش مازاد به مدال و بوستر تبدیل می‌شود تا اقتصاد بازی کهنه نشود.
+          5. <b>چرخه دوره‌ای (۷ روزه):</b> در پایان دوره، بخش مازاد به مدال تبدیل می‌شود تا اقتصاد بازی کهنه نشود.
         </div>
       </div>
       <div class="card">
@@ -384,10 +486,56 @@
     </section>
   </div>
 
+  <!-- مودال مأموریت‌ها و وظایف روزانه -->
+  <div class="modal-backdrop" id="quests-modal" onclick="onBackdropClick(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-title">⭐ مأموریت‌ها و وظایف روزانه</span>
+        <button class="close-btn" onclick="closeQuestsModal()">✕</button>
+      </div>
+
+      <div class="group-label">تماشای تبلیغ (سقف روزانه)</div>
+      <div class="task-row">
+        <div class="task-icon">🎬</div>
+        <div class="task-info">
+          <div class="task-name">تماشای تبلیغ AdsGram</div>
+          <div class="task-meta">
+            <span class="task-reward">+3 سکه</span> + آزادسازی · <span id="ui-adgram-count">0/10/day</span>
+          </div>
+        </div>
+        <button id="btn-ad-adsgram" onclick="watchQuestAd('adsgram')">تماشا</button>
+      </div>
+
+      <div class="task-row">
+        <div class="task-icon">📺</div>
+        <div class="task-info">
+          <div class="task-name">تماشای تبلیغ مکمل / جایگزین</div>
+          <div class="task-meta">
+            <span class="task-reward">+2 سکه</span> + انرژی · <span id="ui-altad-count">0/10/day</span>
+          </div>
+        </div>
+        <button id="btn-ad-alt" onclick="watchQuestAd('alt')">تماشا</button>
+      </div>
+
+      <div class="group-label">وظایف امروز (ادغام آیتم‌ها)</div>
+      <div id="merge-tasks-list"></div>
+
+      <div class="group-label">مأموریت‌های ویژه</div>
+      <div class="task-row">
+        <div class="task-icon">📣</div>
+        <div class="task-info">
+          <div class="task-name">مشاهده کانال به‌روزرسانی‌ها</div>
+          <div class="task-meta"><span class="task-reward">+3 سکه</span> · یک‌بار در روز</div>
+        </div>
+        <button id="btn-channel-task" onclick="claimChannelTask()">برو</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-btn active" onclick="switchTab('game', this)">🎮 بازی</button>
-    <button class="nav-btn" onclick="switchTab('upgrades', this)">⬆️ ارتقا و تسک</button>
-    <button class="nav-btn" onclick="switchTab('economy', this)">⚖️ تعادل اقتصاد</button>
+    <button class="nav-btn" onclick="switchTab('upgrades', this)">⬆️ ارتقا</button>
+    <button class="nav-btn" onclick="switchTab('economy', this)">⚖️ اقتصاد</button>
   </nav>
 
   <script>
@@ -397,10 +545,18 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "merge_eco_state_v1";
+    const STORAGE_KEY = "merge_eco_state_v2";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const CYCLE_MS = 7 * DAY_MS;
+    const DAILY_AD_CAP = 10;
     const ICONS = ["", "🥚", "🐣", "🐥", "🦆", "🦢", "🦅", "👑"];
+
+    const MERGE_MILESTONES = [
+      { id: "m5", target: 5, reward: 3, label: "ادغام را بزن ۵" },
+      { id: "m10", target: 10, reward: 6, label: "ادغام را بزن ۱۰" },
+      { id: "m15", target: 15, reward: 6, label: "ادغام را بزن ۱۵" },
+      { id: "m20", target: 20, reward: 9, label: "ادغام را بزن ۲۰" }
+    ];
 
     function defaultState() {
       const now = Date.now();
@@ -413,12 +569,16 @@
         lastTick: now,
         cycleStart: now,
         dayKey: new Date(now).toISOString().slice(0, 10),
-        dailyClaims: 0,
+        adsGramToday: 0,
+        altAdsToday: 0,
+        mergesToday: 0,
+        claimedMilestones: [],
+        channelClaimedToday: false,
+        adCooldownUntil: 0,
         multLvl: 1,
         engLvl: 1,
         boostUntil: 0,
         selectedIdx: null,
-        // 9 خانه: 6 خانه اول باز، 3 خانه آخر قفل با هزینه پلکانی
         slots: [
           { unlocked: true, level: 1, unlockCost: 0 },
           { unlocked: true, level: 1, unlockCost: 0 },
@@ -464,7 +624,6 @@
     }
 
     function getEnergyRegenPerSec() {
-      // هر 12 ثانیه 1 انرژی پایه + ارتقا
       return (1 + (state.engLvl - 1) * 0.25) / 12;
     }
 
@@ -485,7 +644,6 @@
     }
 
     function getMultUpgradeCost() {
-      // رشد پلکانی هزینه ارتقای بی‌نهایت
       return Math.round(80 * Math.pow(1.42, state.multLvl - 1));
     }
 
@@ -498,7 +656,11 @@
       const todayKey = new Date(now).toISOString().slice(0, 10);
       if (state.dayKey !== todayKey) {
         state.dayKey = todayKey;
-        state.dailyClaims = 0;
+        state.adsGramToday = 0;
+        state.altAdsToday = 0;
+        state.mergesToday = 0;
+        state.claimedMilestones = [];
+        state.channelClaimedToday = false;
       }
 
       const elapsedSec = Math.max(0, (now - state.lastTick) / 1000);
@@ -507,11 +669,8 @@
         state.energy = Math.min(maxE, +(state.energy + elapsedSec * getEnergyRegenPerSec()).toFixed(1));
 
         const totalProduced = getGridIncomePerSec() * elapsedSec;
-        // 75% سکه آزاد و 25% سکه قفل‌شده برای کنترل تورم
-        const freePart = totalProduced * 0.75;
-        const lockedPart = totalProduced * 0.25;
-        state.coins = Math.floor(state.coins + freePart);
-        state.lockedCoins = Math.floor(state.lockedCoins + lockedPart);
+        state.coins = Math.floor(state.coins + totalProduced * 0.75);
+        state.lockedCoins = Math.floor(state.lockedCoins + totalProduced * 0.25);
         state.lastTick = now;
       }
 
@@ -596,7 +755,8 @@
         slot.level += 1;
         fromSlot.level = 0;
         state.selectedIdx = null;
-        const mergeReward = slot.level * 12;
+        state.mergesToday += 1;
+        const mergeReward = slot.level * 4;
         state.coins += mergeReward;
         showToast(`ادغام موفق! سطح ${slot.level} (+${mergeReward} سکه)`);
       } else {
@@ -608,16 +768,74 @@
     }
 
     function watchAdForEconomy() {
-      // محل اتصال SDK واقعی تبلیغات (مانند AdsGram) در آینده
+      openQuestsModal();
+    }
+
+    function watchQuestAd(provider) {
       syncTimeAndEconomy();
-      const maxE = getMaxEnergy();
-      state.energy = Math.min(maxE, +(state.energy + 20).toFixed(1));
-      const unlockAmt = Math.min(state.lockedCoins, 60);
-      state.lockedCoins -= unlockAmt;
-      state.coins += unlockAmt;
+      const now = Date.now();
+      if (now < state.adCooldownUntil) {
+        const sec = Math.ceil((state.adCooldownUntil - now) / 1000);
+        showToast(`کمی صبر کن (${sec} ثانیه)`);
+        return;
+      }
+
+      if (provider === "adsgram") {
+        if (state.adsGramToday >= DAILY_AD_CAP) {
+          showToast("سقف تبلیغ AdsGram امروز پر شده است.");
+          return;
+        }
+        // محل اتصال SDK واقعی AdsGram
+        state.adsGramToday += 1;
+        state.adCooldownUntil = now + 10 * 1000;
+        state.coins += 3;
+        const unlocked = Math.min(state.lockedCoins, 25);
+        state.lockedCoins -= unlocked;
+        state.coins += unlocked;
+        saveState();
+        render();
+        showToast(`+3 سکه و ${unlocked} سکه قفل‌شده آزاد شد!`);
+      } else {
+        if (state.altAdsToday >= DAILY_AD_CAP) {
+          showToast("سقف تبلیغ مکمل امروز پر شده است.");
+          return;
+        }
+        state.altAdsToday += 1;
+        state.adCooldownUntil = now + 10 * 1000;
+        state.coins += 2;
+        state.energy = Math.min(getMaxEnergy(), +(state.energy + 10).toFixed(1));
+        saveState();
+        render();
+        showToast("+2 سکه و +10 انرژی دریافت شد!");
+      }
+    }
+
+    function claimMilestone(id) {
+      syncTimeAndEconomy();
+      const m = MERGE_MILESTONES.find(x => x.id === id);
+      if (!m || state.claimedMilestones.includes(id)) return;
+      if (state.mergesToday < m.target) {
+        showToast(`هنوز ${m.target} ادغام امروز کامل نشده است.`);
+        return;
+      }
+      state.claimedMilestones.push(id);
+      state.coins += m.reward;
       saveState();
       render();
-      showToast(`+20 انرژی و ${unlockAmt} سکه قفل‌شده آزاد شد!`);
+      showToast(`+${m.reward} سکه بابت «${m.label}» دریافت شد!`);
+    }
+
+    function claimChannelTask() {
+      syncTimeAndEconomy();
+      if (state.channelClaimedToday) {
+        showToast("پاداش امروز این مأموریت دریافت شده است.");
+        return;
+      }
+      state.channelClaimedToday = true;
+      state.coins += 3;
+      saveState();
+      render();
+      showToast("+3 سکه دریافت شد!");
     }
 
     function buyMultUpgrade() {
@@ -664,23 +882,6 @@
       showToast("بوستر ۲x به مدت ۳ دقیقه فعال شد!");
     }
 
-    function claimDailyTask() {
-      syncTimeAndEconomy();
-      // سقف روزانه 5 بار + کاهش بازده نزولی از بار سوم به بعد
-      const dailyCap = 5;
-      if (state.dailyClaims >= dailyCap) {
-        showToast("سقف دریافت روزانه تکمیل شده است.");
-        return;
-      }
-      const n = state.dailyClaims + 1;
-      const reward = n <= 2 ? 70 : n <= 4 ? 40 : 20;
-      state.dailyClaims = n;
-      state.coins += reward;
-      saveState();
-      render();
-      showToast(`+${reward} سکه دریافت شد (${n}/${dailyCap})`);
-    }
-
     function convertToSeasonMedal() {
       syncTimeAndEconomy();
       const maxSeasonMedals = 20;
@@ -699,6 +900,20 @@
       saveState();
       render();
       showToast("+1 مدال فصل دریافت شد!");
+    }
+
+    function openQuestsModal() {
+      syncTimeAndEconomy();
+      render();
+      document.getElementById("quests-modal").classList.add("open");
+    }
+
+    function closeQuestsModal() {
+      document.getElementById("quests-modal").classList.remove("open");
+    }
+
+    function onBackdropClick(e) {
+      if (e.target.id === "quests-modal") closeQuestsModal();
     }
 
     function switchTab(tabName, btnEl) {
@@ -760,10 +975,43 @@
       document.getElementById("ui-boost-status").textContent =
         boostLeftSec > 0 ? `فعال (${boostLeftSec} ثانیه باقی‌مانده)` : "غیرفعال (هزینه: 150 سکه)";
 
-      const nextClaim = state.dailyClaims + 1;
-      const nextReward = nextClaim <= 2 ? 70 : nextClaim <= 4 ? 40 : 20;
-      document.getElementById("ui-daily-task-desc").textContent =
-        `امروز: ${state.dailyClaims}/5 بار | دریافت بعدی: +${nextReward} سکه`;
+      const cdSec = Math.max(0, Math.ceil((state.adCooldownUntil - Date.now()) / 1000));
+      document.getElementById("ui-adgram-count").textContent = `${state.adsGramToday}/${DAILY_AD_CAP}/day`;
+      document.getElementById("ui-altad-count").textContent = `${state.altAdsToday}/${DAILY_AD_CAP}/day`;
+
+      const btnAdGram = document.getElementById("btn-ad-adsgram");
+      btnAdGram.textContent = cdSec > 0 ? `${cdSec}s` : "تماشا";
+      btnAdGram.disabled = cdSec > 0 || state.adsGramToday >= DAILY_AD_CAP;
+
+      const btnAdAlt = document.getElementById("btn-ad-alt");
+      btnAdAlt.textContent = cdSec > 0 ? `${cdSec}s` : "تماشا";
+      btnAdAlt.disabled = cdSec > 0 || state.altAdsToday >= DAILY_AD_CAP;
+
+      const tasksContainer = document.getElementById("merge-tasks-list");
+      tasksContainer.innerHTML = "";
+      MERGE_MILESTONES.forEach(m => {
+        const claimed = state.claimedMilestones.includes(m.id);
+        const ready = !claimed && state.mergesToday >= m.target;
+        const prog = Math.min(state.mergesToday, m.target);
+
+        const row = document.createElement("div");
+        row.className = "task-row";
+        row.innerHTML = `
+          <div class="task-icon">🧩</div>
+          <div class="task-info">
+            <div class="task-name">${m.label}</div>
+            <div class="task-meta"><span class="task-reward">+${m.reward} سکه</span> · ${prog}/${m.target}</div>
+          </div>
+          <button class="${ready ? "claim-ready" : ""}" ${claimed || !ready ? "disabled" : ""} onclick="claimMilestone('${m.id}')">
+            ${claimed ? "✓" : ready ? "دریافت" : `${prog}/${m.target}`}
+          </button>
+        `;
+        tasksContainer.appendChild(row);
+      });
+
+      const btnChannel = document.getElementById("btn-channel-task");
+      btnChannel.textContent = state.channelClaimedToday ? "✓" : "برو";
+      btnChannel.disabled = state.channelClaimedToday;
     }
 
     syncTimeAndEconomy();
