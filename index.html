@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Merge Economy Mini App</title>
+  <title>Royal Gold & Diamond Spin</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0f131a;
-      --card: #181f2c;
-      --card-2: #20293a;
-      --accent: #f5b942;
-      --accent-2: #38bdf8;
-      --locked: #a855f7;
-      --ok: #22c55e;
-      --text: #f3f6fb;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg-dark: #090806;
+      --bg-grad: radial-gradient(circle at 50% 0%, #261b07 0%, #0d0b07 52%, #070605 100%);
+      --card: rgba(26, 21, 12, 0.9);
+      --card-elev: rgba(38, 30, 16, 0.95);
+      --gold: #f7c948;
+      --gold-bright: #ffe885;
+      --gold-dim: #9e7619;
+      --diamond: #5eead4;
+      --diamond-glow: rgba(94, 234, 212, 0.25);
+      --locked: #c084fc;
+      --text: #fffbeb;
+      --muted: #b8a88a;
+      --border-gold: rgba(247, 201, 72, 0.26);
     }
 
     * {
@@ -28,60 +31,95 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Vazirmatn", sans-serif;
-      background: var(--bg);
+      background: var(--bg-grad);
+      background-color: var(--bg-dark);
       color: var(--text);
-      padding-bottom: 76px;
+      min-height: 100vh;
+      padding-bottom: 78px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 19, 26, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(11, 9, 5, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
       padding: 12px 14px;
     }
 
-    .stats-row {
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), #d99b16);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.3px;
+    }
+
+    .season-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(247, 201, 72, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .balances {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 8px;
     }
 
-    .stat-box {
+    .bal-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
       padding: 8px 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 133, 0.12);
     }
 
-    .stat-label {
-      font-size: 11px;
+    .bal-label {
+      font-size: 10px;
       color: var(--muted);
     }
 
-    .stat-val {
+    .bal-val {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 2px;
     }
 
-    .sub-stats {
+    .bal-coin { color: var(--gold-bright); }
+    .bal-gem { color: var(--diamond); }
+    .bal-lock { color: var(--locked); }
+
+    .meta-strip {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+
+    .meta-strip b {
+      color: var(--text);
     }
 
     .container {
-      padding: 14px;
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
+      padding: 14px;
     }
 
     .section {
@@ -92,113 +130,150 @@
       display: block;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0 16px;
+    /* چرخ شانس لوکس */
+    .wheel-stage {
+      position: relative;
+      width: 266px;
+      height: 266px;
+      margin: 10px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .cell {
-      aspect-ratio: 1;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: 0;
+      height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--gold-bright);
+      filter: drop-shadow(0 3px 8px rgba(247, 201, 72, 0.65));
+    }
+
+    .wheel-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(145deg, #ffe885, #b88618, #ffe885, #7d570b);
+      box-shadow: 0 0 32px rgba(247, 201, 72, 0.22), inset 0 0 14px rgba(0, 0, 0, 0.7);
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      background: conic-gradient(
+        #231a09 0deg 60deg,
+        #36270c 60deg 120deg,
+        #1b150a 120deg 180deg,
+        #3d2c0d 180deg 240deg,
+        #221909 240deg 300deg,
+        #33240b 300deg 360deg
+      );
+      transition: transform 3.4s cubic-bezier(0.16, 0.88, 0.24, 1);
+      border: 2px solid rgba(255, 232, 133, 0.45);
+    }
+
+    .slice-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .wheel-center {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2d210b, #140f06);
+      border: 2px solid var(--gold);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .cell.selected {
-      border-color: var(--accent);
-      transform: scale(0.97);
-      box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.25);
-    }
-
-    .cell.locked-slot {
-      background: repeating-linear-gradient(
-        -45deg,
-        #151a24,
-        #151a24 8px,
-        #1b2230 8px,
-        #1b2230 16px
-      );
-      border-style: dashed;
-    }
-
-    .item-lvl {
+      z-index: 5;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
       font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--gold-bright);
     }
 
-    .item-icon {
-      font-size: 26px;
-      margin: 2px 0;
-    }
-
-    .item-rate {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .actions {
+    .action-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     button {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 10px;
+      border-radius: 13px;
+      padding: 11px 12px;
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
       color: var(--text);
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      background: var(--card-elev);
+      border: 1px solid var(--border-gold);
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
-    button.primary {
-      background: var(--accent);
-      color: #111;
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button.gold-btn {
+      background: linear-gradient(135deg, #ffe270, #eab308, #b47b0b);
+      color: #161004;
       border: none;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.32);
     }
 
-    button.ad-btn {
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      border: none;
-    }
-
-    button.quest-btn {
-      background: #27203d;
-      border-color: rgba(192, 132, 252, 0.35);
-      color: #e9d5ff;
+    button.gem-btn {
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.2), rgba(20, 184, 166, 0.12));
+      border-color: rgba(94, 234, 212, 0.45);
+      color: var(--diamond);
     }
 
     button.claim-ready {
-      background: var(--accent);
-      color: #111;
+      background: linear-gradient(135deg, #ffe270, #eab308);
+      color: #161004;
       border: none;
     }
 
     button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border: 1px solid var(--border-gold);
+      border-radius: 15px;
+      padding: 12px 14px;
       margin-bottom: 10px;
     }
 
@@ -206,35 +281,63 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .card-title {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--gold-bright);
     }
 
-    .card-desc {
+    .card-sub {
       font-size: 12px;
       color: var(--muted);
       margin-top: 4px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .badge {
+    /* جعبه‌های الماسی */
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .box-item {
+      background: var(--card-elev);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .box-icon {
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    .box-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .box-cost {
       font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--accent);
-      white-space: nowrap;
+      color: var(--diamond);
+      margin-top: 3px;
+      font-weight: 700;
     }
 
+    /* مودال مأموریت‌ها */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 9, 14, 0.78);
-      backdrop-filter: blur(5px);
+      background: rgba(4, 3, 2, 0.82);
+      backdrop-filter: blur(6px);
       z-index: 40;
       display: none;
       align-items: flex-end;
@@ -247,26 +350,27 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 520px;
-      max-height: 84vh;
+      max-width: 500px;
+      max-height: 85vh;
       overflow-y: auto;
-      background: #141923;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px 20px 0 0;
+      background: #130f08;
+      border-top: 1px solid var(--gold);
+      border-radius: 22px 22px 0 0;
       padding: 16px 14px 24px;
+      box-shadow: 0 -10px 35px rgba(247, 201, 72, 0.14);
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .modal-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--gold-bright);
     }
 
     .close-btn {
@@ -274,19 +378,18 @@
       height: 34px;
       padding: 0;
       border-radius: 999px;
-      font-size: 14px;
     }
 
     .group-label {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 800;
+      color: var(--gold);
       margin: 12px 0 8px;
     }
 
     .task-row {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-gold);
       border-radius: 14px;
       padding: 10px 12px;
       display: flex;
@@ -299,8 +402,9 @@
     .task-icon {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: var(--card-2);
+      border-radius: 11px;
+      background: rgba(247, 201, 72, 0.1);
+      border: 1px solid rgba(247, 201, 72, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -315,7 +419,7 @@
 
     .task-name {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .task-meta {
@@ -324,9 +428,9 @@
       margin-top: 2px;
     }
 
-    .task-reward {
-      color: var(--accent);
-      font-weight: 700;
+    .reward-txt {
+      color: var(--gold-bright);
+      font-weight: 800;
     }
 
     .bottom-nav {
@@ -334,8 +438,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
+      background: rgba(12, 9, 5, 0.96);
+      border-top: 1px solid var(--border-gold);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       padding: 6px 8px;
@@ -351,191 +455,216 @@
     }
 
     .nav-btn.active {
-      color: var(--accent);
+      color: var(--gold-bright);
     }
 
     .toast {
       position: fixed;
-      top: 76px;
+      top: 84px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #1e170a;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
       padding: 8px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 12px;
+      font-weight: 700;
       z-index: 50;
       display: none;
       max-width: 90%;
       text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="stat-label">سکه آزاد</div>
-        <div class="stat-val" id="ui-coins">0</div>
+    <div class="brand-bar">
+      <span class="brand-title">✦ ROYAL GOLD & DIAMOND SPIN ✦</span>
+      <span class="season-pill">فصل طلایی · <span id="ui-cycle-left">7 روز</span></span>
+    </div>
+    <div class="balances">
+      <div class="bal-card">
+        <div class="bal-label">سکه آزاد</div>
+        <div class="bal-val bal-coin" id="ui-coins">0</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">سکه قفل‌شده 🔒</div>
-        <div class="stat-val" id="ui-locked" style="color:#c084fc">0</div>
+      <div class="bal-card">
+        <div class="bal-label">الماس 💎</div>
+        <div class="bal-val bal-gem" id="ui-gems">0</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">مدال فصل 🏅</div>
-        <div class="stat-val" id="ui-medals" style="color:#4ade80">0</div>
+      <div class="bal-card">
+        <div class="bal-label">سکه قفل‌شده 🔒</div>
+        <div class="bal-val bal-lock" id="ui-locked">0</div>
       </div>
     </div>
-    <div class="sub-stats">
+    <div class="meta-strip">
+      <span>🎟️ بلیت: <b id="ui-tickets">0</b></span>
       <span>⚡ انرژی: <b id="ui-energy">0/0</b></span>
-      <span>📈 ضریب: <b id="ui-mult">1.0x</b></span>
-      <span>⏳ پایان دوره: <b id="ui-cycle-left">7d</b></span>
+      <span>✨ شانس الماس: <b id="ui-gem-chance">12%</b></span>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <div class="container">
-    <!-- بخش بازی Merge -->
-    <section class="section active" id="tab-game">
-      <div class="actions">
-        <button class="primary" id="btn-spawn" onclick="spawnItem()">➕ ساخت (⚡10)</button>
-        <button class="ad-btn" onclick="watchAdForEconomy()">🎬 تبلیغ</button>
-        <button class="quest-btn" onclick="openQuestsModal()">📋 مأموریت‌ها</button>
+    <!-- بخش اصلی: چرخ شانس و جعبه‌ها -->
+    <section class="section active" id="tab-spin">
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <div class="wheel-ring">
+          <div class="wheel" id="wheel">
+            <span class="slice-label" style="transform: rotate(-60deg) translate(54px, -7px);">+25 سکه</span>
+            <span class="slice-label" style="transform: rotate(0deg) translate(54px, -7px);">+1 💎</span>
+            <span class="slice-label" style="transform: rotate(60deg) translate(46px, -7px);">+40 قفل</span>
+            <span class="slice-label" style="transform: rotate(120deg) translate(54px, -7px);">+1 بلیت</span>
+            <span class="slice-label" style="transform: rotate(180deg) translate(54px, -7px);">+60 سکه</span>
+            <span class="slice-label" style="transform: rotate(240deg) translate(48px, -7px);">شانس مجدد</span>
+          </div>
+        </div>
+        <div class="wheel-center">
+          <span>ROYAL</span>
+          <span style="font-size:15px;">👑</span>
+        </div>
       </div>
 
-      <div class="grid" id="grid"></div>
+      <div class="action-grid">
+        <button class="gold-btn" id="btn-spin-ticket" onclick="spinWheel('ticket')">🎡 چرخش با بلیت (1 🎟️)</button>
+        <button class="gem-btn" id="btn-spin-coin" onclick="spinWheel('coin')">🪙 چرخش (80 سکه)</button>
+      </div>
+
+      <div class="secondary-grid">
+        <button onclick="openQuestsModal()">📋 مأموریت‌ها و تبلیغ</button>
+        <button onclick="convertCoinsToTicket()">🎟️ خرید بلیت (120 سکه)</button>
+      </div>
 
       <div class="card">
-        <div class="card-head">
-          <span class="card-title">راهنمای سریع Merge</span>
-          <span class="badge">واحد پیشرفت بازی</span>
-        </div>
-        <div class="card-desc">
-          روی یک آیتم بزن و روی آیتم هم‌سطح دیگر بزن تا ادغام شوند. بخشی از تولید سکه به صورت قفل‌شده ذخیره می‌شود تا با تبلیغ یا تسک آزاد شود و از تورم سکه جلوگیری کند.
+        <div class="card-title">🎁 جعبه‌های سلطنتی الماسی</div>
+        <div class="card-sub">با الماس جمع‌شده جعبه باز کن تا سکه آزاد، سکه قفل‌شده یا بلیت ویژه بگیری.</div>
+        <div class="boxes-grid">
+          <div class="box-item" onclick="openRoyalBox('bronze', 2)">
+            <div class="box-icon">📦</div>
+            <div class="box-name">جعبه برنزی</div>
+            <div class="box-cost">2 💎</div>
+          </div>
+          <div class="box-item" onclick="openRoyalBox('gold', 5)">
+            <div class="box-icon">👑</div>
+            <div class="box-name">جعبه طلایی</div>
+            <div class="box-cost">5 💎</div>
+          </div>
+          <div class="box-item" onclick="openRoyalBox('royal', 10)">
+            <div class="box-icon">💠</div>
+            <div class="box-name">جعبه الماسی</div>
+            <div class="box-cost">10 💎</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- بخش ارتقاها و اقتصاد -->
-    <section class="section" id="tab-upgrades">
+    <!-- بخش ارتقاها و خزانه -->
+    <section class="section" id="tab-vault">
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">ارتقای ضریب تولید (پایان‌ناپذیر)</div>
-            <div class="card-desc">سطح فعلی: <span id="ui-mult-lvl">1</span> | جذب دائمی سکه‌های مازاد</div>
+            <div class="card-title">ارتقای ضریب شانس الماس (پایان‌ناپذیر)</div>
+            <div class="card-sub">سطح <span id="ui-luck-lvl">1</span> · مخزن جذب دائمی سکه‌های مازاد</div>
           </div>
-          <button class="primary" id="btn-up-mult" onclick="buyMultUpgrade()">ارتقا</button>
+          <button class="gold-btn" id="btn-up-luck" onclick="buyLuckUpgrade()">ارتقا</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">افزایش سقف انرژی و سرعت بازیابی</div>
-            <div class="card-desc">سطح فعلی: <span id="ui-eng-lvl">1</span> | هزینه پلکانی</div>
+            <div class="card-title">ارتقای سقف و سرعت انرژی</div>
+            <div class="card-sub">سطح <span id="ui-eng-lvl">1</span> · تولید خودکار بلیت در گذر زمان</div>
           </div>
-          <button class="primary" id="btn-up-eng" onclick="buyEnergyUpgrade()">ارتقا</button>
+          <button class="gold-btn" id="btn-up-eng" onclick="buyEnergyUpgrade()">ارتقا</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">بوستر کوتاه‌مدت ۲x (۳ دقیقه)</div>
-            <div class="card-desc" id="ui-boost-status">غیرفعال</div>
+            <div class="card-title">ساخت بلیت با انرژی (⚡25)</div>
+            <div class="card-sub">انرژی انباشته‌شده را به بلیت چرخش تبدیل کن</div>
           </div>
-          <button onclick="buyShortBooster()">فعال‌سازی</button>
+          <button onclick="craftTicketFromEnergy()">تبدیل</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">تبدیل مازاد دوره به مدال فصل 🏅</div>
-            <div class="card-desc">هر 500 سکه آزاد = 1 مدال (حداکثر 20 مدال در هر دوره)</div>
+            <div class="card-title">خزانه پایان فصل (تبدیل به الماس)</div>
+            <div class="card-sub">هر 600 سکه آزاد = 1 الماس 💎 (حداکثر 15 الماس در هر فصل)</div>
           </div>
-          <button onclick="convertToSeasonMedal()">تبدیل</button>
+          <button class="gem-btn" onclick="convertCoinsToGem()">تبدیل</button>
         </div>
       </div>
     </section>
 
-    <!-- بخش قوانین و وضعیت دوره -->
-    <section class="section" id="tab-economy">
+    <!-- بخش اقتصاد و فصل -->
+    <section class="section" id="tab-season">
       <div class="card">
-        <div class="card-title">چرا این مدل اقتصاد بازی را متعادل نگه می‌دارد؟</div>
-        <div class="card-desc">
-          1. <b>هزینه‌های پلکانی:</b> قیمت ارتقاها و اسلات‌های قفل‌شده با رشد سطح افزایش می‌یابد.<br/>
-          2. <b>مخزن جذب بی‌نهایت:</b> ارتقای ضریب تولید بدون سقف است تا همیشه دلیل منطقی برای خرج کردن سکه در بازی وجود داشته باشد.<br/>
-          3. <b>سقف و پاداش کنترل‌شده روزانه:</b> تبلیغات سقف روزانه دارند و وظایف شمارشی با اعداد کوچک و مرحله‌ای پاداش می‌دهند.<br/>
-          4. <b>سکه قفل‌شده:</b> آزادسازی تدریجی با تبلیغ، ارزش تعامل واقعی را بالا می‌برد.<br/>
-          5. <b>چرخه دوره‌ای (۷ روزه):</b> در پایان دوره، بخش مازاد به مدال تبدیل می‌شود تا اقتصاد بازی کهنه نشود.
+        <div class="card-title">قوانین اقتصاد ضدتورمی سکه و الماس</div>
+        <div class="card-sub">
+          • <b>مخزن جذب بی‌نهایت:</b> ارتقای ضریب شانس الماس حد بالایی ندارد تا سکه‌های اضافه همیشه مصرف منطقی داشته باشند.<br/>
+          • <b>سکه قفل‌شده 🔒:</b> بخشی از جوایز به صورت قفل‌شده ذخیره می‌شود و با تماشای تبلیغ آزاد می‌گردد.<br/>
+          • <b>سقف و تایمر مستقل تبلیغات:</b> هر شبکه تبلیغاتی سقف روزانه و تایمر ۳۰ ثانیه‌ای مجزا دارد.<br/>
+          • <b>چرخه فصلی ۷ روزه:</b> در پایان هر فصل، مازاد سکه به الماس تبدیل و چرخه تازه‌ای آغاز می‌شود.
         </div>
       </div>
       <div class="card">
         <div class="card-head">
-          <span class="card-title">شبیه‌سازی پایان دوره هفتگی</span>
-          <button onclick="runCycleReset(true)">اعمال چرخه دوره</button>
+          <span class="card-title">بستن فصل و شروع دوره جدید</span>
+          <button onclick="runSeasonReset(true)">اعمال فصل جدید</button>
         </div>
-        <div class="card-desc">
-          در پایان هر دوره ۷ روزه، سکه‌های مازاد به مدال تبدیل و بخش باقیمانده تا سطح پایه متعادل می‌شود.
-        </div>
+        <div class="card-sub">پاداش الماس مازاد را واریز می‌کند و سکه پایه را به سطح متعادل بازمی‌گرداند.</div>
       </div>
     </section>
   </div>
 
-  <!-- مودال مأموریت‌ها و وظایف روزانه -->
+  <!-- مودال مأموریت‌ها و تبلیغات -->
   <div class="modal-backdrop" id="quests-modal" onclick="onBackdropClick(event)">
     <div class="modal-sheet">
       <div class="modal-header">
-        <span class="modal-title">⭐ مأموریت‌ها و وظایف روزانه</span>
+        <span class="modal-title">✦ مأموریت‌ها و تماشای تبلیغ</span>
         <button class="close-btn" onclick="closeQuestsModal()">✕</button>
       </div>
 
-      <div class="group-label">تماشای تبلیغ (سقف روزانه)</div>
+      <div class="group-label">تماشای تبلیغ (تایمر ۳۰ ثانیه‌ای جداگانه)</div>
       <div class="task-row">
         <div class="task-icon">🎬</div>
         <div class="task-info">
-          <div class="task-name">تماشای تبلیغ AdsGram</div>
+          <div class="task-name">تبلیغ AdsGram</div>
           <div class="task-meta">
-            <span class="task-reward">+3 سکه</span> + آزادسازی · <span id="ui-adgram-count">0/10/day</span>
+            <span class="reward-txt">+3 سکه و آزادسازی قفل</span> · <span id="ui-adgram-count">0/10/day</span>
           </div>
         </div>
-        <button id="btn-ad-adsgram" onclick="watchQuestAd('adsgram')">تماشا</button>
+        <button id="btn-ad-adsgram" onclick="watchAd('adsgram')">تماشا</button>
       </div>
 
       <div class="task-row">
-        <div class="task-icon">📺</div>
+        <div class="task-icon">💎</div>
         <div class="task-info">
-          <div class="task-name">تماشای تبلیغ مکمل / جایگزین</div>
+          <div class="task-name">تبلیغ مکمل / جایگزین</div>
           <div class="task-meta">
-            <span class="task-reward">+2 سکه</span> + انرژی · <span id="ui-altad-count">0/10/day</span>
+            <span class="reward-txt">+2 سکه و +15 انرژی</span> · <span id="ui-altad-count">0/10/day</span>
           </div>
         </div>
-        <button id="btn-ad-alt" onclick="watchQuestAd('alt')">تماشا</button>
+        <button id="btn-ad-alt" onclick="watchAd('alt')">تماشا</button>
       </div>
 
-      <div class="group-label">وظایف امروز (ادغام آیتم‌ها)</div>
-      <div id="merge-tasks-list"></div>
-
-      <div class="group-label">مأموریت‌های ویژه</div>
-      <div class="task-row">
-        <div class="task-icon">📣</div>
-        <div class="task-info">
-          <div class="task-name">مشاهده کانال به‌روزرسانی‌ها</div>
-          <div class="task-meta"><span class="task-reward">+3 سکه</span> · یک‌بار در روز</div>
-        </div>
-        <button id="btn-channel-task" onclick="claimChannelTask()">برو</button>
-      </div>
+      <div class="group-label">وظایف شمارشی امروز (چرخش چرخ‌شانس)</div>
+      <div id="spin-tasks-list"></div>
     </div>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('game', this)">🎮 بازی</button>
-    <button class="nav-btn" onclick="switchTab('upgrades', this)">⬆️ ارتقا</button>
-    <button class="nav-btn" onclick="switchTab('economy', this)">⚖️ اقتصاد</button>
+    <button class="nav-btn active" onclick="switchTab('spin', this)">🎡 چرخ و جعبه</button>
+    <button class="nav-btn" onclick="switchTab('vault', this)">💎 خزانه و ارتقا</button>
+    <button class="nav-btn" onclick="switchTab('season', this)">👑 فصل و اقتصاد</button>
   </nav>
 
   <script>
@@ -545,53 +674,50 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "merge_eco_state_v3";
+    const STORAGE_KEY = "royal_gold_diamond_v1";
     const DAY_MS = 24 * 60 * 60 * 1000;
-    const CYCLE_MS = 7 * DAY_MS;
+    const SEASON_MS = 7 * DAY_MS;
     const DAILY_AD_CAP = 10;
     const AD_COOLDOWN_SEC = 30;
-    const ICONS = ["", "🥚", "🐣", "🐥", "🦆", "🦢", "🦅", "👑"];
 
-    const MERGE_MILESTONES = [
-      { id: "m5", target: 5, reward: 3, label: "ادغام را بزن ۵" },
-      { id: "m10", target: 10, reward: 6, label: "ادغام را بزن ۱۰" },
-      { id: "m15", target: 15, reward: 6, label: "ادغام را بزن ۱۵" },
-      { id: "m20", target: 20, reward: 9, label: "ادغام را بزن ۲۰" }
+    const WHEEL_SLICES = [
+      { label: "+25 سکه", deg: 30, type: "coins", amount: 25 },
+      { label: "+1 الماس", deg: 90, type: "gems", amount: 1 },
+      { label: "+40 قفل‌شده", deg: 150, type: "locked", amount: 40 },
+      { label: "+1 بلیت", deg: 210, type: "tickets", amount: 1 },
+      { label: "+60 سکه", deg: 270, type: "coins", amount: 60 },
+      { label: "شانس مجدد", deg: 330, type: "retry", amount: 0 }
+    ];
+
+    const SPIN_MILESTONES = [
+      { id: "s3", target: 3, reward: 3, label: "۳ بار چرخش بزن" },
+      { id: "s7", target: 7, reward: 6, label: "۷ بار چرخش بزن" },
+      { id: "s12", target: 12, reward: 8, label: "۱۲ بار چرخش بزن" },
+      { id: "s20", target: 20, reward: 12, label: "۲۰ بار چرخش بزن" }
     ];
 
     function defaultState() {
       const now = Date.now();
       return {
-        coins: 120,
-        lockedCoins: 80,
-        medals: 0,
-        seasonMedalsEarned: 0,
+        coins: 200,
+        gems: 2,
+        lockedCoins: 100,
+        tickets: 3,
         energy: 50,
         lastTick: now,
-        cycleStart: now,
+        seasonStart: now,
         dayKey: new Date(now).toISOString().slice(0, 10),
         adsGramToday: 0,
         altAdsToday: 0,
-        mergesToday: 0,
+        spinsToday: 0,
         claimedMilestones: [],
-        channelClaimedToday: false,
+        seasonGemsEarned: 0,
         adsGramCooldownUntil: 0,
         altAdCooldownUntil: 0,
-        multLvl: 1,
+        luckLvl: 1,
         engLvl: 1,
-        boostUntil: 0,
-        selectedIdx: null,
-        slots: [
-          { unlocked: true, level: 1, unlockCost: 0 },
-          { unlocked: true, level: 1, unlockCost: 0 },
-          { unlocked: true, level: 0, unlockCost: 0 },
-          { unlocked: true, level: 0, unlockCost: 0 },
-          { unlocked: true, level: 0, unlockCost: 0 },
-          { unlocked: true, level: 0, unlockCost: 0 },
-          { unlocked: false, level: 0, unlockCost: 250 },
-          { unlocked: false, level: 0, unlockCost: 600 },
-          { unlocked: false, level: 0, unlockCost: 1400 }
-        ]
+        wheelAngle: 0,
+        isSpinning: false
       };
     }
 
@@ -618,249 +744,193 @@
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => {
         el.style.display = "none";
-      }, 2200);
+      }, 2400);
     }
 
     function getMaxEnergy() {
       return 50 + (state.engLvl - 1) * 15;
     }
 
-    function getEnergyRegenPerSec() {
-      return (1 + (state.engLvl - 1) * 0.25) / 12;
+    function getGemChancePercent() {
+      return Math.min(45, 12 + (state.luckLvl - 1) * 2);
     }
 
-    function getProductionMultiplier() {
-      const boostActive = Date.now() < state.boostUntil ? 2 : 1;
-      const baseMult = 1 + (state.multLvl - 1) * 0.35;
-      return +(baseMult * boostActive).toFixed(2);
-    }
-
-    function getGridIncomePerSec() {
-      let sum = 0;
-      for (const s of state.slots) {
-        if (s.unlocked && s.level > 0) {
-          sum += Math.pow(1.65, s.level - 1) * 1.2;
-        }
-      }
-      return sum * getProductionMultiplier();
-    }
-
-    function getMultUpgradeCost() {
-      return Math.round(80 * Math.pow(1.42, state.multLvl - 1));
+    function getLuckUpgradeCost() {
+      return Math.round(110 * Math.pow(1.4, state.luckLvl - 1));
     }
 
     function getEnergyUpgradeCost() {
-      return Math.round(100 * Math.pow(1.5, state.engLvl - 1));
+      return Math.round(120 * Math.pow(1.48, state.engLvl - 1));
     }
 
-    function syncTimeAndEconomy() {
+    function syncTime() {
       const now = Date.now();
       const todayKey = new Date(now).toISOString().slice(0, 10);
       if (state.dayKey !== todayKey) {
         state.dayKey = todayKey;
         state.adsGramToday = 0;
         state.altAdsToday = 0;
-        state.mergesToday = 0;
+        state.spinsToday = 0;
         state.claimedMilestones = [];
-        state.channelClaimedToday = false;
       }
 
       const elapsedSec = Math.max(0, (now - state.lastTick) / 1000);
       if (elapsedSec > 0) {
         const maxE = getMaxEnergy();
-        state.energy = Math.min(maxE, +(state.energy + elapsedSec * getEnergyRegenPerSec()).toFixed(1));
-
-        const totalProduced = getGridIncomePerSec() * elapsedSec;
-        state.coins = Math.floor(state.coins + totalProduced * 0.75);
-        state.lockedCoins = Math.floor(state.lockedCoins + totalProduced * 0.25);
+        const regenPerSec = (1 + (state.engLvl - 1) * 0.25) / 15;
+        state.energy = Math.min(maxE, +(state.energy + elapsedSec * regenPerSec).toFixed(1));
         state.lastTick = now;
       }
 
-      if (now - state.cycleStart >= CYCLE_MS) {
-        runCycleReset(false);
+      if (now - state.seasonStart >= SEASON_MS) {
+        runSeasonReset(false);
       }
 
       saveState();
     }
 
-    function runCycleReset(manual) {
-      const leftoverBonus = Math.min(5, Math.floor(state.coins / 1000));
-      state.medals += leftoverBonus;
-      state.coins = 120 + leftoverBonus * 50;
+    function runSeasonReset(manual) {
+      const bonusGems = Math.min(5, Math.floor(state.coins / 1200));
+      state.gems += bonusGems;
+      state.coins = 200 + bonusGems * 40;
       state.lockedCoins = Math.min(state.lockedCoins, 150);
-      state.seasonMedalsEarned = 0;
-      state.cycleStart = Date.now();
+      state.seasonGemsEarned = 0;
+      state.seasonStart = Date.now();
       saveState();
       render();
       if (manual) {
-        showToast(`چرخه جدید شروع شد (+${leftoverBonus} مدال از مازاد)`);
+        showToast(`فصل جدید آغاز شد (+${bonusGems} الماس پاداش فصل)`);
       }
     }
 
-    function spawnItem() {
-      syncTimeAndEconomy();
-      const costE = 10;
-      if (state.energy < costE) {
-        showToast("انرژی کافی نیست! تبلیغ ببین یا صبر کن.");
-        return;
-      }
-      const emptyIdx = state.slots.findIndex(s => s.unlocked && s.level === 0);
-      if (emptyIdx === -1) {
-        showToast("جای خالی در زمین بازی نیست! دو آیتم هم‌سطح را ادغام کن.");
-        return;
-      }
-      state.energy = +(state.energy - costE).toFixed(1);
-      state.slots[emptyIdx].level = 1;
-      saveState();
-      render();
-    }
+    function spinWheel(mode) {
+      syncTime();
+      if (state.isSpinning) return;
 
-    function onCellClick(idx) {
-      syncTimeAndEconomy();
-      const slot = state.slots[idx];
-
-      if (!slot.unlocked) {
-        if (state.coins < slot.unlockCost) {
-          showToast(`برای باز کردن این خانه ${slot.unlockCost} سکه نیاز است.`);
+      if (mode === "ticket") {
+        if (state.tickets < 1) {
+          showToast("بلیت کافی نداری! از مأموریت یا خرید بلیت استفاده کن.");
           return;
         }
-        state.coins -= slot.unlockCost;
-        slot.unlocked = true;
-        slot.level = 1;
-        state.selectedIdx = null;
-        saveState();
-        render();
-        showToast("اسلات جدید باز شد!");
-        return;
-      }
-
-      if (state.selectedIdx === null) {
-        if (slot.level > 0) {
-          state.selectedIdx = idx;
-          render();
-        }
-        return;
-      }
-
-      if (state.selectedIdx === idx) {
-        state.selectedIdx = null;
-        render();
-        return;
-      }
-
-      const fromSlot = state.slots[state.selectedIdx];
-      if (fromSlot.level > 0 && slot.level === 0) {
-        slot.level = fromSlot.level;
-        fromSlot.level = 0;
-        state.selectedIdx = null;
-      } else if (fromSlot.level > 0 && fromSlot.level === slot.level && slot.level < ICONS.length - 1) {
-        slot.level += 1;
-        fromSlot.level = 0;
-        state.selectedIdx = null;
-        state.mergesToday += 1;
-        const mergeReward = slot.level * 4;
-        state.coins += mergeReward;
-        showToast(`ادغام موفق! سطح ${slot.level} (+${mergeReward} سکه)`);
+        state.tickets -= 1;
       } else {
-        state.selectedIdx = slot.level > 0 ? idx : null;
+        if (state.coins < 80) {
+          showToast("برای چرخش نقدی به ۸۰ سکه نیاز داری.");
+          return;
+        }
+        state.coins -= 80;
+        state.lockedCoins += 20;
       }
 
-      saveState();
-      render();
-    }
+      state.isSpinning = true;
+      state.spinsToday += 1;
 
-    function watchAdForEconomy() {
-      openQuestsModal();
-    }
-
-    function watchQuestAd(provider) {
-      syncTimeAndEconomy();
-      const now = Date.now();
-
-      if (provider === "adsgram") {
-        if (now < state.adsGramCooldownUntil) {
-          const sec = Math.ceil((state.adsGramCooldownUntil - now) / 1000);
-          showToast(`AdsGram در حال انتظار است (${sec} ثانیه)`);
-          return;
-        }
-        if (state.adsGramToday >= DAILY_AD_CAP) {
-          showToast("سقف تبلیغ AdsGram امروز پر شده است.");
-          return;
-        }
-        // محل اتصال SDK واقعی AdsGram
-        state.adsGramToday += 1;
-        state.adsGramCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
-        state.coins += 3;
-        const unlocked = Math.min(state.lockedCoins, 25);
-        state.lockedCoins -= unlocked;
-        state.coins += unlocked;
-        saveState();
-        render();
-        showToast(`+3 سکه و ${unlocked} سکه قفل‌شده آزاد شد!`);
+      // انتخاب جایزه با در نظر گرفتن شانس الماس
+      const gemRoll = Math.random() * 100 < getGemChancePercent();
+      let chosenIdx;
+      if (gemRoll) {
+        chosenIdx = 1; // +1 الماس
       } else {
-        if (now < state.altAdCooldownUntil) {
-          const sec = Math.ceil((state.altAdCooldownUntil - now) / 1000);
-          showToast(`تبلیغ مکمل در حال انتظار است (${sec} ثانیه)`);
-          return;
+        const pool = [0, 2, 3, 4, 5];
+        chosenIdx = pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      const slice = WHEEL_SLICES[chosenIdx];
+      const extraTurns = 5 * 360;
+      const targetMod = (360 - slice.deg + 360) % 360;
+      const currentMod = ((state.wheelAngle % 360) + 360) % 360;
+      const delta = ((targetMod - currentMod + 360) % 360) + extraTurns;
+
+      state.wheelAngle += delta;
+      document.getElementById("wheel").style.transform = `rotate(${state.wheelAngle}deg)`;
+      saveState();
+      render();
+
+      setTimeout(() => {
+        if (slice.type === "coins") {
+          state.coins += slice.amount;
+          showToast(`+${slice.amount} سکه آزاد بردی!`);
+        } else if (slice.type === "gems") {
+          state.gems += slice.amount;
+          showToast(`+${slice.amount} الماس 💎 درخشان بردی!`);
+        } else if (slice.type === "locked") {
+          state.lockedCoins += slice.amount;
+          showToast(`+${slice.amount} سکه قفل‌شده به خزانه اضافه شد!`);
+        } else if (slice.type === "tickets") {
+          state.tickets += slice.amount;
+          showToast(`+${slice.amount} بلیت چرخش جایزه گرفتی!`);
+        } else {
+          state.tickets += 1;
+          showToast("شانس مجدد! ۱ بلیت برگشت داده شد.");
         }
-        if (state.altAdsToday >= DAILY_AD_CAP) {
-          showToast("سقف تبلیغ مکمل امروز پر شده است.");
-          return;
-        }
-        state.altAdsToday += 1;
-        state.altAdCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
-        state.coins += 2;
-        state.energy = Math.min(getMaxEnergy(), +(state.energy + 10).toFixed(1));
+        state.isSpinning = false;
         saveState();
         render();
-        showToast("+2 سکه و +10 انرژی دریافت شد!");
-      }
+      }, 3450);
     }
 
-    function claimMilestone(id) {
-      syncTimeAndEconomy();
-      const m = MERGE_MILESTONES.find(x => x.id === id);
-      if (!m || state.claimedMilestones.includes(id)) return;
-      if (state.mergesToday < m.target) {
-        showToast(`هنوز ${m.target} ادغام امروز کامل نشده است.`);
+    function openRoyalBox(tier, costGems) {
+      syncTime();
+      if (state.gems < costGems) {
+        showToast(`برای این جعبه به ${costGems} الماس 💎 نیاز داری.`);
         return;
       }
-      state.claimedMilestones.push(id);
-      state.coins += m.reward;
+      state.gems -= costGems;
+      const mult = tier === "bronze" ? 1 : tier === "gold" ? 2.5 : 5;
+      const winCoins = Math.round(90 * mult);
+      const winLocked = Math.round(120 * mult);
+      const winTickets = tier === "royal" ? 2 : 1;
+
+      state.coins += winCoins;
+      state.lockedCoins += winLocked;
+      state.tickets += winTickets;
       saveState();
       render();
-      showToast(`+${m.reward} سکه بابت «${m.label}» دریافت شد!`);
+      showToast(`جعبه باز شد: +${winCoins} سکه، +${winLocked} قفل‌شده و +${winTickets} بلیت`);
     }
 
-    function claimChannelTask() {
-      syncTimeAndEconomy();
-      if (state.channelClaimedToday) {
-        showToast("پاداش امروز این مأموریت دریافت شده است.");
+    function convertCoinsToTicket() {
+      syncTime();
+      if (state.coins < 120) {
+        showToast("برای خرید بلیت به ۱۲۰ سکه نیاز داری.");
         return;
       }
-      state.channelClaimedToday = true;
-      state.coins += 3;
+      state.coins -= 120;
+      state.tickets += 1;
       saveState();
       render();
-      showToast("+3 سکه دریافت شد!");
+      showToast("+1 بلیت چرخش خریداری شد!");
     }
 
-    function buyMultUpgrade() {
-      syncTimeAndEconomy();
-      const cost = getMultUpgradeCost();
+    function craftTicketFromEnergy() {
+      syncTime();
+      if (state.energy < 25) {
+        showToast("به ۲۵ انرژی نیاز داری.");
+        return;
+      }
+      state.energy = +(state.energy - 25).toFixed(1);
+      state.tickets += 1;
+      saveState();
+      render();
+      showToast("+1 بلیت با انرژی ساخته شد!");
+    }
+
+    function buyLuckUpgrade() {
+      syncTime();
+      const cost = getLuckUpgradeCost();
       if (state.coins < cost) {
         showToast("سکه آزاد کافی نیست.");
         return;
       }
       state.coins -= cost;
-      state.multLvl += 1;
+      state.luckLvl += 1;
       saveState();
       render();
-      showToast(`ضریب تولید به سطح ${state.multLvl} رسید!`);
+      showToast(`شانس الماس به ${getGemChancePercent()}% رسید!`);
     }
 
     function buyEnergyUpgrade() {
-      syncTimeAndEconomy();
+      syncTime();
       const cost = getEnergyUpgradeCost();
       if (state.coins < cost) {
         showToast("سکه آزاد کافی نیست.");
@@ -871,46 +941,90 @@
       state.energy = Math.min(getMaxEnergy(), state.energy + 15);
       saveState();
       render();
-      showToast(`سقف انرژی به ${getMaxEnergy()} افزایش یافت!`);
+      showToast(`سقف انرژی به ${getMaxEnergy()} ارتقا یافت!`);
     }
 
-    function buyShortBooster() {
-      syncTimeAndEconomy();
-      const cost = 150;
+    function convertCoinsToGem() {
+      syncTime();
+      const maxSeasonGems = 15;
+      const cost = 600;
+      if (state.seasonGemsEarned >= maxSeasonGems) {
+        showToast("سقف تبدیل فصل به الماس پر شده است.");
+        return;
+      }
       if (state.coins < cost) {
-        showToast("برای بوستر ۲x به 150 سکه نیاز است.");
+        showToast("حداقل ۶۰۰ سکه آزاد برای ۱ الماس لازم است.");
         return;
       }
       state.coins -= cost;
-      const base = Math.max(Date.now(), state.boostUntil);
-      state.boostUntil = base + 3 * 60 * 1000;
+      state.gems += 1;
+      state.seasonGemsEarned += 1;
       saveState();
       render();
-      showToast("بوستر ۲x به مدت ۳ دقیقه فعال شد!");
+      showToast("+1 الماس 💎 به خزانه اضافه شد!");
     }
 
-    function convertToSeasonMedal() {
-      syncTimeAndEconomy();
-      const maxSeasonMedals = 20;
-      const unitCost = 500;
-      if (state.seasonMedalsEarned >= maxSeasonMedals) {
-        showToast("به سقف مدال این دوره رسیده‌اید.");
+    function watchAd(provider) {
+      syncTime();
+      const now = Date.now();
+
+      if (provider === "adsgram") {
+        if (now < state.adsGramCooldownUntil) {
+          const sec = Math.ceil((state.adsGramCooldownUntil - now) / 1000);
+          showToast(`تایمر AdsGram: ${sec} ثانیه باقی‌مانده`);
+          return;
+        }
+        if (state.adsGramToday >= DAILY_AD_CAP) {
+          showToast("سقف تبلیغ AdsGram امروز تمام شده است.");
+          return;
+        }
+        // محل اتصال SDK واقعی AdsGram
+        state.adsGramToday += 1;
+        state.adsGramCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
+        state.coins += 3;
+        const unlocked = Math.min(state.lockedCoins, 30);
+        state.lockedCoins -= unlocked;
+        state.coins += unlocked;
+        saveState();
+        render();
+        showToast(`+3 سکه و ${unlocked} سکه قفل‌شده آزاد شد!`);
+      } else {
+        if (now < state.altAdCooldownUntil) {
+          const sec = Math.ceil((state.altAdCooldownUntil - now) / 1000);
+          showToast(`تایمر تبلیغ مکمل: ${sec} ثانیه باقی‌مانده`);
+          return;
+        }
+        if (state.altAdsToday >= DAILY_AD_CAP) {
+          showToast("سقف تبلیغ مکمل امروز تمام شده است.");
+          return;
+        }
+        state.altAdsToday += 1;
+        state.altAdCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
+        state.coins += 2;
+        state.energy = Math.min(getMaxEnergy(), +(state.energy + 15).toFixed(1));
+        saveState();
+        render();
+        showToast("+2 سکه و +15 انرژی دریافت شد!");
+      }
+    }
+
+    function claimSpinMilestone(id) {
+      syncTime();
+      const m = SPIN_MILESTONES.find(x => x.id === id);
+      if (!m || state.claimedMilestones.includes(id)) return;
+      if (state.spinsToday < m.target) {
+        showToast(`هنوز ${m.target} چرخش امروز کامل نشده است.`);
         return;
       }
-      if (state.coins < unitCost) {
-        showToast("حداقل 500 سکه آزاد برای 1 مدال لازم است.");
-        return;
-      }
-      state.coins -= unitCost;
-      state.medals += 1;
-      state.seasonMedalsEarned += 1;
+      state.claimedMilestones.push(id);
+      state.coins += m.reward;
       saveState();
       render();
-      showToast("+1 مدال فصل دریافت شد!");
+      showToast(`+${m.reward} سکه بابت «${m.label}» دریافت شد!`);
     }
 
     function openQuestsModal() {
-      syncTimeAndEconomy();
+      syncTime();
       render();
       document.getElementById("quests-modal").classList.add("open");
     }
@@ -931,46 +1045,27 @@
     }
 
     function render() {
+      const now = Date.now();
       const maxE = getMaxEnergy();
-      document.getElementById("ui-coins").textContent = state.coins.toLocaleString("fa-IR");
-      document.getElementById("ui-locked").textContent = state.lockedCoins.toLocaleString("fa-IR");
-      document.getElementById("ui-medals").textContent = state.medals.toLocaleString("fa-IR");
-      document.getElementById("ui-energy").textContent = `${Math.floor(state.energy)}/${maxE}`;
-      document.getElementById("ui-mult").textContent = `${getProductionMultiplier()}x`;
 
-      const remMs = Math.max(0, CYCLE_MS - (Date.now() - state.cycleStart));
-      const remDays = Math.ceil(remMs / DAY_MS);
+      document.getElementById("ui-coins").textContent = state.coins.toLocaleString("fa-IR");
+      document.getElementById("ui-gems").textContent = state.gems.toLocaleString("fa-IR");
+      document.getElementById("ui-locked").textContent = state.lockedCoins.toLocaleString("fa-IR");
+      document.getElementById("ui-tickets").textContent = state.tickets.toLocaleString("fa-IR");
+      document.getElementById("ui-energy").textContent = `${Math.floor(state.energy)}/${maxE}`;
+      document.getElementById("ui-gem-chance").textContent = `${getGemChancePercent()}%`;
+
+      const remDays = Math.ceil(Math.max(0, SEASON_MS - (now - state.seasonStart)) / DAY_MS);
       document.getElementById("ui-cycle-left").textContent = `${remDays} روز`;
 
-      const gridEl = document.getElementById("grid");
-      gridEl.innerHTML = "";
-      state.slots.forEach((slot, idx) => {
-        const div = document.createElement("div");
-        div.className = "cell" +
-          (state.selectedIdx === idx ? " selected" : "") +
-          (!slot.unlocked ? " locked-slot" : "");
-        div.onclick = () => onCellClick(idx);
+      document.getElementById("btn-spin-ticket").disabled = state.isSpinning || state.tickets < 1;
+      document.getElementById("btn-spin-coin").disabled = state.isSpinning || state.coins < 80;
 
-        if (!slot.unlocked) {
-          div.innerHTML = `<div class="item-icon">🔒</div><div class="item-rate">${slot.unlockCost} سکه</div>`;
-        } else if (slot.level > 0) {
-          const rate = (Math.pow(1.65, slot.level - 1) * 1.2 * getProductionMultiplier()).toFixed(1);
-          div.innerHTML = `
-            <div class="item-lvl">Lv.${slot.level}</div>
-            <div class="item-icon">${ICONS[slot.level] || "✨"}</div>
-            <div class="item-rate">+${rate}/s</div>
-          `;
-        } else {
-          div.innerHTML = `<div class="item-rate">خالی</div>`;
-        }
-        gridEl.appendChild(div);
-      });
-
-      document.getElementById("ui-mult-lvl").textContent = state.multLvl;
-      const multCost = getMultUpgradeCost();
-      const btnMult = document.getElementById("btn-up-mult");
-      btnMult.textContent = `${multCost} سکه`;
-      btnMult.disabled = state.coins < multCost;
+      document.getElementById("ui-luck-lvl").textContent = state.luckLvl;
+      const luckCost = getLuckUpgradeCost();
+      const btnLuck = document.getElementById("btn-up-luck");
+      btnLuck.textContent = `${luckCost} سکه`;
+      btnLuck.disabled = state.coins < luckCost;
 
       document.getElementById("ui-eng-lvl").textContent = state.engLvl;
       const engCost = getEnergyUpgradeCost();
@@ -978,56 +1073,47 @@
       btnEng.textContent = `${engCost} سکه`;
       btnEng.disabled = state.coins < engCost;
 
-      const boostLeftSec = Math.max(0, Math.ceil((state.boostUntil - Date.now()) / 1000));
-      document.getElementById("ui-boost-status").textContent =
-        boostLeftSec > 0 ? `فعال (${boostLeftSec} ثانیه باقی‌مانده)` : "غیرفعال (هزینه: 150 سکه)";
-
-      const now = Date.now();
-      const adGramCdSec = Math.max(0, Math.ceil((state.adsGramCooldownUntil - now) / 1000));
-      const altAdCdSec = Math.max(0, Math.ceil((state.altAdCooldownUntil - now) / 1000));
+      const adGramCd = Math.max(0, Math.ceil((state.adsGramCooldownUntil - now) / 1000));
+      const altAdCd = Math.max(0, Math.ceil((state.altAdCooldownUntil - now) / 1000));
 
       document.getElementById("ui-adgram-count").textContent = `${state.adsGramToday}/${DAILY_AD_CAP}/day`;
       document.getElementById("ui-altad-count").textContent = `${state.altAdsToday}/${DAILY_AD_CAP}/day`;
 
       const btnAdGram = document.getElementById("btn-ad-adsgram");
-      btnAdGram.textContent = adGramCdSec > 0 ? `${adGramCdSec}s` : "تماشا";
-      btnAdGram.disabled = adGramCdSec > 0 || state.adsGramToday >= DAILY_AD_CAP;
+      btnAdGram.textContent = adGramCd > 0 ? `${adGramCd}s` : "تماشا";
+      btnAdGram.disabled = adGramCd > 0 || state.adsGramToday >= DAILY_AD_CAP;
 
       const btnAdAlt = document.getElementById("btn-ad-alt");
-      btnAdAlt.textContent = altAdCdSec > 0 ? `${altAdCdSec}s` : "تماشا";
-      btnAdAlt.disabled = altAdCdSec > 0 || state.altAdsToday >= DAILY_AD_CAP;
+      btnAdAlt.textContent = altAdCd > 0 ? `${altAdCd}s` : "تماشا";
+      btnAdAlt.disabled = altAdCd > 0 || state.altAdsToday >= DAILY_AD_CAP;
 
-      const tasksContainer = document.getElementById("merge-tasks-list");
-      tasksContainer.innerHTML = "";
-      MERGE_MILESTONES.forEach(m => {
+      const listEl = document.getElementById("spin-tasks-list");
+      listEl.innerHTML = "";
+      SPIN_MILESTONES.forEach(m => {
         const claimed = state.claimedMilestones.includes(m.id);
-        const ready = !claimed && state.mergesToday >= m.target;
-        const prog = Math.min(state.mergesToday, m.target);
+        const ready = !claimed && state.spinsToday >= m.target;
+        const prog = Math.min(state.spinsToday, m.target);
 
         const row = document.createElement("div");
         row.className = "task-row";
         row.innerHTML = `
-          <div class="task-icon">🧩</div>
+          <div class="task-icon">🎡</div>
           <div class="task-info">
             <div class="task-name">${m.label}</div>
-            <div class="task-meta"><span class="task-reward">+${m.reward} سکه</span> · ${prog}/${m.target}</div>
+            <div class="task-meta"><span class="reward-txt">+${m.reward} سکه</span> · ${prog}/${m.target}</div>
           </div>
-          <button class="${ready ? "claim-ready" : ""}" ${claimed || !ready ? "disabled" : ""} onclick="claimMilestone('${m.id}')">
+          <button class="${ready ? "claim-ready" : ""}" ${claimed || !ready ? "disabled" : ""} onclick="claimSpinMilestone('${m.id}')">
             ${claimed ? "✓" : ready ? "دریافت" : `${prog}/${m.target}`}
           </button>
         `;
-        tasksContainer.appendChild(row);
+        listEl.appendChild(row);
       });
-
-      const btnChannel = document.getElementById("btn-channel-task");
-      btnChannel.textContent = state.channelClaimedToday ? "✓" : "برو";
-      btnChannel.disabled = state.channelClaimedToday;
     }
 
-    syncTimeAndEconomy();
+    syncTime();
     render();
     setInterval(() => {
-      syncTimeAndEconomy();
+      syncTime();
       render();
     }, 1000);
   </script>
