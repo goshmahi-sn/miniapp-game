@@ -15,7 +15,6 @@
       --gold-bright: #ffe885;
       --gold-dim: #9e7619;
       --diamond: #5eead4;
-      --diamond-glow: rgba(94, 234, 212, 0.25);
       --locked: #c084fc;
       --text: #fffbeb;
       --muted: #b8a88a;
@@ -42,7 +41,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 9, 5, 0.9);
+      background: rgba(11, 9, 5, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
       padding: 12px 14px;
@@ -56,12 +55,11 @@
     }
 
     .brand-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       background: linear-gradient(90deg, var(--gold-bright), var(--gold), #d99b16);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 0.3px;
     }
 
     .season-pill {
@@ -86,7 +84,6 @@
       border: 1px solid var(--border-gold);
       border-radius: 13px;
       padding: 8px 10px;
-      box-shadow: inset 0 1px 0 rgba(255, 232, 133, 0.12);
     }
 
     .bal-label {
@@ -112,9 +109,7 @@
       padding: 0 2px;
     }
 
-    .meta-strip b {
-      color: var(--text);
-    }
+    .meta-strip b { color: var(--text); }
 
     .container {
       max-width: 500px;
@@ -122,19 +117,13 @@
       padding: 14px;
     }
 
-    .section {
-      display: none;
-    }
+    .section { display: none; }
+    .section.active { display: block; }
 
-    .section.active {
-      display: block;
-    }
-
-    /* چرخ شانس لوکس */
     .wheel-stage {
       position: relative;
-      width: 266px;
-      height: 266px;
+      width: 260px;
+      height: 260px;
       margin: 10px auto 16px;
       display: flex;
       align-items: center;
@@ -197,8 +186,8 @@
 
     .wheel-center {
       position: absolute;
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: linear-gradient(145deg, #2d210b, #140f06);
       border: 2px solid var(--gold);
@@ -207,31 +196,25 @@
       align-items: center;
       justify-content: center;
       z-index: 5;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
       font-size: 11px;
       font-weight: 800;
       color: var(--gold-bright);
     }
 
-    .action-grid {
+    .action-grid, .secondary-grid {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
       gap: 10px;
       margin-bottom: 12px;
     }
 
-    .secondary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .action-grid { grid-template-columns: 1.3fr 1fr; }
+    .secondary-grid { grid-template-columns: 1fr 1fr; }
 
     button {
       border-radius: 13px;
       padding: 11px 12px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       color: var(--text);
@@ -240,15 +223,12 @@
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.97);
-    }
+    button:active:not(:disabled) { transform: scale(0.97); }
 
     button.gold-btn {
       background: linear-gradient(135deg, #ffe270, #eab308, #b47b0b);
       color: #161004;
       border: none;
-      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.32);
     }
 
     button.gem-btn {
@@ -266,7 +246,6 @@
     button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
-      box-shadow: none;
     }
 
     .card {
@@ -297,7 +276,6 @@
       line-height: 1.55;
     }
 
-    /* جعبه‌های الماسی */
     .boxes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -314,23 +292,63 @@
       cursor: pointer;
     }
 
-    .box-icon {
-      font-size: 28px;
-      margin-bottom: 4px;
+    .box-icon { font-size: 26px; margin-bottom: 4px; }
+    .box-name { font-size: 12px; font-weight: 800; color: var(--gold-bright); }
+    .box-cost { font-size: 11px; color: var(--diamond); margin-top: 3px; font-weight: 700; }
+
+    /* کیف پول و تبدیل */
+    .wallet-hero {
+      text-align: center;
+      padding: 16px 12px;
+      background: linear-gradient(180deg, rgba(94, 234, 212, 0.08), rgba(26, 21, 12, 0.95));
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 16px;
+      margin-bottom: 12px;
     }
 
-    .box-name {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
-
-    .box-cost {
-      font-size: 11px;
+    .wallet-gems {
+      font-size: 24px;
+      font-weight: 900;
       color: var(--diamond);
-      margin-top: 3px;
+      margin: 4px 0;
+    }
+
+    .wallet-ton {
+      font-size: 13px;
+      color: var(--gold-bright);
       font-weight: 700;
     }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .preset-btn.active-preset {
+      border-color: var(--diamond);
+      color: var(--diamond);
+      background: rgba(94, 234, 212, 0.14);
+    }
+
+    .summary-box {
+      background: var(--card-elev);
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin: 10px 0 12px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+      color: var(--muted);
+    }
+
+    .summary-line b { color: var(--text); }
 
     /* مودال مأموریت‌ها */
     .modal-backdrop {
@@ -344,9 +362,7 @@
       justify-content: center;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
       width: 100%;
@@ -357,7 +373,6 @@
       border-top: 1px solid var(--gold);
       border-radius: 22px 22px 0 0;
       padding: 16px 14px 24px;
-      box-shadow: 0 -10px 35px rgba(247, 201, 72, 0.14);
     }
 
     .modal-header {
@@ -412,26 +427,10 @@
       flex-shrink: 0;
     }
 
-    .task-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .task-name {
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .task-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .reward-txt {
-      color: var(--gold-bright);
-      font-weight: 800;
-    }
+    .task-info { flex: 1; min-width: 0; }
+    .task-name { font-size: 13px; font-weight: 800; }
+    .task-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .reward-txt { color: var(--gold-bright); font-weight: 800; }
 
     .bottom-nav {
       position: fixed;
@@ -441,22 +440,20 @@
       background: rgba(12, 9, 5, 0.96);
       border-top: 1px solid var(--border-gold);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
       z-index: 20;
     }
 
     .nav-btn {
       background: transparent;
       border: none;
-      padding: 6px;
-      font-size: 12px;
+      padding: 6px 2px;
+      font-size: 11px;
       color: var(--muted);
     }
 
-    .nav-btn.active {
-      color: var(--gold-bright);
-    }
+    .nav-btn.active { color: var(--gold-bright); }
 
     .toast {
       position: fixed;
@@ -474,7 +471,6 @@
       display: none;
       max-width: 90%;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     }
   </style>
 </head>
@@ -501,14 +497,14 @@
     <div class="meta-strip">
       <span>🎟️ بلیت: <b id="ui-tickets">0</b></span>
       <span>⚡ انرژی: <b id="ui-energy">0/0</b></span>
-      <span>✨ شانس الماس: <b id="ui-gem-chance">12%</b></span>
+      <span>✨ شانس الماس: <b id="ui-gem-chance">5%</b></span>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <div class="container">
-    <!-- بخش اصلی: چرخ شانس و جعبه‌ها -->
+    <!-- تب ۱: چرخ و جعبه -->
     <section class="section active" id="tab-spin">
       <div class="wheel-stage">
         <div class="wheel-pointer"></div>
@@ -516,9 +512,9 @@
           <div class="wheel" id="wheel">
             <span class="slice-label" style="transform: rotate(-60deg) translate(54px, -7px);">+25 سکه</span>
             <span class="slice-label" style="transform: rotate(0deg) translate(54px, -7px);">+1 💎</span>
-            <span class="slice-label" style="transform: rotate(60deg) translate(46px, -7px);">+40 قفل</span>
+            <span class="slice-label" style="transform: rotate(60deg) translate(46px, -7px);">+35 قفل</span>
             <span class="slice-label" style="transform: rotate(120deg) translate(54px, -7px);">+1 بلیت</span>
-            <span class="slice-label" style="transform: rotate(180deg) translate(54px, -7px);">+60 سکه</span>
+            <span class="slice-label" style="transform: rotate(180deg) translate(54px, -7px);">+50 سکه</span>
             <span class="slice-label" style="transform: rotate(240deg) translate(48px, -7px);">شانس مجدد</span>
           </div>
         </div>
@@ -530,44 +526,44 @@
 
       <div class="action-grid">
         <button class="gold-btn" id="btn-spin-ticket" onclick="spinWheel('ticket')">🎡 چرخش با بلیت (1 🎟️)</button>
-        <button class="gem-btn" id="btn-spin-coin" onclick="spinWheel('coin')">🪙 چرخش (80 سکه)</button>
+        <button class="gem-btn" id="btn-spin-coin" onclick="spinWheel('coin')">🪙 چرخش (90 سکه)</button>
       </div>
 
       <div class="secondary-grid">
         <button onclick="openQuestsModal()">📋 مأموریت‌ها و تبلیغ</button>
-        <button onclick="convertCoinsToTicket()">🎟️ خرید بلیت (120 سکه)</button>
+        <button onclick="convertCoinsToTicket()">🎟️ خرید بلیت (140 سکه)</button>
       </div>
 
       <div class="card">
         <div class="card-title">🎁 جعبه‌های سلطنتی الماسی</div>
-        <div class="card-sub">با الماس جمع‌شده جعبه باز کن تا سکه آزاد، سکه قفل‌شده یا بلیت ویژه بگیری.</div>
+        <div class="card-sub">با الماس جمع‌شده جعبه باز کن تا سکه، سکه قفل‌شده یا بلیت ویژه بگیری.</div>
         <div class="boxes-grid">
-          <div class="box-item" onclick="openRoyalBox('bronze', 2)">
+          <div class="box-item" onclick="openRoyalBox('bronze', 3)">
             <div class="box-icon">📦</div>
             <div class="box-name">جعبه برنزی</div>
-            <div class="box-cost">2 💎</div>
+            <div class="box-cost">3 💎</div>
           </div>
-          <div class="box-item" onclick="openRoyalBox('gold', 5)">
+          <div class="box-item" onclick="openRoyalBox('gold', 7)">
             <div class="box-icon">👑</div>
             <div class="box-name">جعبه طلایی</div>
-            <div class="box-cost">5 💎</div>
+            <div class="box-cost">7 💎</div>
           </div>
-          <div class="box-item" onclick="openRoyalBox('royal', 10)">
+          <div class="box-item" onclick="openRoyalBox('royal', 15)">
             <div class="box-icon">💠</div>
             <div class="box-name">جعبه الماسی</div>
-            <div class="box-cost">10 💎</div>
+            <div class="box-cost">15 💎</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- بخش ارتقاها و خزانه -->
+    <!-- تب ۲: خزانه و ارتقا -->
     <section class="section" id="tab-vault">
       <div class="card">
         <div class="card-head">
           <div>
             <div class="card-title">ارتقای ضریب شانس الماس (پایان‌ناپذیر)</div>
-            <div class="card-sub">سطح <span id="ui-luck-lvl">1</span> · مخزن جذب دائمی سکه‌های مازاد</div>
+            <div class="card-sub">سطح <span id="ui-luck-lvl">1</span> · مخزن جذب دائمی سکه‌های مازاد (سقف شانس ۲۰٪)</div>
           </div>
           <button class="gold-btn" id="btn-up-luck" onclick="buyLuckUpgrade()">ارتقا</button>
         </div>
@@ -577,7 +573,7 @@
         <div class="card-head">
           <div>
             <div class="card-title">ارتقای سقف و سرعت انرژی</div>
-            <div class="card-sub">سطح <span id="ui-eng-lvl">1</span> · تولید خودکار بلیت در گذر زمان</div>
+            <div class="card-sub">سطح <span id="ui-eng-lvl">1</span> · بازیابی تدریجی انرژی</div>
           </div>
           <button class="gold-btn" id="btn-up-eng" onclick="buyEnergyUpgrade()">ارتقا</button>
         </div>
@@ -586,7 +582,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">ساخت بلیت با انرژی (⚡25)</div>
+            <div class="card-title">ساخت بلیت با انرژی (⚡30)</div>
             <div class="card-sub">انرژی انباشته‌شده را به بلیت چرخش تبدیل کن</div>
           </div>
           <button onclick="craftTicketFromEnergy()">تبدیل</button>
@@ -596,23 +592,63 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">خزانه پایان فصل (تبدیل به الماس)</div>
-            <div class="card-sub">هر 600 سکه آزاد = 1 الماس 💎 (حداکثر 15 الماس در هر فصل)</div>
+            <div class="card-title">تبدیل سکه آزاد به الماس 💎</div>
+            <div class="card-sub">هر 1,500 سکه آزاد = 1 الماس 💎 (حداکثر 10 الماس در هر فصل)</div>
           </div>
           <button class="gem-btn" onclick="convertCoinsToGem()">تبدیل</button>
         </div>
       </div>
     </section>
 
-    <!-- بخش اقتصاد و فصل -->
+    <!-- تب ۳: کیف پول و تبدیل به TON -->
+    <section class="section" id="tab-wallet">
+      <div class="wallet-hero">
+        <div class="bal-label">موجودی قابل تبدیل الماس</div>
+        <div class="wallet-gems" id="ui-wallet-gems">0 💎</div>
+        <div class="wallet-ton">ارزش تخمینی: <span id="ui-wallet-ton-est">0.0000</span> TON</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ماشین‌حساب تبدیل الماس به TON (Gram)</div>
+        <div class="card-sub">نرخ مبنای سودآور: <b>1,000 الماس = 0.25 TON</b> · حداقل برداشت: <b>0.5 TON</b> (2,000 الماس)</div>
+
+        <div class="preset-row">
+          <button class="preset-btn" id="pre-100" onclick="selectConvertAmount(100)">100</button>
+          <button class="preset-btn" id="pre-500" onclick="selectConvertAmount(500)">500</button>
+          <button class="preset-btn" id="pre-1000" onclick="selectConvertAmount(1000)">1,000</button>
+          <button class="preset-btn" id="pre-all" onclick="selectConvertAmount('all')">همه</button>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-line"><span>الماس انتخابی:</span><b id="ui-conv-gems">0 💎</b></div>
+          <div class="summary-line"><span>TON ناخالص:</span><b id="ui-conv-gross">0.0000 TON</b></div>
+          <div class="summary-line"><span>کارمزد شبکه:</span><b>0.0200 TON</b></div>
+          <div class="summary-line"><span>دریافتی خالص:</span><b style="color:var(--diamond)" id="ui-conv-net">0.0000 TON</b></div>
+        </div>
+
+        <button class="gem-btn" style="width:100%" id="btn-submit-convert" onclick="submitConvertRequest()">
+          ثبت درخواست تبدیل / برداشت TON
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">وضعیت ثبت‌شده و یادداشت امنیتی</div>
+        <div class="card-sub">
+          درخواست‌های ثبت‌شده در این فصل: <b id="ui-withdraw-count">0</b><br/>
+          توجه: در نسخه‌ی فعلی (ذخیره‌سازی محلی مرورگر)، ثبت درخواست به‌صورت شبیه‌سازی داخلی ذخیره می‌شود و اتصال به پرداخت واقعی TON نیازمند بک‌اند و تایید سرور است.
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ۴: فصل و اقتصاد -->
     <section class="section" id="tab-season">
       <div class="card">
-        <div class="card-title">قوانین اقتصاد ضدتورمی سکه و الماس</div>
+        <div class="card-title">ساختار اقتصاد ضدتورمی و سودآور</div>
         <div class="card-sub">
-          • <b>مخزن جذب بی‌نهایت:</b> ارتقای ضریب شانس الماس حد بالایی ندارد تا سکه‌های اضافه همیشه مصرف منطقی داشته باشند.<br/>
-          • <b>سکه قفل‌شده 🔒:</b> بخشی از جوایز به صورت قفل‌شده ذخیره می‌شود و با تماشای تبلیغ آزاد می‌گردد.<br/>
-          • <b>سقف و تایمر مستقل تبلیغات:</b> هر شبکه تبلیغاتی سقف روزانه و تایمر ۳۰ ثانیه‌ای مجزا دارد.<br/>
-          • <b>چرخه فصلی ۷ روزه:</b> در پایان هر فصل، مازاد سکه به الماس تبدیل و چرخه تازه‌ای آغاز می‌شود.
+          • <b>شانس کنترل‌شده الماس:</b> شانس پایه ۵٪ و سقف ارتقا ۲۰٪ تا ارزش الماس حفظ شود.<br/>
+          • <b>نرخ تبدیل متعادل:</b> 1,000 الماس = 0.25 TON تا درآمد تبلیغات حاشیه سود امن ایجاد کند.<br/>
+          • <b>سکه قفل‌شده 🔒:</b> آزادسازی تدریجی با تماشای تبلیغ و تایمر مستقل ۳۰ ثانیه‌ای.<br/>
+          • <b>چرخه فصلی ۷ روزه:</b> بازنشانی دوره‌ای اقتصاد بازی همراه با پاداش فصل.
         </div>
       </div>
       <div class="card">
@@ -620,7 +656,7 @@
           <span class="card-title">بستن فصل و شروع دوره جدید</span>
           <button onclick="runSeasonReset(true)">اعمال فصل جدید</button>
         </div>
-        <div class="card-sub">پاداش الماس مازاد را واریز می‌کند و سکه پایه را به سطح متعادل بازمی‌گرداند.</div>
+        <div class="card-sub">هر 1,800 سکه آزاد مازاد معادل 1 الماس (حداکثر 5 الماس در ریست فصل) محاسبه می‌شود.</div>
       </div>
     </section>
   </div>
@@ -662,9 +698,10 @@
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('spin', this)">🎡 چرخ و جعبه</button>
-    <button class="nav-btn" onclick="switchTab('vault', this)">💎 خزانه و ارتقا</button>
-    <button class="nav-btn" onclick="switchTab('season', this)">👑 فصل و اقتصاد</button>
+    <button class="nav-btn active" onclick="switchTab('spin', this)">🎡 چرخ</button>
+    <button class="nav-btn" onclick="switchTab('vault', this)">⬆️ ارتقا</button>
+    <button class="nav-btn" onclick="switchTab('wallet', this)">💰 کیف پول</button>
+    <button class="nav-btn" onclick="switchTab('season', this)">👑 فصل</button>
   </nav>
 
   <script>
@@ -674,33 +711,36 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v1";
+    const STORAGE_KEY = "royal_gold_diamond_v2";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 7 * DAY_MS;
     const DAILY_AD_CAP = 10;
     const AD_COOLDOWN_SEC = 30;
+    const GEMS_PER_TON = 4000; // 1,000 الماس = 0.25 TON
+    const NETWORK_FEE_TON = 0.02;
+    const MIN_WITHDRAW_TON = 0.5;
 
     const WHEEL_SLICES = [
       { label: "+25 سکه", deg: 30, type: "coins", amount: 25 },
       { label: "+1 الماس", deg: 90, type: "gems", amount: 1 },
-      { label: "+40 قفل‌شده", deg: 150, type: "locked", amount: 40 },
+      { label: "+35 قفل‌شده", deg: 150, type: "locked", amount: 35 },
       { label: "+1 بلیت", deg: 210, type: "tickets", amount: 1 },
-      { label: "+60 سکه", deg: 270, type: "coins", amount: 60 },
+      { label: "+50 سکه", deg: 270, type: "coins", amount: 50 },
       { label: "شانس مجدد", deg: 330, type: "retry", amount: 0 }
     ];
 
     const SPIN_MILESTONES = [
-      { id: "s3", target: 3, reward: 3, label: "۳ بار چرخش بزن" },
-      { id: "s7", target: 7, reward: 6, label: "۷ بار چرخش بزن" },
-      { id: "s12", target: 12, reward: 8, label: "۱۲ بار چرخش بزن" },
-      { id: "s20", target: 20, reward: 12, label: "۲۰ بار چرخش بزن" }
+      { id: "s4", target: 4, reward: 3, label: "۴ بار چرخش بزن" },
+      { id: "s8", target: 8, reward: 6, label: "۸ بار چرخش بزن" },
+      { id: "s14", target: 14, reward: 8, label: "۱۴ بار چرخش بزن" },
+      { id: "s22", target: 22, reward: 12, label: "۲۲ بار چرخش بزن" }
     ];
 
     function defaultState() {
       const now = Date.now();
       return {
         coins: 200,
-        gems: 2,
+        gems: 1,
         lockedCoins: 100,
         tickets: 3,
         energy: 50,
@@ -712,6 +752,8 @@
         spinsToday: 0,
         claimedMilestones: [],
         seasonGemsEarned: 0,
+        withdrawRequestsCount: 0,
+        selectedConvertGems: 100,
         adsGramCooldownUntil: 0,
         altAdCooldownUntil: 0,
         luckLvl: 1,
@@ -751,16 +793,17 @@
       return 50 + (state.engLvl - 1) * 15;
     }
 
+    // سختی کنترل‌شده: شروع از ۵٪ و حداکثر ۲۰٪
     function getGemChancePercent() {
-      return Math.min(45, 12 + (state.luckLvl - 1) * 2);
+      return Math.min(20, 5 + (state.luckLvl - 1) * 1.5);
     }
 
     function getLuckUpgradeCost() {
-      return Math.round(110 * Math.pow(1.4, state.luckLvl - 1));
+      return Math.round(130 * Math.pow(1.45, state.luckLvl - 1));
     }
 
     function getEnergyUpgradeCost() {
-      return Math.round(120 * Math.pow(1.48, state.engLvl - 1));
+      return Math.round(130 * Math.pow(1.48, state.engLvl - 1));
     }
 
     function syncTime() {
@@ -790,7 +833,7 @@
     }
 
     function runSeasonReset(manual) {
-      const bonusGems = Math.min(5, Math.floor(state.coins / 1200));
+      const bonusGems = Math.min(5, Math.floor(state.coins / 1800));
       state.gems += bonusGems;
       state.coins = 200 + bonusGems * 40;
       state.lockedCoins = Math.min(state.lockedCoins, 150);
@@ -814,22 +857,21 @@
         }
         state.tickets -= 1;
       } else {
-        if (state.coins < 80) {
-          showToast("برای چرخش نقدی به ۸۰ سکه نیاز داری.");
+        if (state.coins < 90) {
+          showToast("برای چرخش نقدی به ۹۰ سکه نیاز داری.");
           return;
         }
-        state.coins -= 80;
+        state.coins -= 90;
         state.lockedCoins += 20;
       }
 
       state.isSpinning = true;
       state.spinsToday += 1;
 
-      // انتخاب جایزه با در نظر گرفتن شانس الماس
       const gemRoll = Math.random() * 100 < getGemChancePercent();
       let chosenIdx;
       if (gemRoll) {
-        chosenIdx = 1; // +1 الماس
+        chosenIdx = 1;
       } else {
         const pool = [0, 2, 3, 4, 5];
         chosenIdx = pool[Math.floor(Math.random() * pool.length)];
@@ -852,7 +894,7 @@
           showToast(`+${slice.amount} سکه آزاد بردی!`);
         } else if (slice.type === "gems") {
           state.gems += slice.amount;
-          showToast(`+${slice.amount} الماس 💎 درخشان بردی!`);
+          showToast(`+${slice.amount} الماس 💎 بردی!`);
         } else if (slice.type === "locked") {
           state.lockedCoins += slice.amount;
           showToast(`+${slice.amount} سکه قفل‌شده به خزانه اضافه شد!`);
@@ -876,9 +918,9 @@
         return;
       }
       state.gems -= costGems;
-      const mult = tier === "bronze" ? 1 : tier === "gold" ? 2.5 : 5;
-      const winCoins = Math.round(90 * mult);
-      const winLocked = Math.round(120 * mult);
+      const mult = tier === "bronze" ? 1 : tier === "gold" ? 2.4 : 5;
+      const winCoins = Math.round(95 * mult);
+      const winLocked = Math.round(110 * mult);
       const winTickets = tier === "royal" ? 2 : 1;
 
       state.coins += winCoins;
@@ -891,11 +933,11 @@
 
     function convertCoinsToTicket() {
       syncTime();
-      if (state.coins < 120) {
-        showToast("برای خرید بلیت به ۱۲۰ سکه نیاز داری.");
+      if (state.coins < 140) {
+        showToast("برای خرید بلیت به ۱۴۰ سکه نیاز داری.");
         return;
       }
-      state.coins -= 120;
+      state.coins -= 140;
       state.tickets += 1;
       saveState();
       render();
@@ -904,11 +946,11 @@
 
     function craftTicketFromEnergy() {
       syncTime();
-      if (state.energy < 25) {
-        showToast("به ۲۵ انرژی نیاز داری.");
+      if (state.energy < 30) {
+        showToast("به ۳۰ انرژی نیاز داری.");
         return;
       }
-      state.energy = +(state.energy - 25).toFixed(1);
+      state.energy = +(state.energy - 30).toFixed(1);
       state.tickets += 1;
       saveState();
       render();
@@ -944,16 +986,17 @@
       showToast(`سقف انرژی به ${getMaxEnergy()} ارتقا یافت!`);
     }
 
+    // سختی تبدیل سکه به الماس: هر 1,500 سکه = 1 الماس
     function convertCoinsToGem() {
       syncTime();
-      const maxSeasonGems = 15;
-      const cost = 600;
+      const maxSeasonGems = 10;
+      const cost = 1500;
       if (state.seasonGemsEarned >= maxSeasonGems) {
         showToast("سقف تبدیل فصل به الماس پر شده است.");
         return;
       }
       if (state.coins < cost) {
-        showToast("حداقل ۶۰۰ سکه آزاد برای ۱ الماس لازم است.");
+        showToast("حداقل ۱٬۵۰۰ سکه آزاد برای ۱ الماس لازم است.");
         return;
       }
       state.coins -= cost;
@@ -962,6 +1005,33 @@
       saveState();
       render();
       showToast("+1 الماس 💎 به خزانه اضافه شد!");
+    }
+
+    function selectConvertAmount(val) {
+      state.selectedConvertGems = val;
+      saveState();
+      render();
+    }
+
+    function getEffectiveConvertGems() {
+      if (state.selectedConvertGems === "all") return state.gems;
+      return Math.min(state.gems, Number(state.selectedConvertGems) || 0);
+    }
+
+    function submitConvertRequest() {
+      syncTime();
+      const g = getEffectiveConvertGems();
+      const grossTon = g / GEMS_PER_TON;
+      if (g <= 0 || grossTon < MIN_WITHDRAW_TON) {
+        showToast(`حداقل برداشت ${MIN_WITHDRAW_TON} TON (معادل 2,000 الماس) است.`);
+        return;
+      }
+      const netTon = Math.max(0, +(grossTon - NETWORK_FEE_TON).toFixed(4));
+      state.gems -= g;
+      state.withdrawRequestsCount += 1;
+      saveState();
+      render();
+      showToast(`درخواست تبدیل ${g} الماس (${netTon} TON خالص) ثبت شد.`);
     }
 
     function watchAd(provider) {
@@ -978,11 +1048,10 @@
           showToast("سقف تبلیغ AdsGram امروز تمام شده است.");
           return;
         }
-        // محل اتصال SDK واقعی AdsGram
         state.adsGramToday += 1;
         state.adsGramCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
         state.coins += 3;
-        const unlocked = Math.min(state.lockedCoins, 30);
+        const unlocked = Math.min(state.lockedCoins, 25);
         state.lockedCoins -= unlocked;
         state.coins += unlocked;
         saveState();
@@ -1059,7 +1128,7 @@
       document.getElementById("ui-cycle-left").textContent = `${remDays} روز`;
 
       document.getElementById("btn-spin-ticket").disabled = state.isSpinning || state.tickets < 1;
-      document.getElementById("btn-spin-coin").disabled = state.isSpinning || state.coins < 80;
+      document.getElementById("btn-spin-coin").disabled = state.isSpinning || state.coins < 90;
 
       document.getElementById("ui-luck-lvl").textContent = state.luckLvl;
       const luckCost = getLuckUpgradeCost();
@@ -1073,6 +1142,27 @@
       btnEng.textContent = `${engCost} سکه`;
       btnEng.disabled = state.coins < engCost;
 
+      // کیف پول و تبدیل
+      document.getElementById("ui-wallet-gems").textContent = `${state.gems.toLocaleString("fa-IR")} 💎`;
+      document.getElementById("ui-wallet-ton-est").textContent = (state.gems / GEMS_PER_TON).toFixed(4);
+
+      const sel = state.selectedConvertGems;
+      ["100", "500", "1000", "all"].forEach(k => {
+        const el = document.getElementById("pre-" + k);
+        if (el) el.classList.toggle("active-preset", String(sel) === k);
+      });
+
+      const convGems = getEffectiveConvertGems();
+      const grossTon = convGems / GEMS_PER_TON;
+      const netTon = grossTon >= MIN_WITHDRAW_TON ? Math.max(0, +(grossTon - NETWORK_FEE_TON).toFixed(4)) : 0;
+
+      document.getElementById("ui-conv-gems").textContent = `${convGems.toLocaleString("fa-IR")} 💎`;
+      document.getElementById("ui-conv-gross").textContent = `${grossTon.toFixed(4)} TON`;
+      document.getElementById("ui-conv-net").textContent = `${netTon.toFixed(4)} TON`;
+      document.getElementById("ui-withdraw-count").textContent = state.withdrawRequestsCount.toLocaleString("fa-IR");
+      document.getElementById("btn-submit-convert").disabled = grossTon < MIN_WITHDRAW_TON;
+
+      // مودال مأموریت‌ها
       const adGramCd = Math.max(0, Math.ceil((state.adsGramCooldownUntil - now) / 1000));
       const altAdCd = Math.max(0, Math.ceil((state.altAdCooldownUntil - now) / 1000));
 
