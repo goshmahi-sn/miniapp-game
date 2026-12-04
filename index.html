@@ -15,7 +15,7 @@
       --gold-bright: #ffe885;
       --gold-deep: #7d5709;
       --diamond: #38bdf8;
-      --diamond-deep: #0369a1;
+      --gem-tint: #22d3ee;
       --text: #fffbeb;
       --muted: #c8b89a;
       --border-gold: rgba(247, 201, 72, 0.34);
@@ -34,7 +34,7 @@
       background-color: var(--bg-dark);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 106px;
+      padding-bottom: 108px;
       font-size: 16px;
       line-height: 1.5;
       overflow-x: hidden;
@@ -215,7 +215,7 @@
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 13px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .goal-top {
@@ -251,21 +251,7 @@
       margin-top: 6px;
     }
 
-    .boost-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(90deg, rgba(234, 179, 8, 0.18), rgba(28, 21, 11, 0.96));
-      border: 1px solid rgba(247, 201, 72, 0.42);
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* چرخ شانس: فقط بخش‌های TON آبی هستند */
+    /* چرخ شانس: فقط بخش‌های TON آبی هستند و ۱۰ اسلایس ۴۰/۳۶ درجه‌ای */
     .wheel-stage {
       position: relative;
       width: 344px;
@@ -302,18 +288,7 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), inset 0 2px 6px rgba(255, 255, 255, 0.6);
     }
 
-    /*
-      چیدمان ۹ اسلایس ۴۰ درجه‌ای (فقط اسلایس‌های TON آبی):
-      0 (0..40): +1 Coin (طلایی تیره)
-      1 (40..80): 0.0001 TON (آبی)
-      2 (80..120): +1 Spin (سبز زمردی)
-      3 (120..160): 0.0002 TON (آبی)
-      4 (160..200): Try again (بنفش)
-      5 (200..240): 0.005 TON (آبی سلطنتی)
-      6 (240..280): 2x Boost (کهربایی)
-      7 (280..320): +3 Coins (طلایی)
-      8 (320..360): 0.0002 TON (آبی)
-    */
+    /* ۱۰ اسلایس ۳۶ درجه‌ای؛ فقط اسلایس‌های TON آبی هستند (۱، ۳، ۵، ۸) */
     .wheel {
       width: 100%;
       height: 100%;
@@ -321,15 +296,16 @@
       position: relative;
       overflow: hidden;
       background: conic-gradient(
-        #92400e 0deg 40deg,
-        #0284c7 40deg 80deg,
-        #059669 80deg 120deg,
-        #0369a1 120deg 160deg,
-        #6d28d9 160deg 200deg,
-        #1d4ed8 200deg 240deg,
-        #b45309 240deg 280deg,
-        #ca8a04 280deg 320deg,
-        #0284c7 320deg 360deg
+        #92400e 0deg 36deg,
+        #0284c7 36deg 72deg,
+        #059669 72deg 108deg,
+        #0369a1 108deg 144deg,
+        #6d28d9 144deg 180deg,
+        #1d4ed8 180deg 216deg,
+        #0891b2 216deg 252deg,
+        #b45309 252deg 288deg,
+        #ca8a04 288deg 324deg,
+        #0284c7 324deg 360deg
       );
       transition: transform 3.5s cubic-bezier(0.15, 0.89, 0.22, 1);
       border: 2px solid rgba(255, 240, 168, 0.7);
@@ -340,7 +316,7 @@
       top: 50%;
       left: 50%;
       transform-origin: 0 0;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
@@ -429,7 +405,7 @@
     }
 
     button:disabled {
-      opacity: 0.45;
+      opacity: 0.38;
       cursor: not-allowed;
       animation: none;
       transform: none;
@@ -747,28 +723,24 @@
         </div>
         <div class="goal-sub">
           <span id="ui-goal-cur" dir="ltr">0.0000 TON</span>
-          <span dir="ltr">0.1500 TON</span>
+          <span id="ui-status-summary"></span>
         </div>
-      </div>
-
-      <div class="boost-bar" onclick="activateCoinBoost()">
-        <span>⚡ <span data-i18n="boostText">بوست سکه ۲x</span>: <b id="ui-boost-sec">0s</b></span>
-        <span style="color:var(--gold-bright)" data-i18n="activateBoost">فعال‌سازی (۶۰ سکه)</span>
       </div>
 
       <div class="wheel-stage">
         <div class="wheel-pointer"></div>
         <div class="wheel-ring">
           <div class="wheel" id="wheel">
-            <span class="slice-label" data-slice="0" style="transform: rotate(-70deg) translate(68px, -7px);"></span>
-            <span class="slice-label" data-slice="1" style="transform: rotate(-30deg) translate(60px, -7px);"></span>
-            <span class="slice-label" data-slice="2" style="transform: rotate(10deg) translate(66px, -7px);"></span>
-            <span class="slice-label" data-slice="3" style="transform: rotate(50deg) translate(60px, -7px);"></span>
-            <span class="slice-label" data-slice="4" style="transform: rotate(90deg) translate(60px, -7px);"></span>
-            <span class="slice-label" data-slice="5" style="transform: rotate(130deg) translate(60px, -7px);"></span>
-            <span class="slice-label" data-slice="6" style="transform: rotate(170deg) translate(64px, -7px);"></span>
-            <span class="slice-label" data-slice="7" style="transform: rotate(210deg) translate(66px, -7px);"></span>
-            <span class="slice-label" data-slice="8" style="transform: rotate(250deg) translate(60px, -7px);"></span>
+            <span class="slice-label" data-slice="0" style="transform: rotate(-72deg) translate(68px, -6px);"></span>
+            <span class="slice-label" data-slice="1" style="transform: rotate(-36deg) translate(60px, -6px);"></span>
+            <span class="slice-label" data-slice="2" style="transform: rotate(0deg) translate(66px, -6px);"></span>
+            <span class="slice-label" data-slice="3" style="transform: rotate(36deg) translate(60px, -6px);"></span>
+            <span class="slice-label" data-slice="4" style="transform: rotate(72deg) translate(60px, -6px);"></span>
+            <span class="slice-label" data-slice="5" style="transform: rotate(108deg) translate(60px, -6px);"></span>
+            <span class="slice-label" data-slice="6" style="transform: rotate(144deg) translate(66px, -6px);"></span>
+            <span class="slice-label" data-slice="7" style="transform: rotate(180deg) translate(64px, -6px);"></span>
+            <span class="slice-label" data-slice="8" style="transform: rotate(216deg) translate(66px, -6px);"></span>
+            <span class="slice-label" data-slice="9" style="transform: rotate(252deg) translate(60px, -6px);"></span>
           </div>
         </div>
         <button class="wheel-center-btn" id="btn-center-spin" onclick="spinWheel()">
@@ -797,7 +769,7 @@
       </div>
     </section>
 
-    <!-- تب ۲: تسک (مراحل ۱ تا ۹ بر پایه تبلیغ + مرحله ۱۰ بر پایه ۲۰۰ چرخش) -->
+    <!-- تب ۲: تسک -->
     <section class="section" id="tab-tasks">
       <div class="group-label" data-i18n="adsGroup">تماشای تبلیغ و برداشت سکه (تایمر ۳۰ ثانیه‌ای جداگانه)</div>
       <div class="task-row">
@@ -818,7 +790,7 @@
         <button id="btn-ad-alt" onclick="handleAdTaskClick('alt')"></button>
       </div>
 
-      <div class="group-label" data-i18n="milestonesGroup">مراحل پاداش امروز (۱ تا ۹ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)</div>
+      <div class="group-label" data-i18n="milestonesGroup">۱۰ مرحله پاداش امروز (۱ تا ۹ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)</div>
       <div id="milestones-tasks-list"></div>
     </section>
 
@@ -876,7 +848,7 @@
           <button onclick="setMaxCoinToTon()" data-i18n="maxBtn">حداکثر</button>
         </div>
         <div class="card-sub"><span data-i18n="tonReceived">TON دریافتی</span>: <b style="color:#38bdf8" id="ui-c2t-ton-out" dir="ltr">0.0080 TON</b></div>
-        <button class="gold-btn" style="width:100%; margin-top:8px;" onclick="convertCoinToTon()" data-i18n="convertBtn">تبدیل</button>
+        <button class="gold-btn" style="width:100%; margin-top:8px;" id="btn-c2t" onclick="convertCoinToTon()" data-i18n="convertBtn">تبدیل</button>
       </div>
 
       <!-- تبدیل TON به سکه -->
@@ -890,7 +862,7 @@
           <button onclick="setMaxTonToCoin()" data-i18n="maxBtn">حداکثر</button>
         </div>
         <div class="card-sub"><span data-i18n="coinsReceived">سکه دریافتی</span>: <b style="color:var(--gold-bright)" id="ui-t2c-coins-out">1,000</b></div>
-        <button class="gold-btn" style="width:100%; margin-top:8px;" onclick="convertTonToCoin()" data-i18n="convertBtn">تبدیل</button>
+        <button class="gold-btn" style="width:100%; margin-top:8px;" id="btn-t2c" onclick="convertTonToCoin()" data-i18n="convertBtn">تبدیل</button>
       </div>
 
       <!-- تبدیل TON به الماس (حداقل 0.015 TON) -->
@@ -904,7 +876,21 @@
           <button onclick="setMaxTonToGem()" data-i18n="maxBtn">حداکثر</button>
         </div>
         <div class="card-sub"><span data-i18n="gemReceived">الماس دریافتی</span>: <b style="color:#7dd3fc" id="ui-t2g-gem-out">5 💎</b></div>
-        <button class="gem-btn" style="width:100%; margin-top:8px;" onclick="convertTonToGems()" data-i18n="convertGemBtn">تبدیل TON به الماس</button>
+        <button class="gem-btn" style="width:100%; margin-top:8px;" id="btn-t2g" onclick="convertTonToGems()" data-i18n="convertGemBtn">تبدیل TON به الماس</button>
+      </div>
+
+      <!-- تبدیل الماس به سکه (سودآور) -->
+      <div class="card">
+        <div class="card-title" data-i18n="gemToCoinTitle">تبدیل الماس به سکه (💎 ➔ 🪙)</div>
+        <div class="card-sub" data-i18n="gemToCoinSub">نرخ سودآور: هر ۵ الماس = ۱۵۰ سکه</div>
+        <div class="stepper-box">
+          <button onclick="stepGemToCoin(-5)">-</button>
+          <b style="color:#7dd3fc" id="ui-g2c-gems">5 💎</b>
+          <button onclick="stepGemToCoin(5)">+</button>
+          <button onclick="setMaxGemToCoin()" data-i18n="maxBtn">حداکثر</button>
+        </div>
+        <div class="card-sub"><span data-i18n="coinsReceived">سکه دریافتی</span>: <b style="color:var(--gold-bright)" id="ui-g2c-coins-out">150</b></div>
+        <button class="gold-btn" style="width:100%; margin-top:8px;" id="btn-g2c" onclick="convertGemToCoin()" data-i18n="convertGemToCoinBtn">تبدیل الماس به سکه</button>
       </div>
 
       <!-- برداشت TON -->
@@ -954,7 +940,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v7";
+    const STORAGE_KEY = "royal_gold_diamond_v8";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -963,12 +949,16 @@
     const SPIN_MULTIPLIERS = [1, 2, 5, 10, 50, 100];
     const VIP_DURATION_MS = 12 * 60 * 60 * 1000;
     const VIP_GEM_COST = 20;
+
+    // حد نصاب‌ها و نرخ‌های سودآور
     const COIN_PACK = 1000;
     const TON_PER_1000_COINS = 0.008;
     const TON_PACK_FOR_COINS = 0.01;
     const COINS_PER_001_TON = 1000;
     const MIN_TON_FOR_GEM = 0.015;
     const GEMS_PER_0015_TON = 5;
+    const GEM_PACK = 5;
+    const COINS_PER_5_GEMS = 150;
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
 
@@ -979,7 +969,6 @@
         navTasks: "تسک", navShare: "دعوت", navSpin: "چرخش", navTop: "رتبه", navMe: "من",
         qBonus: "بونوس", qQuests: "مأموریت", qRules: "قوانین", qLog: "گزارش",
         remPrefix: "باقیمانده تا برداشت:",
-        boostText: "بوست سکه ۲x", activateBoost: "فعال‌سازی (۶۰ سکه)",
         spinBtn: "چرخش", multPrefix: "ضریب", autoSpin: "چرخش خودکار", stopAuto: "توقف خودکار",
         dailyInviteTitle: "دعوت برای چرخش اضافه (۱ بار در روز)", inviteBtn: "دعوت + تبلیغ",
         dailyInviteReady: "امروز آماده است (ابتدا تبلیغ نمایش داده می‌شود)",
@@ -996,14 +985,15 @@
         refReward: "پاداش", refRewardVal: "+۱ اسپین و +۱۵ سکه", registerInvite: "ثبت دعوت", copyLink: "کپی لینک",
         topTitle: "آمار فصل یک‌ماهه (۳۰ روز)", tabTicket: "تیکت", tabInvite: "دعوت", tabSpin: "اسپین",
         vipTitle: "👑 عضویت VIP (تا ۱۲ ساعت · ۲ برابر سکه)",
-        coinToTonTitle: "تبدیل سکه به TON", coinToTonSub: "نرخ سودآور: هر ۱,۰۰۰ سکه = 0.0080 TON",
-        tonToCoinTitle: "تبدیل TON به سکه", tonToCoinSub: "نرخ سودآور: هر 0.0100 TON = ۱,۰۰۰ سکه",
+        coinToTonTitle: "تبدیل سکه به TON", coinToTonSub: "حداقل ۱,۰۰۰ سکه · هر ۱,۰۰۰ سکه = 0.0080 TON",
+        tonToCoinTitle: "تبدیل TON به سکه", tonToCoinSub: "حداقل 0.0100 TON · هر 0.0100 TON = ۱,۰۰۰ سکه",
         tonToGemTitle: "تبدیل TON به الماس (💎)", tonToGemSub: "حداقل 0.0150 TON · هر 0.0150 TON = ۵ الماس 💎",
+        gemToCoinTitle: "تبدیل الماس به سکه (💎 ➔ 🪙)", gemToCoinSub: "حداقل ۵ الماس · هر ۵ الماس = ۱۵۰ سکه",
         maxBtn: "حداکثر", tonReceived: "TON دریافتی", coinsReceived: "سکه دریافتی", gemReceived: "الماس دریافتی",
-        convertBtn: "تبدیل", convertGemBtn: "تبدیل TON به الماس",
+        convertBtn: "تبدیل", convertGemBtn: "تبدیل TON به الماس", convertGemToCoinBtn: "تبدیل الماس به سکه",
         withdrawTitle: "برداشت TON", withdrawFeeLbl: "کارمزد شبکه:", withdrawBtn: "برداشت", payoutsTitle: "تاریخچه برداشت‌ها",
         noPayouts: "هنوز درخواستی ثبت نشده است.",
-        slices: ["+۱ سکه", "0.0001 TON", "+۱ اسپین", "0.0002 TON", "تلاش مجدد", "0.005 TON", "بوست ۲x", "+۳ سکه", "0.0002 TON"]
+        slices: ["+۵ سکه", "0.0001 TON", "+۱ اسپین", "0.0002 TON", "تلاش مجدد", "0.005 TON", "+۱ الماس", "بوست ۲x", "+۳ سکه", "0.0002 TON"]
       },
       ar: {
         dir: "rtl",
@@ -1011,7 +1001,6 @@
         navTasks: "مهام", navShare: "دعوة", navSpin: "دوران", navTop: "الترتيب", navMe: "حسابي",
         qBonus: "مكافأة", qQuests: "مهام", qRules: "القواعد", qLog: "السجل",
         remPrefix: "المتبقي للسحب:",
-        boostText: "تعزيز العملات ٢x", activateBoost: "تفعيل (٦٠ عملة)",
         spinBtn: "لف", multPrefix: "المضاعف", autoSpin: "دوران تلقائي", stopAuto: "إيقاف التلقائي",
         dailyInviteTitle: "دعوة للفة إضافية (مرة واحدة يومياً)", inviteBtn: "دعوة + إعلان",
         dailyInviteReady: "متاح اليوم (يتم عرض إعلان أولاً)",
@@ -1028,14 +1017,15 @@
         refReward: "المكافأة", refRewardVal: "+١ لفة و +١٥ عملة", registerInvite: "تسجيل دعوة", copyLink: "نسخ الرابط",
         topTitle: "إحصائيات الموسم الشهري (٣٠ يوماً)", tabTicket: "تذاكر", tabInvite: "دعوات", tabSpin: "دوران",
         vipTitle: "👑 عضوية VIP (حتى ١٢ ساعة · عملات ٢x)",
-        coinToTonTitle: "تحويل العملات إلى TON", coinToTonSub: "معدل ربحي: كل ١,٠٠٠ عملة = 0.0080 TON",
-        tonToCoinTitle: "تحويل TON إلى عملات", tonToCoinSub: "معدل ربحي: كل 0.0100 TON = ١,٠٠٠ عملة",
+        coinToTonTitle: "تحويل العملات إلى TON", coinToTonSub: "الحد الأدنى ١,٠٠٠ عملة · كل ١,٠٠٠ عملة = 0.0080 TON",
+        tonToCoinTitle: "تحويل TON إلى عملات", tonToCoinSub: "الحد الأدنى 0.0100 TON · كل 0.0100 TON = ١,٠٠٠ عملة",
         tonToGemTitle: "تحويل TON إلى ماس (💎)", tonToGemSub: "الحد الأدنى 0.0150 TON · كل 0.0150 TON = ٥ ماسات 💎",
+        gemToCoinTitle: "تحويل الماس إلى عملات (💎 ➔ 🪙)", gemToCoinSub: "الحد الأدنى ٥ ماسات · كل ٥ ماسات = ١٥٠ عملة",
         maxBtn: "الحد الأقصى", tonReceived: "TON المستلم", coinsReceived: "العملات المستلمة", gemReceived: "الماس المستلم",
-        convertBtn: "تحويل", convertGemBtn: "تحويل TON إلى ماس",
+        convertBtn: "تحويل", convertGemBtn: "تحويل TON إلى ماس", convertGemToCoinBtn: "تحويل الماس إلى عملات",
         withdrawTitle: "سحب TON", withdrawFeeLbl: "رسوم الشبكة:", withdrawBtn: "سحب", payoutsTitle: "سجل السحوبات",
         noPayouts: "لا توجد طلبات سحب حتى الآن.",
-        slices: ["+١ عملة", "0.0001 TON", "+١ لفة", "0.0002 TON", "حاول مجدداً", "0.005 TON", "تعزيز ٢x", "+٣ عملات", "0.0002 TON"]
+        slices: ["+٥ عملات", "0.0001 TON", "+١ لفة", "0.0002 TON", "حاول مجدداً", "0.005 TON", "+١ ماس", "تعزيز ٢x", "+٣ عملات", "0.0002 TON"]
       },
       en: {
         dir: "ltr",
@@ -1043,7 +1033,6 @@
         navTasks: "Tasks", navShare: "Invite", navSpin: "Spin", navTop: "Ranks", navMe: "Me",
         qBonus: "Bonus", qQuests: "Quests", qRules: "Rules", qLog: "Log",
         remPrefix: "Remaining to cash out:",
-        boostText: "2x Coin Boost", activateBoost: "Boost (60 Coins)",
         spinBtn: "SPIN", multPrefix: "Mult", autoSpin: "Auto Spin", stopAuto: "Stop Auto",
         dailyInviteTitle: "Daily Bonus Spin Invite (1x / Day)", inviteBtn: "Invite + Ad",
         dailyInviteReady: "Available today (ad plays before reward)",
@@ -1060,30 +1049,32 @@
         refReward: "Reward", refRewardVal: "+1 Spin & +15 Coins", registerInvite: "Log Invite", copyLink: "Copy Link",
         topTitle: "Monthly Season Stats (30 Days)", tabTicket: "Tickets", tabInvite: "Invites", tabSpin: "Spins",
         vipTitle: "👑 VIP Pass (Up to 12h · 2x Coins)",
-        coinToTonTitle: "Convert Coins to TON", coinToTonSub: "Profitable rate: 1,000 Coins = 0.0080 TON",
-        tonToCoinTitle: "Convert TON to Coins", tonToCoinSub: "Profitable rate: 0.0100 TON = 1,000 Coins",
+        coinToTonTitle: "Convert Coins to TON", coinToTonSub: "Min 1,000 Coins · 1,000 Coins = 0.0080 TON",
+        tonToCoinTitle: "Convert TON to Coins", tonToCoinSub: "Min 0.0100 TON · 0.0100 TON = 1,000 Coins",
         tonToGemTitle: "Convert TON to Gems (💎)", tonToGemSub: "Min 0.0150 TON · 0.0150 TON = 5 Gems 💎",
+        gemToCoinTitle: "Convert Gems to Coins (💎 ➔ 🪙)", gemToCoinSub: "Min 5 Gems · 5 Gems = 150 Coins",
         maxBtn: "Max", tonReceived: "TON to receive", coinsReceived: "Coins to receive", gemReceived: "Gems to receive",
-        convertBtn: "Convert", convertGemBtn: "Convert TON to Gems",
+        convertBtn: "Convert", convertGemBtn: "Convert TON to Gems", convertGemToCoinBtn: "Convert Gems to Coins",
         withdrawTitle: "Withdraw TON", withdrawFeeLbl: "Network Fee:", withdrawBtn: "Withdraw", payoutsTitle: "Payout History",
         noPayouts: "No payout requests yet.",
-        slices: ["+1 Coin", "0.0001 TON", "+1 Spin", "0.0002 TON", "Try again", "0.005 TON", "2x Boost", "+3 Coins", "0.0002 TON"]
+        slices: ["+5 Coins", "0.0001 TON", "+1 Spin", "0.0002 TON", "Try again", "0.005 TON", "+1 Gem", "2x Boost", "+3 Coins", "0.0002 TON"]
       }
     };
 
+    // ۱۰ بخش چرخ شانس: +۵ سکه و +۱ الماس، بدون تاثیر بوست روی TON
     const WHEEL_SLICES = [
-      { deg: 20, type: "coins", amount: 1, weight: 24 },
-      { deg: 60, type: "ton", amount: 0.0001, weight: 14 },
-      { deg: 100, type: "spins", amount: 1, weight: 12 },
-      { deg: 140, type: "ton", amount: 0.0002, weight: 6 },
-      { deg: 180, type: "retry", amount: 0, weight: 18 },
-      { deg: 220, type: "ton", amount: 0.005, weight: 0.35 },
-      { deg: 260, type: "boost", amount: 30, weight: 8 },
-      { deg: 300, type: "coins", amount: 3, weight: 15.65 },
-      { deg: 340, type: "ton", amount: 0.0002, weight: 8 }
+      { deg: 18, type: "coins", amount: 5, weight: 20 },
+      { deg: 54, type: "ton", amount: 0.0001, weight: 14 },
+      { deg: 90, type: "spins", amount: 1, weight: 12 },
+      { deg: 126, type: "ton", amount: 0.0002, weight: 6 },
+      { deg: 162, type: "retry", amount: 0, weight: 16 },
+      { deg: 198, type: "ton", amount: 0.005, weight: 0.35 },
+      { deg: 234, type: "gems", amount: 1, weight: 3.65 },
+      { deg: 270, type: "boost", amount: 30, weight: 8 },
+      { deg: 306, type: "coins", amount: 3, weight: 18 },
+      { deg: 342, type: "ton", amount: 0.0002, weight: 8 }
     ];
 
-    // مراحل ۱ تا ۹ بر پایه تماشای تبلیغ + مرحله ۱۰ بر پایه ۲۰۰ چرخش چرخ شانس (سودآور)
     const DAILY_MILESTONES = [
       { id: "m1", kind: "ads", target: 1, reward: 2 },
       { id: "m2", kind: "ads", target: 3, reward: 4 },
@@ -1104,9 +1095,9 @@
         lang: "fa",
         username: tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "Royal Player" : "Royal Player",
         handle: tgUser && tgUser.username ? `@${tgUser.username}` : "@royal_spin_user",
-        coins: 1200,
-        gems: 25,
-        spins: 10,
+        coins: 450,
+        gems: 5,
+        spins: 6,
         tonBalance: 0.0096,
         refsCount: 0,
         ticketsEarned: 0,
@@ -1131,6 +1122,7 @@
         coinToTonInput: 1000,
         tonToCoinInput: 0.01,
         tonToGemInput: 0.015,
+        gemToCoinInput: 5,
         walletAddress: "",
         payouts: [],
         logs: [],
@@ -1148,6 +1140,7 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         parsed.tonBalance = Math.max(0, +(Number(parsed.tonBalance) || 0).toFixed(5));
+        parsed.autoSpinEnabled = false;
         return { ...defaultState(), ...parsed };
       } catch {
         return defaultState();
@@ -1232,27 +1225,43 @@
       render();
     }
 
+    function stopAutoSpin() {
+      clearTimeout(autoSpinTimer);
+      if (state.autoSpinEnabled) {
+        state.autoSpinEnabled = false;
+        saveState();
+      }
+    }
+
     function toggleAutoSpin() {
+      if (document.getElementById("tab-spin").classList.contains("active") === false) {
+        stopAutoSpin();
+        render();
+        return;
+      }
       state.autoSpinEnabled = !state.autoSpinEnabled;
       saveState();
       render();
       if (state.autoSpinEnabled) {
         runAutoSpinStep();
       } else {
-        clearTimeout(autoSpinTimer);
+        stopAutoSpin();
       }
     }
 
     function runAutoSpinStep() {
       clearTimeout(autoSpinTimer);
-      if (!state.autoSpinEnabled) return;
+      if (!state.autoSpinEnabled || !document.getElementById("tab-spin").classList.contains("active")) {
+        stopAutoSpin();
+        render();
+        return;
+      }
       if (state.isSpinning) {
         autoSpinTimer = setTimeout(runAutoSpinStep, 450);
         return;
       }
       if (!canAffordMult(getCurrentMult())) {
-        state.autoSpinEnabled = false;
-        saveState();
+        stopAutoSpin();
         render();
         return;
       }
@@ -1281,8 +1290,7 @@
       } else if (state.coins >= costCoins) {
         state.coins -= costCoins;
       } else {
-        state.autoSpinEnabled = false;
-        saveState();
+        stopAutoSpin();
         render();
         return;
       }
@@ -1310,6 +1318,11 @@
           state.coins += gained;
           addLog(`+${gained} (x${mult})`);
           showToast(`+${gained}`);
+        } else if (slice.type === "gems") {
+          const wonGems = slice.amount * mult;
+          state.gems += wonGems;
+          addLog(`+${wonGems} 💎`);
+          showToast(`+${wonGems} 💎`);
         } else if (slice.type === "ton") {
           const wonTon = +(slice.amount * mult).toFixed(5);
           state.tonBalance = +(state.tonBalance + wonTon).toFixed(5);
@@ -1358,15 +1371,6 @@
       saveState();
       render();
       showToast("+2");
-    }
-
-    function activateCoinBoost() {
-      if (state.coins < 60) return;
-      state.coins -= 60;
-      state.boostUntil = Math.max(Date.now(), state.boostUntil) + 45 * 1000;
-      saveState();
-      render();
-      showToast("2x (45s)");
     }
 
     function inviteFriendReward() {
@@ -1529,6 +1533,33 @@
       showToast(`+${gemsOut} 💎`);
     }
 
+    function stepGemToCoin(delta) {
+      const maxGems = Math.max(GEM_PACK, Math.floor(state.gems / GEM_PACK) * GEM_PACK);
+      state.gemToCoinInput = Math.max(GEM_PACK, Math.min(maxGems, state.gemToCoinInput + delta));
+      saveState();
+      render();
+    }
+
+    function setMaxGemToCoin() {
+      const m = Math.floor(state.gems / GEM_PACK) * GEM_PACK;
+      state.gemToCoinInput = m >= GEM_PACK ? m : GEM_PACK;
+      saveState();
+      render();
+    }
+
+    function convertGemToCoin() {
+      const packs = Math.floor(state.gemToCoinInput / GEM_PACK);
+      const costGems = packs * GEM_PACK;
+      if (packs < 1 || state.gems < costGems) return;
+      const coinsOut = packs * COINS_PER_5_GEMS;
+      state.gems -= costGems;
+      state.coins += coinsOut;
+      addLog(`-${costGems} 💎 -> +${coinsOut}`);
+      saveState();
+      render();
+      showToast(`+${coinsOut}`);
+    }
+
     function onWalletInput(val) {
       state.walletAddress = val;
       saveState();
@@ -1556,7 +1587,7 @@
       const b = document.getElementById("ui-modal-body");
       if (type === "rules") {
         t.textContent = "Rules";
-        b.innerHTML = "• Spin = 10 Coins · Boosts do not affect TON.<br/>• Stages 1-9 = Ads watched · Stage 10 = 200 Spins.<br/>• Season = 30 days · VIP = up to 12h (20 Gems).";
+        b.innerHTML = "• Spin = 10 Coins · Boosts do not affect TON.<br/>• Auto Spin stops automatically when leaving Spin tab.<br/>• Conversions stay disabled until minimum balance is reached.";
       } else {
         t.textContent = "Log";
         b.innerHTML = state.logs.length ? state.logs.map(x => `• ${x}`).join("<br/>") : "-";
@@ -1573,12 +1604,16 @@
     }
 
     function switchTabByName(name) {
+      if (name !== "spin") {
+        stopAutoSpin();
+      }
       const map = { tasks: "tab-tasks", share: "tab-share", spin: "tab-spin", top: "tab-top", me: "tab-me" };
       const navMap = { tasks: "nav-tasks", share: "nav-share", spin: "nav-spin", top: "nav-top", me: "nav-me" };
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       document.getElementById(map[name]).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById(navMap[name]).classList.add("active");
+      render();
     }
 
     function render() {
@@ -1603,7 +1638,6 @@
       document.getElementById("ui-handle").textContent = state.handle;
       document.getElementById("ui-avatar").textContent = state.username.slice(0, 2).toUpperCase();
 
-      // نمایش یکپارچه و بدون مغایرت TON با جهت LTR
       const curTon = +state.tonBalance.toFixed(4);
       const remGoal = Math.max(0, +(CASH_OUT_GOAL - curTon)).toFixed(4);
       const pct = Math.min(100, Math.max(0, Math.round((curTon / CASH_OUT_GOAL) * 100)));
@@ -1615,13 +1649,13 @@
 
       document.getElementById("ui-live-ticker").textContent = state.logs[0] || "10";
 
+      const vipStatusTxt = isVipActive() ? "VIP ✓" : "VIP ✕";
+      const boostStatusTxt = now < state.boostUntil ? `2x (${Math.ceil((state.boostUntil - now) / 1000)}s)` : "2x ✕";
       document.getElementById("ui-goal-text").innerHTML = `${dict.remPrefix} <b dir="ltr" style="color:#38bdf8">${remGoal} TON</b>`;
       document.getElementById("ui-goal-pct").textContent = `${pct}%`;
       document.getElementById("ui-goal-bar").style.width = `${pct}%`;
       document.getElementById("ui-goal-cur").textContent = `${curTon.toFixed(4)} TON`;
-
-      const boostLeft = Math.max(0, Math.ceil((state.boostUntil - now) / 1000));
-      document.getElementById("ui-boost-sec").textContent = `${boostLeft}s`;
+      document.getElementById("ui-status-summary").textContent = `${vipStatusTxt} · ${boostStatusTxt}`;
 
       const mult = getCurrentMult();
       document.getElementById("ui-mult-val").textContent = `x${mult}`;
@@ -1668,7 +1702,6 @@
         bAlt.disabled = state.altAdsToday >= DAILY_AD_CAP;
       }
 
-      // رندر ۱۰ مرحله: ۱ تا ۹ بر پایه تبلیغ و ۱۰ بر پایه ۲۰۰ چرخش
       const totalAdsToday = state.adsGramToday + state.altAdsToday;
       const mList = document.getElementById("milestones-tasks-list");
       mList.innerHTML = "";
@@ -1717,7 +1750,7 @@
         <div class="real-stat-line"><span>🥉 ${dict.tabInvite}</span><b>${state.refsCount}</b></div>
       `;
 
-      // Me
+      // Me + حد نصاب دکمه‌های تبدیل
       const vipHoursLeft = Math.max(0, (state.vipUntil - now) / (60 * 60 * 1000));
       document.getElementById("ui-vip-desc").textContent = isVipActive()
         ? `${vipHoursLeft.toFixed(1)}h`
@@ -1732,16 +1765,28 @@
       document.getElementById("ui-me-ton").textContent = curTon.toFixed(4);
 
       const cPacks = Math.max(1, Math.floor(state.coinToTonInput / COIN_PACK));
-      document.getElementById("ui-c2t-coins").textContent = (cPacks * COIN_PACK).toLocaleString("en-US");
+      const cCost = cPacks * COIN_PACK;
+      document.getElementById("ui-c2t-coins").textContent = cCost.toLocaleString("en-US");
       document.getElementById("ui-c2t-ton-out").textContent = `${(cPacks * TON_PER_1000_COINS).toFixed(4)} TON`;
+      document.getElementById("btn-c2t").disabled = state.coins < cCost;
 
       const tPacks = Math.max(1, Math.floor(state.tonToCoinInput / TON_PACK_FOR_COINS));
-      document.getElementById("ui-t2c-ton").textContent = `${(tPacks * TON_PACK_FOR_COINS).toFixed(4)} TON`;
+      const tCost = +(tPacks * TON_PACK_FOR_COINS).toFixed(4);
+      document.getElementById("ui-t2c-ton").textContent = `${tCost.toFixed(4)} TON`;
       document.getElementById("ui-t2c-coins-out").textContent = (tPacks * COINS_PER_001_TON).toLocaleString("en-US");
+      document.getElementById("btn-t2c").disabled = curTon < tCost;
 
       const gPacks = Math.max(1, Math.floor(state.tonToGemInput / MIN_TON_FOR_GEM));
-      document.getElementById("ui-t2g-ton").textContent = `${(gPacks * MIN_TON_FOR_GEM).toFixed(4)} TON`;
+      const gCost = +(gPacks * MIN_TON_FOR_GEM).toFixed(4);
+      document.getElementById("ui-t2g-ton").textContent = `${gCost.toFixed(4)} TON`;
       document.getElementById("ui-t2g-gem-out").textContent = `${gPacks * GEMS_PER_0015_TON} 💎`;
+      document.getElementById("btn-t2g").disabled = curTon < gCost;
+
+      const g2cPacks = Math.max(1, Math.floor(state.gemToCoinInput / GEM_PACK));
+      const g2cCost = g2cPacks * GEM_PACK;
+      document.getElementById("ui-g2c-gems").textContent = `${g2cCost} 💎`;
+      document.getElementById("ui-g2c-coins-out").textContent = (g2cPacks * COINS_PER_5_GEMS).toLocaleString("en-US");
+      document.getElementById("btn-g2c").disabled = state.gems < g2cCost;
 
       const netCashout = Math.max(0, +(curTon - WITHDRAW_FEE_TON)).toFixed(4);
       document.getElementById("ui-fee-info").innerHTML = `${dict.withdrawFeeLbl} <b dir="ltr">-${WITHDRAW_FEE_TON.toFixed(4)} TON</b>`;
