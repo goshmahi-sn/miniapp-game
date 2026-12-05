@@ -352,7 +352,6 @@
       margin-top: 6px;
     }
 
-    /* چرخ شانس: حداکثر عرض صفحه با احتساب سایه + رینگ فلزی طلایی + انیمیشن سرعت رنگین‌کمانی */
     .wheel-stage {
       position: relative;
       width: min(96vw, 412px);
@@ -411,7 +410,7 @@
         inset 0 -4px 10px rgba(68, 41, 0, 0.75);
     }
 
-    /* ۱۰ اسلایس ۳۶ درجه‌ای؛ اسلایس‌های TON (ایندکس ۱، ۳، ۵، ۹) با آبی روشن */
+    /* ۱۰ اسلایس ۳۶ درجه‌ای؛ بخش‌های TON (ایندکس ۱، ۳، ۵) آبی روشن و متمایز */
     .wheel {
       width: 100%;
       height: 100%;
@@ -428,7 +427,7 @@
         #14b8a6 216deg 252deg,
         #f97316 252deg 288deg,
         #eab308 288deg 324deg,
-        #38bdf8 324deg 360deg
+        #10b981 324deg 360deg
       );
       border: 3px solid rgba(255, 245, 195, 0.85);
     }
@@ -437,7 +436,6 @@
       transition: transform 3.8s cubic-bezier(0.11, 0.92, 0.18, 1);
     }
 
-    /* لایه رنگین‌کمانی مخصوص نمایش سرعت بالای چرخش (جایگزین سبز تصویر دوم) */
     .wheel-speed-rainbow {
       position: absolute;
       inset: 0;
@@ -477,24 +475,49 @@
       top: 50%;
       left: 50%;
       transform-origin: 0 0;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
       white-space: nowrap;
       pointer-events: none;
       z-index: 3;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.35s ease;
     }
 
     .slice-label.ton-big {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       color: #ffffff;
-      background: rgba(3, 105, 161, 0.45);
-      padding: 2px 5px;
-      border-radius: 7px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      background: rgba(2, 132, 199, 0.52);
+      padding: 2px 6px;
+      border-radius: 8px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
+    }
+
+    .slice-label.gem-big {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .slice-label.coin-big {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .slice-label.spin-big {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .slice-label.retry-big {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .slice-label.boost-big {
+      font-size: 16px;
+      font-weight: 900;
     }
 
     .wheel.high-speed .slice-label {
@@ -941,16 +964,16 @@
         <div class="wheel-ring">
           <div class="wheel spinning-settled" id="wheel">
             <div class="wheel-speed-rainbow" id="wheel-speed-rainbow"></div>
-            <span class="slice-label" data-slice="0" style="transform: rotate(-72deg) translate(82px, -7px);"></span>
-            <span class="slice-label ton-big" data-slice="1" style="transform: rotate(-36deg) translate(72px, -11px);"></span>
-            <span class="slice-label" data-slice="2" style="transform: rotate(0deg) translate(80px, -7px);"></span>
-            <span class="slice-label ton-big" data-slice="3" style="transform: rotate(36deg) translate(72px, -11px);"></span>
-            <span class="slice-label" data-slice="4" style="transform: rotate(72deg) translate(76px, -7px);"></span>
-            <span class="slice-label ton-big" data-slice="5" style="transform: rotate(108deg) translate(72px, -11px);"></span>
-            <span class="slice-label" data-slice="6" style="transform: rotate(144deg) translate(80px, -7px);"></span>
-            <span class="slice-label" data-slice="7" style="transform: rotate(180deg) translate(78px, -7px);"></span>
-            <span class="slice-label" data-slice="8" style="transform: rotate(216deg) translate(80px, -7px);"></span>
-            <span class="slice-label ton-big" data-slice="9" style="transform: rotate(252deg) translate(72px, -11px);"></span>
+            <span class="slice-label coin-big" data-slice="0" style="transform: rotate(-72deg) translate(76px, -11px);"></span>
+            <span class="slice-label ton-big" data-slice="1" style="transform: rotate(-36deg) translate(68px, -12px);"></span>
+            <span class="slice-label spin-big" data-slice="2" style="transform: rotate(0deg) translate(76px, -11px);"></span>
+            <span class="slice-label ton-big" data-slice="3" style="transform: rotate(36deg) translate(68px, -12px);"></span>
+            <span class="slice-label retry-big" data-slice="4" style="transform: rotate(72deg) translate(78px, -13px);"></span>
+            <span class="slice-label ton-big" data-slice="5" style="transform: rotate(108deg) translate(68px, -12px);"></span>
+            <span class="slice-label gem-big" data-slice="6" style="transform: rotate(144deg) translate(76px, -14px);"></span>
+            <span class="slice-label boost-big" data-slice="7" style="transform: rotate(180deg) translate(74px, -11px);"></span>
+            <span class="slice-label coin-big" data-slice="8" style="transform: rotate(216deg) translate(76px, -11px);"></span>
+            <span class="slice-label spin-big" data-slice="9" style="transform: rotate(252deg) translate(76px, -11px);"></span>
           </div>
         </div>
         <button class="wheel-center-btn" id="btn-center-spin" onclick="spinWheel()">
@@ -981,12 +1004,12 @@
 
     <!-- تب ۲: تسک -->
     <section class="section" id="tab-tasks">
-      <div class="group-label" data-i18n="adsGroup">تماشای تبلیغ و برداشت سکه (تایمر ۳۰ ثانیه‌ای جداگانه)</div>
+      <div class="group-label" data-i18n="adsGroup">تماشای تبلیغ و برداشت سکه (تایمر ۱۵ ثانیه‌ای جداگانه)</div>
       <div class="task-row">
         <div class="task-icon">🎬</div>
         <div class="task-info">
           <div class="task-name" data-i18n="adGramTitle">تبلیغ AdsGram</div>
-          <div class="task-meta"><span class="reward-txt" data-i18n="rew3Coins">+۳ سکه</span> · <span id="ui-adgram-count">0/10</span></div>
+          <div class="task-meta"><span class="reward-txt" data-i18n="rew3Coins">+۳ 🪙</span> · <span id="ui-adgram-count">0/10</span></div>
         </div>
         <button id="btn-ad-adsgram" onclick="handleAdTaskClick('adsgram')"></button>
       </div>
@@ -995,12 +1018,12 @@
         <div class="task-icon">📺</div>
         <div class="task-info">
           <div class="task-name" data-i18n="altAdTitle">تبلیغ مکمل</div>
-          <div class="task-meta"><span class="reward-txt" data-i18n="rew2Coins">+۲ سکه</span> · <span id="ui-altad-count">0/10</span></div>
+          <div class="task-meta"><span class="reward-txt" data-i18n="rew2Coins">+۲ 🪙</span> · <span id="ui-altad-count">0/10</span></div>
         </div>
         <button id="btn-ad-alt" onclick="handleAdTaskClick('alt')"></button>
       </div>
 
-      <div class="group-label" data-i18n="milestonesGroup">۱۰ مرحله پاداش امروز (۱ تا ۹ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)</div>
+      <div class="group-label" data-i18n="milestonesGroup">۱۰ مرحله پاداش امروز (شروع از ۵ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)</div>
       <div id="milestones-tasks-list"></div>
     </section>
 
@@ -1009,7 +1032,7 @@
       <div class="card">
         <div class="card-title" data-i18n="shareTitle">دعوت دوستان و اشتراک‌گذاری</div>
         <div class="card-sub">
-          <span data-i18n="refsTotal">دوستان ثبت‌شده</span>: <b id="ui-refs-count">0</b> · <span data-i18n="refReward">پاداش</span>: <b data-i18n="refRewardVal">+۱ اسپین و +۱۵ سکه</b>
+          <span data-i18n="refsTotal">دوستان ثبت‌شده</span>: <b id="ui-refs-count">0</b> · <span data-i18n="refReward">پاداش</span>: <b data-i18n="refRewardVal">+۱ 🎡 و +۱۵ 🪙</b>
         </div>
         <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:9px;">
           <button class="gold-btn" onclick="inviteFriendReward()" data-i18n="registerInvite">ثبت دعوت</button>
@@ -1061,7 +1084,6 @@
         <div class="stat-mini"><b style="color:#0284c7" id="ui-me-ton" dir="ltr">0.0000</b><span>TON</span></div>
       </div>
 
-      <!-- تبدیل سکه به TON -->
       <div class="card">
         <div class="card-title" data-i18n="coinToTonTitle">تبدیل سکه به TON</div>
         <div class="card-sub" data-i18n="coinToTonSub">حداقل ۱,۰۰۰ سکه · هر ۱,۰۰۰ سکه = 0.0080 TON</div>
@@ -1075,7 +1097,6 @@
         <button class="gold-btn" style="width:100%; margin-top:8px;" id="btn-c2t" onclick="convertCoinToTon()" data-i18n="convertBtn">تبدیل</button>
       </div>
 
-      <!-- تبدیل TON به سکه -->
       <div class="card">
         <div class="card-title" data-i18n="tonToCoinTitle">تبدیل TON به سکه</div>
         <div class="card-sub" data-i18n="tonToCoinSub">حداقل 0.0100 TON · هر 0.0100 TON = ۱,۰۰۰ سکه</div>
@@ -1089,7 +1110,6 @@
         <button class="gold-btn" style="width:100%; margin-top:8px;" id="btn-t2c" onclick="convertTonToCoin()" data-i18n="convertBtn">تبدیل</button>
       </div>
 
-      <!-- تبدیل TON به الماس -->
       <div class="card">
         <div class="card-title" data-i18n="tonToGemTitle">تبدیل TON به الماس (💎)</div>
         <div class="card-sub" data-i18n="tonToGemSub">حداقل 0.0150 TON · هر 0.0150 TON = ۵ الماس 💎</div>
@@ -1103,7 +1123,6 @@
         <button class="gem-btn" style="width:100%; margin-top:8px;" id="btn-t2g" onclick="convertTonToGems()" data-i18n="convertGemBtn">تبدیل TON به الماس</button>
       </div>
 
-      <!-- تبدیل الماس به سکه -->
       <div class="card">
         <div class="card-title" data-i18n="gemToCoinTitle">تبدیل الماس به سکه (💎 ➔ 🪙)</div>
         <div class="card-sub" data-i18n="gemToCoinSub">حداقل ۵ الماس · هر ۵ الماس = ۱۵۰ سکه</div>
@@ -1117,7 +1136,6 @@
         <button class="gold-btn" style="width:100%; margin-top:8px;" id="btn-g2c" onclick="convertGemToCoin()" data-i18n="convertGemToCoinBtn">تبدیل الماس به سکه</button>
       </div>
 
-      <!-- برداشت TON -->
       <div class="card">
         <div class="card-title" data-i18n="withdrawTitle">برداشت TON</div>
         <div class="card-sub" id="ui-fee-info"></div>
@@ -1164,11 +1182,11 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v11";
+    const STORAGE_KEY = "royal_gold_diamond_v12";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
-    const AD_COOLDOWN_SEC = 30;
+    const AD_COOLDOWN_SEC = 15;
     const SPIN_COST_COINS = 10;
     const SPIN_MULTIPLIERS = [1, 2, 5, 10, 50, 100];
     const VIP_DURATION_MS = 12 * 60 * 60 * 1000;
@@ -1208,16 +1226,16 @@
         dailyInviteTitle: "دعوت برای چرخش اضافه (۱ بار در روز)", inviteBtn: "دعوت + تبلیغ",
         dailyInviteReady: "امروز آماده است (ابتدا تبلیغ نمایش داده می‌شود)",
         dailyInviteDone: "امروز استفاده شده است؛ فردا دوباره فعال می‌شود.",
-        adsGroup: "تماشای تبلیغ و برداشت سکه (تایمر ۳۰ ثانیه‌ای جداگانه)",
+        adsGroup: "تماشای تبلیغ و برداشت سکه (تایمر ۱۵ ثانیه‌ای جداگانه)",
         adGramTitle: "تبلیغ AdsGram", altAdTitle: "تبلیغ مکمل",
-        rew3Coins: "+۳ سکه", rew2Coins: "+۲ سکه",
+        rew3Coins: "+۳ 🪙", rew2Coins: "+۲ 🪙",
         watchAdBtn: "مشاهده تبلیغ", claimCoinBtn: "برداشت سکه",
-        milestonesGroup: "۱۰ مرحله پاداش امروز (۱ تا ۹ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)",
+        milestonesGroup: "۱۰ مرحله پاداش امروز (شروع از ۵ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)",
         adMilestoneName: "تماشای تبلیغ امروز",
         spinMilestone200Name: "۲۰۰ چرخش چرخ شانس",
         claimBtn: "دریافت",
         shareTitle: "دعوت دوستان و اشتراک‌گذاری", refsTotal: "دوستان ثبت‌شده",
-        refReward: "پاداش", refRewardVal: "+۱ اسپین و +۱۵ سکه", registerInvite: "ثبت دعوت", copyLink: "کپی لینک",
+        refReward: "پاداش", refRewardVal: "+۱ 🎡 و +۱۵ 🪙", registerInvite: "ثبت دعوت", copyLink: "کپی لینک",
         myReferralsTitle: "👥 زیرمجموعه‌های شما",
         myReferralsSub: "با فعالیت هر زیرمجموعه، ۱۰٪ پاداش سکه به حساب شما واریز می‌شود.",
         refCommissionRateLbl: "درصد سود از زیرمجموعه‌ها",
@@ -1234,7 +1252,7 @@
         withdrawTitle: "برداشت TON", withdrawFeeLbl: "کارمزد شبکه:", withdrawBtn: "برداشت", payoutsTitle: "تاریخچه برداشت‌ها",
         noPayouts: "هنوز درخواستی ثبت نشده است.",
         connectWallet: "اتصال ولت", walletConnected: "ولت متصل",
-        slices: ["+۵ سکه", "TON 0.0001", "+۱ اسپین", "TON 0.0002", "تلاش مجدد", "TON 0.005", "+۱ الماس", "بوست ۲x", "+۳ سکه", "TON 0.0002"]
+        slices: ["+۵ 🪙", "💎 0.0001", "+۱ 🎡", "💎 0.00015", "🔄", "💎 0.0002", "+💎", "⚡ ۲x", "+۳ 🪙", "+۱ 🎡"]
       },
       ar: {
         dir: "rtl",
@@ -1249,16 +1267,16 @@
         dailyInviteTitle: "دعوة للفة إضافية (مرة واحدة يومياً)", inviteBtn: "دعوة + إعلان",
         dailyInviteReady: "متاح اليوم (يتم عرض إعلان أولاً)",
         dailyInviteDone: "تم الاستخدام اليوم؛ يعود غداً.",
-        adsGroup: "مشاهدة الإعلان واستلام العملات (مؤقت ٣٠ ثانية مستقل)",
+        adsGroup: "مشاهدة الإعلان واستلام العملات (مؤقت ١٥ ثانية مستقل)",
         adGramTitle: "إعلان AdsGram", altAdTitle: "إعلان بديل",
-        rew3Coins: "+٣ عملات", rew2Coins: "+٢ عملة",
+        rew3Coins: "+٣ 🪙", rew2Coins: "+٢ 🪙",
         watchAdBtn: "مشاهدة الإعلان", claimCoinBtn: "استلام العملات",
-        milestonesGroup: "١٠ مراحل مكافآت اليوم (١-٩ إعلانات · المرحلة ١٠ لـ ٢٠٠ لفة)",
+        milestonesGroup: "١٠ مراحل مكافآت اليوم (تبدأ من ٥ إعلانات · المرحلة ١٠ لـ ٢٠٠ لفة)",
         adMilestoneName: "مشاهدة إعلانات اليوم",
         spinMilestone200Name: "٢٠٠ لفة في عجلة الحظ",
         claimBtn: "استلام",
         shareTitle: "دعوة الأصدقاء والمشاركة", refsTotal: "الأصدقاء المسجلون",
-        refReward: "المكافأة", refRewardVal: "+١ لفة و +١٥ عملة", registerInvite: "تسجيل دعوة", copyLink: "نسخ الرابط",
+        refReward: "المكافأة", refRewardVal: "+١ 🎡 و +١٥ 🪙", registerInvite: "تسجيل دعوة", copyLink: "نسخ الرابط",
         myReferralsTitle: "👥 إحالاتك",
         myReferralsSub: "تحصل على ١٠٪ من مكافآت العملات الناتجة عن نشاط إحالاتك.",
         refCommissionRateLbl: "نسبة العمولة من الإحالات",
@@ -1275,7 +1293,7 @@
         withdrawTitle: "سحب TON", withdrawFeeLbl: "رسوم الشبكة:", withdrawBtn: "سحب", payoutsTitle: "سجل السحوبات",
         noPayouts: "لا توجد طلبات سحب حتى الآن.",
         connectWallet: "ربط المحفظة", walletConnected: "محفظة متصلة",
-        slices: ["+٥ عملات", "TON 0.0001", "+١ لفة", "TON 0.0002", "حاول مجدداً", "TON 0.005", "+١ ماس", "تعزيز ٢x", "+٣ عملات", "TON 0.0002"]
+        slices: ["+٥ 🪙", "💎 0.0001", "+١ 🎡", "💎 0.00015", "🔄", "💎 0.0002", "+💎", "⚡ ٢x", "+٣ 🪙", "+١ 🎡"]
       },
       en: {
         dir: "ltr",
@@ -1290,16 +1308,16 @@
         dailyInviteTitle: "Daily Bonus Spin Invite (1x / Day)", inviteBtn: "Invite + Ad",
         dailyInviteReady: "Available today (ad plays before reward)",
         dailyInviteDone: "Used today; resets tomorrow.",
-        adsGroup: "Watch Ad & Claim Coins (Separate 30s Cooldowns)",
+        adsGroup: "Watch Ad & Claim Coins (Separate 15s Cooldowns)",
         adGramTitle: "AdsGram Ad", altAdTitle: "Alternate Ad",
-        rew3Coins: "+3 Coins", rew2Coins: "+2 Coins",
+        rew3Coins: "+3 🪙", rew2Coins: "+2 🪙",
         watchAdBtn: "Watch Ad", claimCoinBtn: "Claim Coins",
-        milestonesGroup: "Today's 10 Reward Stages (1-9 Ads · Stage 10: 200 Spins)",
+        milestonesGroup: "Today's 10 Reward Stages (Starts at 5 Ads · Stage 10: 200 Spins)",
         adMilestoneName: "Ads Watched Today",
         spinMilestone200Name: "200 Wheel Spins Today",
         claimBtn: "Claim",
         shareTitle: "Invite Friends & Share", refsTotal: "Registered Friends",
-        refReward: "Reward", refRewardVal: "+1 Spin & +15 Coins", registerInvite: "Log Invite", copyLink: "Copy Link",
+        refReward: "Reward", refRewardVal: "+1 🎡 & +15 🪙", registerInvite: "Log Invite", copyLink: "Copy Link",
         myReferralsTitle: "👥 Your Referrals",
         myReferralsSub: "Earn 10% coin commission from your referrals' activity.",
         refCommissionRateLbl: "Referral Commission Rate",
@@ -1316,33 +1334,35 @@
         withdrawTitle: "Withdraw TON", withdrawFeeLbl: "Network Fee:", withdrawBtn: "Withdraw", payoutsTitle: "Payout History",
         noPayouts: "No payout requests yet.",
         connectWallet: "Wallet", walletConnected: "Connected",
-        slices: ["+5 Coins", "TON 0.0001", "+1 Spin", "TON 0.0002", "Try again", "TON 0.005", "+1 Gem", "2x Boost", "+3 Coins", "TON 0.0002"]
+        slices: ["+5 🪙", "💎 0.0001", "+1 🎡", "💎 0.00015", "🔄", "💎 0.0002", "+💎", "⚡ 2x", "+3 🪙", "+1 🎡"]
       }
     };
 
+    // سه بخش TON با مقادیر متفاوت و احتمال متناسب برای سودآوری پایدار اپ
     const WHEEL_SLICES = [
-      { deg: 18, type: "coins", amount: 5, weight: 20 },
+      { deg: 18, type: "coins", amount: 5, weight: 22 },
       { deg: 54, type: "ton", amount: 0.0001, weight: 14 },
       { deg: 90, type: "spins", amount: 1, weight: 12 },
-      { deg: 126, type: "ton", amount: 0.0002, weight: 6 },
-      { deg: 162, type: "retry", amount: 0, weight: 16 },
-      { deg: 198, type: "ton", amount: 0.005, weight: 0.35 },
-      { deg: 234, type: "gems", amount: 1, weight: 3.65 },
+      { deg: 126, type: "ton", amount: 0.00015, weight: 5 },
+      { deg: 162, type: "retry", amount: 0, weight: 18 },
+      { deg: 198, type: "ton", amount: 0.0002, weight: 1.5 },
+      { deg: 234, type: "gems", amount: 1, weight: 3.5 },
       { deg: 270, type: "boost", amount: 30, weight: 8 },
-      { deg: 306, type: "coins", amount: 3, weight: 18 },
-      { deg: 342, type: "ton", amount: 0.0002, weight: 8 }
+      { deg: 306, type: "coins", amount: 3, weight: 12 },
+      { deg: 342, type: "spins", amount: 1, weight: 6 }
     ];
 
+    // ۱۰ مرحله از ۵ تماشای تبلیغ شروع می‌شود
     const DAILY_MILESTONES = [
-      { id: "m1", kind: "ads", target: 1, reward: 2 },
-      { id: "m2", kind: "ads", target: 3, reward: 4 },
-      { id: "m3", kind: "ads", target: 5, reward: 6 },
-      { id: "m4", kind: "ads", target: 7, reward: 8 },
-      { id: "m5", kind: "ads", target: 9, reward: 10 },
-      { id: "m6", kind: "ads", target: 12, reward: 13 },
-      { id: "m7", kind: "ads", target: 15, reward: 16 },
-      { id: "m8", kind: "ads", target: 18, reward: 20 },
-      { id: "m9", kind: "ads", target: 20, reward: 25 },
+      { id: "m1", kind: "ads", target: 5, reward: 5 },
+      { id: "m2", kind: "ads", target: 7, reward: 7 },
+      { id: "m3", kind: "ads", target: 9, reward: 9 },
+      { id: "m4", kind: "ads", target: 11, reward: 11 },
+      { id: "m5", kind: "ads", target: 13, reward: 14 },
+      { id: "m6", kind: "ads", target: 15, reward: 17 },
+      { id: "m7", kind: "ads", target: 17, reward: 20 },
+      { id: "m8", kind: "ads", target: 19, reward: 24 },
+      { id: "m9", kind: "ads", target: 20, reward: 30 },
       { id: "m10", kind: "spins", target: 200, reward: 60 }
     ];
 
@@ -1454,7 +1474,7 @@
       state.welcomeGiftClaimed = true;
       state.coins += WELCOME_COINS;
       state.spins += WELCOME_SPINS;
-      const note = `هدیه خوش‌آمدگویی: +${WELCOME_COINS} سکه و +${WELCOME_SPINS} اسپین دریافت شد.`;
+      const note = `هدیه خوش‌آمدگویی: +${WELCOME_COINS} 🪙 و +${WELCOME_SPINS} 🎡`;
       addLog(note);
       saveState();
       setTimeout(() => showToast(note), 250);
@@ -1512,7 +1532,7 @@
       state.coins += whole;
       state.minedPending = +(state.minedPending - whole).toFixed(2);
       recalcLevel();
-      const msg = `برداشت ماینینگ: +${whole} سکه به موجودی اضافه شد.`;
+      const msg = `+${whole} 🪙 ماینینگ`;
       addLog(msg);
       saveState();
       render();
@@ -1524,7 +1544,7 @@
       state.gems -= GEM_POWER_UPGRADE_COST;
       state.miningPower += GEM_POWER_GAIN;
       recalcLevel();
-      const msg = `ارتقای قدرت: -${GEM_POWER_UPGRADE_COST} الماس ➔ +${GEM_POWER_GAIN} قدرت استخراج.`;
+      const msg = `-${GEM_POWER_UPGRADE_COST} 💎 ➔ +${GEM_POWER_GAIN} قدرت`;
       addLog(msg);
       saveState();
       render();
@@ -1535,7 +1555,7 @@
       if (state.gems < GEM_SPIN_PACK_COST) return;
       state.gems -= GEM_SPIN_PACK_COST;
       state.spins += GEM_SPIN_PACK_GAIN;
-      const msg = `خرید بسته اسپین: -${GEM_SPIN_PACK_COST} الماس ➔ +${GEM_SPIN_PACK_GAIN} اسپین.`;
+      const msg = `-${GEM_SPIN_PACK_COST} 💎 ➔ +${GEM_SPIN_PACK_GAIN} 🎡`;
       addLog(msg);
       saveState();
       render();
@@ -1555,7 +1575,7 @@
       }
       saveState();
       render();
-      showToast(state.walletConnected ? "ولت TON با موفقیت متصل شد." : "اتصال ولت قطع شد.");
+      showToast(state.walletConnected ? "ولت TON متصل شد." : "اتصال ولت قطع شد.");
     }
 
     function isVipActive() {
@@ -1581,10 +1601,10 @@
       const candidate = SPIN_MULTIPLIERS[nextIdx];
       if (!canAffordMult(candidate) && candidate !== 1) {
         state.spinMultIndex = 0;
-        showToast("موجودی برای این ضریب کافی نیست؛ ضریب به x1 برگشت.");
+        showToast("موجودی برای این ضریب کافی نیست؛ x1 شد.");
       } else {
         state.spinMultIndex = nextIdx;
-        showToast(`ضریب چرخش روی x${SPIN_MULTIPLIERS[state.spinMultIndex]} تنظیم شد.`);
+        showToast(`ضریب روی x${SPIN_MULTIPLIERS[state.spinMultIndex]} تنظیم شد.`);
       }
       saveState();
       render();
@@ -1608,7 +1628,7 @@
       saveState();
       render();
       if (state.autoSpinEnabled) {
-        showToast("چرخش خودکار در تب چرخ شانس فعال شد.");
+        showToast("چرخش خودکار فعال شد.");
         runAutoSpinStep();
       } else {
         stopAutoSpin();
@@ -1657,7 +1677,6 @@
       pointerTickerId = setInterval(() => {
         const elapsed = performance.now() - start;
         const progress = Math.min(1, elapsed / durationMs);
-        // سرعت زاویه‌ای ابتدا تند و سپس به مرور کند می‌شود
         const easedAngle = 1 - Math.pow(1 - progress, 3.2);
         const currentSector = Math.floor((easedAngle * 1980) / 36);
 
@@ -1694,7 +1713,7 @@
         state.coins -= costCoins;
       } else {
         stopAutoSpin();
-        showToast("اسپین یا سکه کافی برای چرخش ندارید.");
+        showToast("اسپین یا سکه کافی نیست.");
         render();
         return;
       }
@@ -1721,7 +1740,6 @@
       rainbowEl.classList.add("active-speed");
       animatePointerTicks(3800);
 
-      // در نیمه دوم حرکت که چرخ کندتر می‌شود، طیف رنگین‌کمانی محو و متن‌ها خوانا می‌شوند
       setTimeout(() => {
         rainbowEl.classList.remove("active-speed");
         wheelEl.classList.remove("high-speed");
@@ -1740,25 +1758,25 @@
         if (slice.type === "coins") {
           const gained = slice.amount * mult * getCoinMult();
           state.coins += gained;
-          infoMsg = `پاداش چرخ شانس: +${gained} سکه (ضریب x${mult})`;
+          infoMsg = `+${gained} 🪙 (x${mult})`;
         } else if (slice.type === "gems") {
           const wonGems = slice.amount * mult;
           state.gems += wonGems;
-          infoMsg = `پاداش چرخ شانس: +${wonGems} الماس 💎 (ضریب x${mult})`;
+          infoMsg = `+${wonGems} 💎 (x${mult})`;
         } else if (slice.type === "ton") {
           const wonTon = +(slice.amount * mult).toFixed(5);
           state.tonBalance = +(state.tonBalance + wonTon).toFixed(5);
-          infoMsg = `پاداش چرخ شانس: +${wonTon.toFixed(4)} TON (ضریب x${mult})`;
+          infoMsg = `+${wonTon.toFixed(4)} 💎 TON (x${mult})`;
         } else if (slice.type === "spins") {
           const wonSpins = slice.amount * mult;
           state.spins += wonSpins;
-          infoMsg = `پاداش چرخ شانس: +${wonSpins} اسپین رایگان (ضریب x${mult})`;
+          infoMsg = `+${wonSpins} 🎡 (x${mult})`;
         } else if (slice.type === "boost") {
           state.boostUntil = Math.max(Date.now(), state.boostUntil) + slice.amount * 1000;
-          infoMsg = `بوست ویژه چرخ شانس: سکه ۲ برابر به مدت ${slice.amount} ثانیه`;
+          infoMsg = `⚡ ۲x (${slice.amount}s)`;
         } else {
           state.spins += mult;
-          infoMsg = `تلاش مجدد: +${mult} اسپین به شما بازگردانده شد.`;
+          infoMsg = `🔄 +${mult} 🎡`;
         }
         addLog(infoMsg);
         state.isSpinning = false;
@@ -1776,7 +1794,7 @@
         state.spins += 1;
         state.coins += 10 * getCoinMult();
         state.refsCount += 1;
-        const msg = "دعوت روزانه ثبت شد: +۱ اسپین و +۱۰ سکه دریافت کردید.";
+        const msg = `+۱ 🎡 و +${10 * getCoinMult()} 🪙`;
         addLog(msg);
         saveState();
         render();
@@ -1787,13 +1805,13 @@
     function claimDailyBonus() {
       syncTime();
       if (state.bonusClaimedDay === state.dayKey) {
-        showToast("بونوس روزانه امروز قبلاً دریافت شده است.");
+        showToast("بونوس امروز قبلاً دریافت شده است.");
         return;
       }
       state.bonusClaimedDay = state.dayKey;
       state.spins += 2;
       state.coins += 10 * getCoinMult();
-      const msg = "بونوس روزانه: +۲ اسپین و +۱۰ سکه دریافت شد.";
+      const msg = `+۲ 🎡 و +${10 * getCoinMult()} 🪙`;
       addLog(msg);
       saveState();
       render();
@@ -1815,7 +1833,7 @@
         commission: commissionCoins
       });
 
-      const msg = `دعوت جدید (${refName}): +۱ اسپین، +۱۵ سکه و +${commissionCoins} سکه سود زیرمجموعه (۱۰٪) دریافت شد.`;
+      const msg = `${refName}: +۱ 🎡، +۱۵ 🪙 و +${commissionCoins} 🪙 (۱۰٪)`;
       addLog(msg);
       saveState();
       render();
@@ -1825,7 +1843,7 @@
     function copyInviteLink() {
       const link = `https://t.me/${state.handle.replace("@", "")}?start=ref`;
       if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
-      showToast(`لینک دعوت کپی شد: ${link}`);
+      showToast(`کپی شد: ${link}`);
     }
 
     function handleAdTaskClick(provider) {
@@ -1852,7 +1870,7 @@
           state.altAdCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
         }
         recalcLevel();
-        const msg = `پاداش تبلیغ: +${gained} سکه به موجودی اضافه شد.`;
+        const msg = `+${gained} 🪙`;
         addLog(msg);
         saveState();
         render();
@@ -1866,7 +1884,7 @@
       else state.pendingAltAdClaim = true;
       saveState();
       render();
-      showToast("تبلیغ آماده دریافت است؛ روی «برداشت سکه» بزنید.");
+      showToast("تبلیغ آماده است؛ «برداشت سکه» را بزنید.");
     }
 
     function claimDailyMilestone(id) {
@@ -1879,7 +1897,7 @@
 
       state.claimedMilestones.push(id);
       state.coins += m.reward;
-      const msg = `پاداش مرحله روزانه: +${m.reward} سکه دریافت شد.`;
+      const msg = `+${m.reward} 🪙`;
       addLog(msg);
       saveState();
       render();
@@ -1890,7 +1908,7 @@
       if (state.gems < VIP_GEM_COST) return;
       state.gems -= VIP_GEM_COST;
       state.vipUntil = Date.now() + VIP_DURATION_MS;
-      const msg = `عضویت VIP برای ۱۲ ساعت فعال شد (-${VIP_GEM_COST} الماس).`;
+      const msg = `VIP 12h (-${VIP_GEM_COST} 💎)`;
       addLog(msg);
       saveState();
       render();
@@ -1918,7 +1936,7 @@
       const tonOut = +(packs * TON_PER_1000_COINS).toFixed(5);
       state.coins -= costCoins;
       state.tonBalance = +(state.tonBalance + tonOut).toFixed(5);
-      const msg = `تبدیل انجام شد: -${costCoins} سکه ➔ +${tonOut.toFixed(4)} TON`;
+      const msg = `-${costCoins} 🪙 ➔ +${tonOut.toFixed(4)} TON`;
       addLog(msg);
       saveState();
       render();
@@ -1946,7 +1964,7 @@
       const coinsOut = packs * COINS_PER_001_TON;
       state.tonBalance = +(state.tonBalance - costTon).toFixed(5);
       state.coins += coinsOut;
-      const msg = `تبدیل انجام شد: -${costTon.toFixed(4)} TON ➔ +${coinsOut} سکه`;
+      const msg = `-${costTon.toFixed(4)} TON ➔ +${coinsOut} 🪙`;
       addLog(msg);
       saveState();
       render();
@@ -1974,7 +1992,7 @@
       const gemsOut = packs * GEMS_PER_0015_TON;
       state.tonBalance = +(state.tonBalance - costTon).toFixed(5);
       state.gems += gemsOut;
-      const msg = `تبدیل انجام شد: -${costTon.toFixed(4)} TON ➔ +${gemsOut} الماس 💎`;
+      const msg = `-${costTon.toFixed(4)} TON ➔ +${gemsOut} 💎`;
       addLog(msg);
       saveState();
       render();
@@ -2002,7 +2020,7 @@
       const coinsOut = packs * COINS_PER_5_GEMS;
       state.gems -= costGems;
       state.coins += coinsOut;
-      const msg = `تبدیل انجام شد: -${costGems} الماس 💎 ➔ +${coinsOut} سکه`;
+      const msg = `-${costGems} 💎 ➔ +${coinsOut} 🪙`;
       addLog(msg);
       saveState();
       render();
@@ -2021,7 +2039,7 @@
       const net = Math.max(0, +(gross - WITHDRAW_FEE_TON).toFixed(5));
       state.tonBalance = 0;
       state.payouts.unshift(`${net.toFixed(4)} TON (${state.walletAddress.trim()})`);
-      const msg = `درخواست برداشت ${net.toFixed(4)} TON ثبت شد.`;
+      const msg = `برداشت ${net.toFixed(4)} TON ثبت شد.`;
       addLog(msg);
       saveState();
       render();
@@ -2047,16 +2065,16 @@
       } else if (type === "rewards") {
         t.textContent = "پاداش‌های الماسی";
         b.innerHTML = `
-          • ارتقای قدرت استخراج: <b>-${GEM_POWER_UPGRADE_COST} الماس ➔ +${GEM_POWER_GAIN} قدرت</b><br/>
-          • بسته اسپین: <b>-${GEM_SPIN_PACK_COST} الماس ➔ +${GEM_SPIN_PACK_GAIN} اسپین</b><br/>
+          • ارتقای قدرت استخراج: <b>-${GEM_POWER_UPGRADE_COST} 💎 ➔ +${GEM_POWER_GAIN} قدرت</b><br/>
+          • بسته اسپین: <b>-${GEM_SPIN_PACK_COST} 💎 ➔ +${GEM_SPIN_PACK_GAIN} 🎡</b><br/>
           <div style="margin-top:10px;">
             <button class="gem-btn" style="width:100%;" ${state.gems < GEM_SPIN_PACK_COST ? "disabled" : ""} onclick="buySpinsWithGems()">
-              +${GEM_SPIN_PACK_GAIN} اسپین (${GEM_SPIN_PACK_COST} الماس)
+              +${GEM_SPIN_PACK_GAIN} 🎡 (${GEM_SPIN_PACK_COST} 💎)
             </button>
           </div>
         `;
       } else {
-        t.textContent = "گزارش کامل رویدادها";
+        t.textContent = "گزارش رویدادها";
         b.innerHTML = state.logs.length ? state.logs.map(x => `• ${x}`).join("<br/>") : "-";
       }
       document.getElementById("info-modal").classList.add("open");
@@ -2204,7 +2222,7 @@
           <div class="task-icon">${m.kind === "ads" ? "🎬" : "🎡"}</div>
           <div class="task-info">
             <div class="task-name">${titleText}</div>
-            <div class="task-meta"><span class="reward-txt">+${m.reward}</span> · ${prog}/${m.target}</div>
+            <div class="task-meta"><span class="reward-txt">+${m.reward} 🪙</span> · ${prog}/${m.target}</div>
           </div>
           <button class="${ready ? "claim-ready" : ""}" ${claimed || !ready ? "disabled" : ""} onclick="claimDailyMilestone('${m.id}')">
             ${claimed ? "✓" : ready ? dict.claimBtn : `${prog}/${m.target}`}
