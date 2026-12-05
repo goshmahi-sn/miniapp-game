@@ -473,7 +473,6 @@
       animation: rainbowBlurSpin 1.15s linear infinite;
     }
 
-    /* برچسب‌ها با جهت LTR مستقل تا متن و اعداد هرگز معکوس یا قرینه نشوند */
     .slice-label {
       position: absolute;
       top: 50%;
@@ -500,6 +499,42 @@
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
     }
 
+    .slice-coin-ico {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+    }
+
+    .slice-spin-ico {
+      width: 25px;
+      height: 25px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+    }
+
+    .slice-boost-ico {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
+    }
+
+    .slice-retry-ico {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .nav-custom-ico {
+      width: 25px;
+      height: 25px;
+      display: inline-block;
+      vertical-align: middle;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+    }
+
     .slice-label.ton-max {
       font-size: 15px;
       background: rgba(2, 132, 199, 0.62);
@@ -516,12 +551,12 @@
     .slice-label.coin-max,
     .slice-label.spin-max,
     .slice-label.boost-max {
-      font-size: 20px;
+      font-size: 16px;
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
     }
 
     .slice-label.retry-max {
-      font-size: 28px;
+      font-size: 16px;
       filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
     }
 
@@ -852,8 +887,10 @@
     }
 
     .nav-ico {
-      display: block;
-      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 27px;
       line-height: 1.15;
       margin-bottom: 3px;
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
@@ -981,11 +1018,9 @@
                 <stop offset="100%" stop-color="#6b3e04"/>
               </linearGradient>
             </defs>
-            <!-- پیکان تیز طلایی رو به چپ (مرکز چرخ) -->
             <polygon points="4,32 56,11 47,32 56,53" fill="url(#goldBlade)" stroke="#fff7c2" stroke-width="1.8" stroke-linejoin="miter"/>
             <polygon points="4,32 47,32 56,53" fill="rgba(66, 35, 0, 0.38)"/>
             <line x1="8" y1="31" x2="46" y2="31" stroke="#fffbe0" stroke-width="1.4" opacity="0.9"/>
-            <!-- پرچ فلزی طلایی سه‌بعدی در پایه -->
             <circle cx="51" cy="32" r="6.5" fill="url(#goldBevel)" stroke="#fff7c2" stroke-width="1.5"/>
           </svg>
         </div>
@@ -1029,7 +1064,7 @@
         <div class="task-icon">🎬</div>
         <div class="task-info">
           <div class="task-name" data-i18n="adGramTitle">تبلیغ AdsGram</div>
-          <div class="task-meta"><span class="reward-txt" data-i18n="rew3Coins">+۳ 🪙</span> · <span id="ui-adgram-count">0/10</span></div>
+          <div class="task-meta"><span class="reward-txt" id="ui-rew-3coins"></span> · <span id="ui-adgram-count">0/10</span></div>
         </div>
         <button id="btn-ad-adsgram" onclick="handleAdTaskClick('adsgram')"></button>
       </div>
@@ -1038,7 +1073,7 @@
         <div class="task-icon">📺</div>
         <div class="task-info">
           <div class="task-name" data-i18n="altAdTitle">تبلیغ مکمل</div>
-          <div class="task-meta"><span class="reward-txt" data-i18n="rew2Coins">+۲ 🪙</span> · <span id="ui-altad-count">0/10</span></div>
+          <div class="task-meta"><span class="reward-txt" id="ui-rew-2coins"></span> · <span id="ui-altad-count">0/10</span></div>
         </div>
         <button id="btn-ad-alt" onclick="handleAdTaskClick('alt')"></button>
       </div>
@@ -1051,7 +1086,7 @@
       <div class="card">
         <div class="card-title" data-i18n="shareTitle">دعوت دوستان و اشتراک‌گذاری</div>
         <div class="card-sub">
-          <span data-i18n="refsTotal">دوستان ثبت‌شده</span>: <b id="ui-refs-count">0</b> · <span data-i18n="refReward">پاداش</span>: <b data-i18n="refRewardVal">+۱ 🎡 و +۱۵ 🪙</b>
+          <span data-i18n="refsTotal">دوستان ثبت‌شده</span>: <b id="ui-refs-count">0</b> · <span data-i18n="refReward">پاداش</span>: <b id="ui-ref-reward-val"></b>
         </div>
         <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:9px;">
           <button class="gold-btn" onclick="inviteFriendReward()" data-i18n="registerInvite">ثبت دعوت</button>
@@ -1064,7 +1099,7 @@
         <div class="card-sub" id="ui-my-referrals-sub" data-i18n="myReferralsSub"></div>
         <div class="ref-box-item">
           <span data-i18n="refCommissionRateLbl">درصد سود از زیرمجموعه‌ها</span>
-          <b style="color:var(--gold-bright)">10% 🪙</b>
+          <b id="ui-ref-comm-rate"></b>
         </div>
         <div class="ref-box-item">
           <span data-i18n="refEarnedCoinsLbl">سکه کسب‌شده از زیرمجموعه‌ها</span>
@@ -1187,7 +1222,7 @@
   <nav class="bottom-nav">
     <button class="nav-btn" id="nav-tasks" onclick="switchTabByName('tasks')"><span class="nav-ico">📋</span><span data-i18n="navTasks">تسک</span></button>
     <button class="nav-btn" id="nav-share" onclick="switchTabByName('share')"><span class="nav-ico">✈️</span><span data-i18n="navShare">دعوت</span></button>
-    <button class="nav-btn active" id="nav-spin" onclick="switchTabByName('spin')"><span class="nav-ico">🎡</span><span data-i18n="navSpin">چرخش</span></button>
+    <button class="nav-btn active" id="nav-spin" onclick="switchTabByName('spin')"><span class="nav-ico" id="nav-spin-ico"></span><span data-i18n="navSpin">چرخش</span></button>
     <button class="nav-btn" id="nav-top" onclick="switchTabByName('top')"><span class="nav-ico">🏆</span><span data-i18n="navTop">رتبه</span></button>
     <button class="nav-btn" id="nav-me" onclick="switchTabByName('me')"><span class="nav-ico">👤</span><span data-i18n="navMe">من</span></button>
   </nav>
@@ -1199,7 +1234,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v15";
+    const STORAGE_KEY = "royal_gold_diamond_v16";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1229,8 +1264,20 @@
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
 
-    // آیکون TON سه‌بعدی از نمای مستقیم (روبه‌رو)
+    // آیکون TON از نمای مستقیم (روبه‌رو) با پس‌زمینه شفاف
     const TON_FRONT_SVG = `<svg class="ton-front-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="tf1" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.5"/><path d="M8.5 10.5H23.5C24.7 10.5 25.4 11.8 24.8 12.8L17.1 25.6C16.6 26.4 15.4 26.4 14.9 25.6L7.2 12.8C6.6 11.8 7.3 10.5 8.5 10.5Z" fill="url(#tf1)" stroke="#0369a1" stroke-width="1.2"/><path d="M16 10.5V26" stroke="#38bdf8" stroke-width="1.6"/></svg>`;
+
+    // ۱) آیکون تلاش مجدد (بر اساس 1000837529.jpg با پس‌زمینه شفاف و حاشیه فلزی سه‌بعدی)
+    const RETRY_TRANSPARENT_SVG = `<svg class="slice-retry-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="rtBezel" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8fafc"/><stop offset="48%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient><radialGradient id="rtCore" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#rtBezel)" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="32" cy="32" r="22.5" fill="url(#rtCore)" stroke="#0f172a" stroke-width="1.2"/><path d="M20 27.5A13 13 0 0 1 42.5 21.5L45.5 18.5L47.5 30.5L35.5 28.5L38.5 25.5A8.5 8.5 0 0 0 24.5 29.5Z" fill="#ffffff"/><path d="M22.5 39.5L26.5 37.5A8.5 8.5 0 0 0 30.5 40.2L29.5 44.5A13 13 0 0 1 22.5 39.5ZM32.5 40.6A8.5 8.5 0 0 0 35.8 39.6L38 43.3A13 13 0 0 1 32.5 44.9V40.6ZM38.2 38A8.5 8.5 0 0 0 40.2 35.6L43.8 37.6A13 13 0 0 1 40.3 41.4L38.2 38Z" fill="#f1f5f9"/></svg>`;
+
+    // ۲) آیکون اسپین (بر اساس 1000837527.png با پس‌زمینه شفاف و بخش‌های رنگی چرخ)
+    const SPIN_TRANSPARENT_SVG = `<svg class="slice-spin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="rgba(255,255,255,0.18)" stroke="#1e293b" stroke-width="3"/><path d="M32 34L32 14A20 20 0 0 1 49.3 24Z" fill="#fb923c"/><path d="M32 34L49.3 24A20 20 0 0 1 49.3 44Z" fill="#ef4444"/><path d="M32 34L49.3 44A20 20 0 0 1 32 54Z" fill="#f472b6"/><path d="M32 34L32 54A20 20 0 0 1 14.7 44Z" fill="#8b5cf6"/><path d="M32 34L14.7 44A20 20 0 0 1 14.7 24Z" fill="#38bdf8"/><path d="M32 34L14.7 24A20 20 0 0 1 23.5 15.8Z" fill="#2dd4bf"/><path d="M32 34L23.5 15.8A20 20 0 0 1 32 14Z" fill="#facc15"/><circle cx="32" cy="34" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/><path d="M25 6H39L32 18Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+
+    // ۳) آیکون بوست (بر اساس 1000837537.jpg با پس‌زمینه شفاف و جلوه درخشان رعدوبرق و دایره)
+    const BOOST_TRANSPARENT_SVG = `<svg class="slice-boost-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="bstGrad" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fffbeb"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path d="M18 45A18 18 0 0 1 30 14L27 9L41 13L33 24L31.5 18.5A13.5 13.5 0 0 0 22 42Z" fill="url(#bstGrad)" stroke="#fef08a" stroke-width="1.2"/><path d="M46 19A18 18 0 0 1 32 50" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2.5 5.5"/><polygon points="34,19 23,35 31.5,35 29.5,46 41.5,30 33,30" fill="url(#bstGrad)" stroke="#fffbeb" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+
+    // ۴) آیکون سکه طلایی (بر اساس 1000837536.jpg با پس‌زمینه شفاف و انعکاس براق طلایی)
+    const COIN_TRANSPARENT_SVG = `<svg class="slice-coin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="cnOuter" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fffbeb"/><stop offset="32%" stop-color="#facc15"/><stop offset="68%" stop-color="#92400e"/><stop offset="100%" stop-color="#fde047"/></linearGradient><linearGradient id="cnFace" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef9c3"/><stop offset="46%" stop-color="#eab308"/><stop offset="52%" stop-color="#78350f"/><stop offset="100%" stop-color="#ca8a04"/></linearGradient></defs><circle cx="32" cy="32" r="27.5" fill="url(#cnOuter)" stroke="#fef08a" stroke-width="1.4"/><circle cx="32" cy="32" r="22.5" fill="url(#cnFace)" stroke="#fef9c3" stroke-width="1.2"/><path d="M13 31C18 22 46 22 51 31C44 27 20 27 13 31Z" fill="rgba(255,255,255,0.65)"/></svg>`;
 
     const I18N = {
       fa: {
@@ -1248,17 +1295,18 @@
         dailyInviteDone: "امروز استفاده شده است؛ فردا دوباره فعال می‌شود.",
         adsGroup: "تماشای تبلیغ و برداشت سکه (تایمر ۱۵ ثانیه‌ای جداگانه)",
         adGramTitle: "تبلیغ AdsGram", altAdTitle: "تبلیغ مکمل",
-        rew3Coins: "+۳ 🪙", rew2Coins: "+۲ 🪙",
+        rew3Coins: `+3 ${COIN_TRANSPARENT_SVG}`, rew2Coins: `+2 ${COIN_TRANSPARENT_SVG}`,
         watchAdBtn: "مشاهده تبلیغ", claimCoinBtn: "برداشت سکه",
         milestonesGroup: "۱۰ مرحله پاداش امروز (شروع از ۵ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)",
         adMilestoneName: "تماشای تبلیغ امروز",
         spinMilestone200Name: "۲۰۰ چرخش چرخ شانس",
         claimBtn: "دریافت",
         shareTitle: "دعوت دوستان و اشتراک‌گذاری", refsTotal: "دوستان ثبت‌شده",
-        refReward: "پاداش", refRewardVal: "+۱ 🎡 و +۱۵ 🪙", registerInvite: "ثبت دعوت", copyLink: "کپی لینک",
+        refReward: "پاداش", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} و +15 ${COIN_TRANSPARENT_SVG}`, registerInvite: "ثبت دعوت", copyLink: "کپی لینک",
         myReferralsTitle: "👥 زیرمجموعه‌های شما",
         myReferralsSub: "با فعالیت هر زیرمجموعه، ۱۰٪ پاداش سکه به حساب شما واریز می‌شود.",
         refCommissionRateLbl: "درصد سود از زیرمجموعه‌ها",
+        refCommRateVal: `10% ${COIN_TRANSPARENT_SVG}`,
         refEarnedCoinsLbl: "سکه کسب‌شده از زیرمجموعه‌ها",
         noReferrals: "هنوز زیرمجموعه‌ای ثبت نشده است.",
         topTitle: "آمار فصل یک‌ماهه (۳۰ روز)", tabTicket: "تیکت", tabInvite: "دعوت", tabSpin: "اسپین",
@@ -1273,16 +1321,16 @@
         noPayouts: "هنوز درخواستی ثبت نشده است.",
         connectWallet: "اتصال ولت", walletConnected: "ولت متصل",
         slices: [
-          { html: "+5 🪙", cls: "coin-max" },
+          { html: `${COIN_TRANSPARENT_SVG}<span>+5</span>`, cls: "coin-max" },
           { html: `${TON_FRONT_SVG}<span>0.0001</span>`, cls: "ton-max" },
-          { html: "+1 🎡", cls: "spin-max" },
+          { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" },
           { html: `${TON_FRONT_SVG}<span>0.00015</span>`, cls: "ton-max" },
-          { html: "🔄", cls: "retry-max" },
+          { html: `${RETRY_TRANSPARENT_SVG}`, cls: "retry-max" },
           { html: `${TON_FRONT_SVG}<span>0.0002</span>`, cls: "ton-max" },
-          { html: "+💎", cls: "gem-max" },
-          { html: "⚡2x", cls: "boost-max" },
-          { html: "+3 🪙", cls: "coin-max" },
-          { html: "+1 🎡", cls: "spin-max" }
+          { html: `+💎`, cls: "gem-max" },
+          { html: `${BOOST_TRANSPARENT_SVG}<span>2x</span>`, cls: "boost-max" },
+          { html: `${COIN_TRANSPARENT_SVG}<span>+3</span>`, cls: "coin-max" },
+          { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" }
         ]
       },
       ar: {
@@ -1300,17 +1348,18 @@
         dailyInviteDone: "تم الاستخدام اليوم؛ يعود غداً.",
         adsGroup: "مشاهدة الإعلان واستلام العملات (مؤقت ١٥ ثانية مستقل)",
         adGramTitle: "إعلان AdsGram", altAdTitle: "إعلان بديل",
-        rew3Coins: "+٣ 🪙", rew2Coins: "+٢ 🪙",
+        rew3Coins: `+3 ${COIN_TRANSPARENT_SVG}`, rew2Coins: `+2 ${COIN_TRANSPARENT_SVG}`,
         watchAdBtn: "مشاهدة الإعلان", claimCoinBtn: "استلام العملات",
         milestonesGroup: "١٠ مراحل مكافآت اليوم (تبدأ من ٥ إعلانات · المرحلة ١٠ لـ ٢٠٠ لفة)",
         adMilestoneName: "مشاهدة إعلانات اليوم",
         spinMilestone200Name: "٢٠٠ لفة في عجلة الحظ",
         claimBtn: "استلام",
         shareTitle: "دعوة الأصدقاء والمشاركة", refsTotal: "الأصدقاء المسجلون",
-        refReward: "المكافأة", refRewardVal: "+١ 🎡 و +١٥ 🪙", registerInvite: "تسجيل دعوة", copyLink: "نسخ الرابط",
+        refReward: "المكافأة", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} و +15 ${COIN_TRANSPARENT_SVG}`, registerInvite: "تسجيل دعوة", copyLink: "نسخ الرابط",
         myReferralsTitle: "👥 إحالاتك",
         myReferralsSub: "تحصل على ١٠٪ من مكافآت العملات الناتجة عن نشاط إحالاتك.",
         refCommissionRateLbl: "نسبة العمولة من الإحالات",
+        refCommRateVal: `10% ${COIN_TRANSPARENT_SVG}`,
         refEarnedCoinsLbl: "العملات المكتسبة من الإحالات",
         noReferrals: "لا توجد إحالات مسجلة حتى الآن.",
         topTitle: "إحصائيات الموسم الشهري (٣٠ يوماً)", tabTicket: "تذاكر", tabInvite: "دعوات", tabSpin: "دوران",
@@ -1325,16 +1374,16 @@
         noPayouts: "لا توجد طلبات سحب حتى الآن.",
         connectWallet: "ربط المحفظة", walletConnected: "محفظة متصلة",
         slices: [
-          { html: "+5 🪙", cls: "coin-max" },
+          { html: `${COIN_TRANSPARENT_SVG}<span>+5</span>`, cls: "coin-max" },
           { html: `${TON_FRONT_SVG}<span>0.0001</span>`, cls: "ton-max" },
-          { html: "+1 🎡", cls: "spin-max" },
+          { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" },
           { html: `${TON_FRONT_SVG}<span>0.00015</span>`, cls: "ton-max" },
-          { html: "🔄", cls: "retry-max" },
+          { html: `${RETRY_TRANSPARENT_SVG}`, cls: "retry-max" },
           { html: `${TON_FRONT_SVG}<span>0.0002</span>`, cls: "ton-max" },
-          { html: "+💎", cls: "gem-max" },
-          { html: "⚡2x", cls: "boost-max" },
-          { html: "+3 🪙", cls: "coin-max" },
-          { html: "+1 🎡", cls: "spin-max" }
+          { html: `+💎`, cls: "gem-max" },
+          { html: `${BOOST_TRANSPARENT_SVG}<span>2x</span>`, cls: "boost-max" },
+          { html: `${COIN_TRANSPARENT_SVG}<span>+3</span>`, cls: "coin-max" },
+          { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" }
         ]
       },
       en: {
@@ -1352,17 +1401,18 @@
         dailyInviteDone: "Used today; resets tomorrow.",
         adsGroup: "Watch Ad & Claim Coins (Separate 15s Cooldowns)",
         adGramTitle: "AdsGram Ad", altAdTitle: "Alternate Ad",
-        rew3Coins: "+3 🪙", rew2Coins: "+2 🪙",
+        rew3Coins: `+3 ${COIN_TRANSPARENT_SVG}`, rew2Coins: `+2 ${COIN_TRANSPARENT_SVG}`,
         watchAdBtn: "Watch Ad", claimCoinBtn: "Claim Coins",
         milestonesGroup: "Today's 10 Reward Stages (Starts at 5 Ads · Stage 10: 200 Spins)",
         adMilestoneName: "Ads Watched Today",
         spinMilestone200Name: "200 Wheel Spins Today",
         claimBtn: "Claim",
         shareTitle: "Invite Friends & Share", refsTotal: "Registered Friends",
-        refReward: "Reward", refRewardVal: "+1 🎡 & +15 🪙", registerInvite: "Log Invite", copyLink: "Copy Link",
+        refReward: "Reward", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} & +15 ${COIN_TRANSPARENT_SVG}`, registerInvite: "Log Invite", copyLink: "Copy Link",
         myReferralsTitle: "👥 Your Referrals",
         myReferralsSub: "Earn 10% coin commission from your referrals' activity.",
         refCommissionRateLbl: "Referral Commission Rate",
+        refCommRateVal: `10% ${COIN_TRANSPARENT_SVG}`,
         refEarnedCoinsLbl: "Coins Earned from Referrals",
         noReferrals: "No referrals recorded yet.",
         topTitle: "Monthly Season Stats (30 Days)", tabTicket: "Tickets", tabInvite: "Invites", tabSpin: "Spins",
@@ -1377,16 +1427,16 @@
         noPayouts: "No payout requests yet.",
         connectWallet: "Wallet", walletConnected: "Connected",
         slices: [
-          { html: "+5 🪙", cls: "coin-max" },
+          { html: `${COIN_TRANSPARENT_SVG}<span>+5</span>`, cls: "coin-max" },
           { html: `${TON_FRONT_SVG}<span>0.0001</span>`, cls: "ton-max" },
-          { html: "+1 🎡", cls: "spin-max" },
+          { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" },
           { html: `${TON_FRONT_SVG}<span>0.00015</span>`, cls: "ton-max" },
-          { html: "🔄", cls: "retry-max" },
+          { html: `${RETRY_TRANSPARENT_SVG}`, cls: "retry-max" },
           { html: `${TON_FRONT_SVG}<span>0.0002</span>`, cls: "ton-max" },
-          { html: "+💎", cls: "gem-max" },
-          { html: "⚡2x", cls: "boost-max" },
-          { html: "+3 🪙", cls: "coin-max" },
-          { html: "+1 🎡", cls: "spin-max" }
+          { html: `+💎`, cls: "gem-max" },
+          { html: `${BOOST_TRANSPARENT_SVG}<span>2x</span>`, cls: "boost-max" },
+          { html: `${COIN_TRANSPARENT_SVG}<span>+3</span>`, cls: "coin-max" },
+          { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" }
         ]
       }
     };
@@ -1487,7 +1537,6 @@
         const x = Math.round(Math.cos(rad) * radius);
         const y = Math.round(Math.sin(rad) * radius);
         const item = dict.slices[idx] || { html: "", cls: "coin-max" };
-        // جهت‌دهی برچسب به سمت بیرون اسلایس برای خوانایی حداکثری
         const rot = slice.deg - 90;
         return `<span class="slice-label ${item.cls}" style="transform: translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${rot}deg);">${item.html}</span>`;
       }).join("");
@@ -1543,7 +1592,7 @@
       state.welcomeGiftClaimed = true;
       state.coins += WELCOME_COINS;
       state.spins += WELCOME_SPINS;
-      const note = `هدیه خوش‌آمدگویی: +${WELCOME_COINS} 🪙 و +${WELCOME_SPINS} 🎡`;
+      const note = `هدیه خوش‌آمدگویی: +${WELCOME_COINS} سکه و +${WELCOME_SPINS} اسپین`;
       addLog(note);
       saveState();
       setTimeout(() => showToast(note), 250);
@@ -1601,7 +1650,7 @@
       state.coins += whole;
       state.minedPending = +(state.minedPending - whole).toFixed(2);
       recalcLevel();
-      const msg = `+${whole} 🪙 ماینینگ`;
+      const msg = `+${whole} سکه ماینینگ`;
       addLog(msg);
       saveState();
       render();
@@ -1624,7 +1673,7 @@
       if (state.gems < GEM_SPIN_PACK_COST) return;
       state.gems -= GEM_SPIN_PACK_COST;
       state.spins += GEM_SPIN_PACK_GAIN;
-      const msg = `-${GEM_SPIN_PACK_COST} 💎 ➔ +${GEM_SPIN_PACK_GAIN} 🎡`;
+      const msg = `-${GEM_SPIN_PACK_COST} 💎 ➔ +${GEM_SPIN_PACK_GAIN} اسپین`;
       addLog(msg);
       saveState();
       render();
@@ -1796,7 +1845,6 @@
       const idx = pickWeightedSlice();
       const slice = WHEEL_SLICES[idx];
       const extraTurns = 5 * 360;
-      // نشانگر در سمت راست (90 درجه از بالا) است؛ slice.deg در مرکز اسلایس قرار دارد
       const targetMod = (90 - slice.deg + 360) % 360;
       const currentMod = ((state.wheelAngle % 360) + 360) % 360;
       const delta = ((targetMod - currentMod + 360) % 360) + extraTurns;
@@ -1828,7 +1876,7 @@
         if (slice.type === "coins") {
           const gained = slice.amount * mult * getCoinMult();
           state.coins += gained;
-          infoMsg = `+${gained} 🪙 (x${mult})`;
+          infoMsg = `+${gained} سکه (x${mult})`;
         } else if (slice.type === "gems") {
           const wonGems = slice.amount * mult;
           state.gems += wonGems;
@@ -1840,13 +1888,13 @@
         } else if (slice.type === "spins") {
           const wonSpins = slice.amount * mult;
           state.spins += wonSpins;
-          infoMsg = `+${wonSpins} 🎡 (x${mult})`;
+          infoMsg = `+${wonSpins} اسپین (x${mult})`;
         } else if (slice.type === "boost") {
           state.boostUntil = Math.max(Date.now(), state.boostUntil) + slice.amount * 1000;
-          infoMsg = `⚡ ۲x (${slice.amount}s)`;
+          infoMsg = `بوست ۲x (${slice.amount}s)`;
         } else {
           state.spins += mult;
-          infoMsg = `🔄 +${mult} 🎡`;
+          infoMsg = `تلاش مجدد: +${mult} اسپین`;
         }
         addLog(infoMsg);
         state.isSpinning = false;
@@ -1864,7 +1912,7 @@
         state.spins += 1;
         state.coins += 10 * getCoinMult();
         state.refsCount += 1;
-        const msg = `+۱ 🎡 و +${10 * getCoinMult()} 🪙`;
+        const msg = `+۱ اسپین و +${10 * getCoinMult()} سکه`;
         addLog(msg);
         saveState();
         render();
@@ -1881,7 +1929,7 @@
       state.bonusClaimedDay = state.dayKey;
       state.spins += 2;
       state.coins += 10 * getCoinMult();
-      const msg = `+۲ 🎡 و +${10 * getCoinMult()} 🪙`;
+      const msg = `+۲ اسپین و +${10 * getCoinMult()} سکه`;
       addLog(msg);
       saveState();
       render();
@@ -1903,7 +1951,7 @@
         commission: commissionCoins
       });
 
-      const msg = `${refName}: +۱ 🎡، +۱۵ 🪙 و +${commissionCoins} 🪙 (۱۰٪)`;
+      const msg = `${refName}: +۱ اسپین، +۱۵ سکه و +${commissionCoins} سکه (۱۰٪)`;
       addLog(msg);
       saveState();
       render();
@@ -1940,7 +1988,7 @@
           state.altAdCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
         }
         recalcLevel();
-        const msg = `+${gained} 🪙`;
+        const msg = `+${gained} سکه`;
         addLog(msg);
         saveState();
         render();
@@ -1967,7 +2015,7 @@
 
       state.claimedMilestones.push(id);
       state.coins += m.reward;
-      const msg = `+${m.reward} 🪙`;
+      const msg = `+${m.reward} سکه`;
       addLog(msg);
       saveState();
       render();
@@ -2006,7 +2054,7 @@
       const tonOut = +(packs * TON_PER_1000_COINS).toFixed(5);
       state.coins -= costCoins;
       state.tonBalance = +(state.tonBalance + tonOut).toFixed(5);
-      const msg = `-${costCoins} 🪙 ➔ +${tonOut.toFixed(4)} TON`;
+      const msg = `-${costCoins} سکه ➔ +${tonOut.toFixed(4)} TON`;
       addLog(msg);
       saveState();
       render();
@@ -2034,7 +2082,7 @@
       const coinsOut = packs * COINS_PER_001_TON;
       state.tonBalance = +(state.tonBalance - costTon).toFixed(5);
       state.coins += coinsOut;
-      const msg = `-${costTon.toFixed(4)} TON ➔ +${coinsOut} 🪙`;
+      const msg = `-${costTon.toFixed(4)} TON ➔ +${coinsOut} سکه`;
       addLog(msg);
       saveState();
       render();
@@ -2090,7 +2138,7 @@
       const coinsOut = packs * COINS_PER_5_GEMS;
       state.gems -= costGems;
       state.coins += coinsOut;
-      const msg = `-${costGems} 💎 ➔ +${coinsOut} 🪙`;
+      const msg = `-${costGems} 💎 ➔ +${coinsOut} سکه`;
       addLog(msg);
       saveState();
       render();
@@ -2136,10 +2184,10 @@
         t.textContent = "پاداش‌های الماسی";
         b.innerHTML = `
           • ارتقای قدرت استخراج: <b>-${GEM_POWER_UPGRADE_COST} 💎 ➔ +${GEM_POWER_GAIN} قدرت</b><br/>
-          • بسته اسپین: <b>-${GEM_SPIN_PACK_COST} 💎 ➔ +${GEM_SPIN_PACK_GAIN} 🎡</b><br/>
+          • بسته اسپین: <b>-${GEM_SPIN_PACK_COST} 💎 ➔ +${GEM_SPIN_PACK_GAIN} اسپین</b><br/>
           <div style="margin-top:10px;">
             <button class="gem-btn" style="width:100%;" ${state.gems < GEM_SPIN_PACK_COST ? "disabled" : ""} onclick="buySpinsWithGems()">
-              +${GEM_SPIN_PACK_GAIN} 🎡 (${GEM_SPIN_PACK_COST} 💎)
+              +${GEM_SPIN_PACK_GAIN} اسپین (${GEM_SPIN_PACK_COST} 💎)
             </button>
           </div>
         `;
@@ -2178,6 +2226,21 @@
 
       applyTheme();
       buildWheelLabels();
+
+      const navSpinIco = document.getElementById("nav-spin-ico");
+      if (navSpinIco) navSpinIco.innerHTML = SPIN_TRANSPARENT_SVG;
+
+      const rew3El = document.getElementById("ui-rew-3coins");
+      if (rew3El) rew3El.innerHTML = dict.rew3Coins;
+
+      const rew2El = document.getElementById("ui-rew-2coins");
+      if (rew2El) rew2El.innerHTML = dict.rew2Coins;
+
+      const refRewValEl = document.getElementById("ui-ref-reward-val");
+      if (refRewValEl) refRewValEl.innerHTML = dict.refRewardVal;
+
+      const refCommRateEl = document.getElementById("ui-ref-comm-rate");
+      if (refCommRateEl) refCommRateEl.innerHTML = dict.refCommRateVal;
 
       ["fa", "ar", "en"].forEach(l => {
         document.getElementById("lang-" + l).classList.toggle("active-lang", lang === l);
@@ -2286,10 +2349,10 @@
         const div = document.createElement("div");
         div.className = "task-row";
         div.innerHTML = `
-          <div class="task-icon">${m.kind === "ads" ? "🎬" : "🎡"}</div>
+          <div class="task-icon">${m.kind === "ads" ? "🎬" : SPIN_TRANSPARENT_SVG}</div>
           <div class="task-info">
             <div class="task-name">${titleText}</div>
-            <div class="task-meta"><span class="reward-txt">+${m.reward} 🪙</span> · ${prog}/${m.target}</div>
+            <div class="task-meta"><span class="reward-txt">+${m.reward} ${COIN_TRANSPARENT_SVG}</span> · ${prog}/${m.target}</div>
           </div>
           <button class="${ready ? "claim-ready" : ""}" ${claimed || !ready ? "disabled" : ""} onclick="claimDailyMilestone('${m.id}')">
             ${claimed ? "✓" : ready ? dict.claimBtn : `${prog}/${m.target}`}
@@ -2303,7 +2366,7 @@
       const refListEl = document.getElementById("ui-referrals-list");
       if (state.referrals && state.referrals.length) {
         refListEl.innerHTML = state.referrals
-          .map(r => `<div class="ref-box-item"><span>👤 ${r.name}</span><b style="color:var(--gold-bright)">+${r.commission} 🪙</b></div>`)
+          .map(r => `<div class="ref-box-item"><span>👤 ${r.name}</span><b style="color:var(--gold-bright)">+${r.commission} ${COIN_TRANSPARENT_SVG}</b></div>`)
           .join("");
       } else {
         refListEl.textContent = dict.noReferrals;
