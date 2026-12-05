@@ -15,7 +15,6 @@
       --gold-bright: #ffe885;
       --gold-deep: #7d5709;
       --diamond: #38bdf8;
-      --gem-tint: #22d3ee;
       --text: #fffbeb;
       --muted: #c8b89a;
       --border-gold: rgba(247, 201, 72, 0.34);
@@ -76,13 +75,13 @@
     }
 
     .avatar-circle {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ffe270, #b87b08);
       color: #161004;
       font-weight: 900;
-      font-size: 17px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -90,7 +89,7 @@
     }
 
     .user-name {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
@@ -103,16 +102,34 @@
       direction: ltr;
     }
 
-    .lang-switcher {
+    .top-actions {
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .flag-btn {
+    .wallet-chip {
       padding: 7px 10px;
       border-radius: 12px;
-      font-size: 20px;
+      font-size: 12px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #0284c7, #0369a1);
+      border: 1px solid #7dd3fc;
+      border-bottom: 3px solid #075985;
+      color: #fff;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .flag-btn {
+      padding: 6px 8px;
+      border-radius: 11px;
+      font-size: 18px;
       line-height: 1;
       border-bottom-width: 3px;
     }
@@ -181,6 +198,47 @@
       margin-inline-end: 8px;
     }
 
+    .level-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mine-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .mine-box {
+      background: var(--card);
+      border: 1px solid var(--border-gold);
+      border-radius: 15px;
+      padding: 12px;
+    }
+
+    .mine-box small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mine-box b {
+      display: block;
+      font-size: 18px;
+      color: var(--gold-bright);
+      margin-top: 3px;
+    }
+
     .quick-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -198,7 +256,7 @@
       position: relative;
     }
 
-    .quick-ico { font-size: 25px; }
+    .quick-ico { font-size: 24px; }
 
     .dot-alert {
       position: absolute;
@@ -251,7 +309,6 @@
       margin-top: 6px;
     }
 
-    /* چرخ شانس: فقط بخش‌های TON آبی هستند و ۱۰ اسلایس ۴۰/۳۶ درجه‌ای */
     .wheel-stage {
       position: relative;
       width: 344px;
@@ -288,7 +345,6 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), inset 0 2px 6px rgba(255, 255, 255, 0.6);
     }
 
-    /* ۱۰ اسلایس ۳۶ درجه‌ای؛ فقط اسلایس‌های TON آبی هستند (۱، ۳، ۵، ۸) */
     .wheel {
       width: 100%;
       height: 100%;
@@ -681,10 +737,13 @@
           <div class="user-handle" id="ui-handle">@royal_spin_user</div>
         </div>
       </div>
-      <div class="lang-switcher">
-        <button class="flag-btn active-lang" id="lang-fa" onclick="setLanguage('fa')" title="فارسی">🇮🇷</button>
-        <button class="flag-btn" id="lang-ar" onclick="setLanguage('ar')" title="العربية">🇸🇦</button>
-        <button class="flag-btn" id="lang-en" onclick="setLanguage('en')" title="English">🇬🇧</button>
+      <div class="top-actions">
+        <button class="wallet-chip" id="btn-connect-wallet" onclick="toggleWalletConnection()"></button>
+        <div class="lang-switcher">
+          <button class="flag-btn active-lang" id="lang-fa" onclick="setLanguage('fa')" title="فارسی">🇮🇷</button>
+          <button class="flag-btn" id="lang-ar" onclick="setLanguage('ar')" title="العربية">🇸🇦</button>
+          <button class="flag-btn" id="lang-en" onclick="setLanguage('en')" title="English">🇬🇧</button>
+        </div>
       </div>
     </div>
 
@@ -699,18 +758,36 @@
   <div class="toast" id="toast"></div>
 
   <div class="container">
-    <!-- تب ۱: چرخ شانس -->
+    <!-- تب ۱: چرخ شانس + ماینینگ + ارتقای قدرت با الماس -->
     <section class="section active" id="tab-spin">
       <div class="live-banner" onclick="openInfoModal('log')">
         <div><span class="live-badge">LIVE</span><span id="ui-live-ticker"></span></div>
         <span>›</span>
       </div>
 
+      <div class="level-strip">
+        <span><span data-i18n="levelLabel">سطح</span>: <b style="color:var(--gold-bright)" id="ui-level">1</b></span>
+        <span><span data-i18n="mineCycleLbl">دوره استخراج</span>: <b style="color:#7dd3fc" id="ui-mine-timer" dir="ltr">24h 00m</b></span>
+      </div>
+
+      <div class="mine-grid-2">
+        <div class="mine-box">
+          <small data-i18n="minedBalanceLbl">سکه استخراج‌شده</small>
+          <b id="ui-mined-pending">0</b>
+          <button class="gold-btn" style="width:100%; margin-top:8px; padding:8px;" id="btn-claim-mined" onclick="claimMinedCoins()" data-i18n="claimMinedBtn">برداشت استخراج</button>
+        </div>
+        <div class="mine-box">
+          <small data-i18n="powerLbl">قدرت استخراج (POWER)</small>
+          <b style="color:#7dd3fc" id="ui-mine-power">100</b>
+          <button class="gem-btn" style="width:100%; margin-top:8px; padding:8px;" id="btn-upgrade-power-gem" onclick="upgradePowerWithGems()"></button>
+        </div>
+      </div>
+
       <div class="quick-4">
         <button class="quick-btn" onclick="claimDailyBonus()"><span class="quick-ico">🎁</span><span data-i18n="qBonus">بونوس</span></button>
         <button class="quick-btn" onclick="switchTabByName('tasks')"><span class="dot-alert"></span><span class="quick-ico">🚩</span><span data-i18n="qQuests">مأموریت</span></button>
-        <button class="quick-btn" onclick="openInfoModal('rules')"><span class="quick-ico">ⓘ</span><span data-i18n="qRules">قوانین</span></button>
-        <button class="quick-btn" onclick="openInfoModal('log')"><span class="quick-ico">📄</span><span data-i18n="qLog">گزارش</span></button>
+        <button class="quick-btn" onclick="openInfoModal('goals')"><span class="quick-ico">🎯</span><span data-i18n="qGoals">اهداف</span></button>
+        <button class="quick-btn" onclick="openInfoModal('rewards')"><span class="quick-ico">💎</span><span data-i18n="qRewards">پاداش‌ها</span></button>
       </div>
 
       <div class="goal-card">
@@ -769,7 +846,7 @@
       </div>
     </section>
 
-    <!-- تب ۲: تسک -->
+    <!-- تب ۲: تسک + اهداف + پاداش با الماس -->
     <section class="section" id="tab-tasks">
       <div class="group-label" data-i18n="adsGroup">تماشای تبلیغ و برداشت سکه (تایمر ۳۰ ثانیه‌ای جداگانه)</div>
       <div class="task-row">
@@ -840,7 +917,7 @@
       <!-- تبدیل سکه به TON -->
       <div class="card">
         <div class="card-title" data-i18n="coinToTonTitle">تبدیل سکه به TON</div>
-        <div class="card-sub" data-i18n="coinToTonSub">نرخ سودآور: هر ۱,۰۰۰ سکه = 0.0080 TON</div>
+        <div class="card-sub" data-i18n="coinToTonSub">حداقل ۱,۰۰۰ سکه · هر ۱,۰۰۰ سکه = 0.0080 TON</div>
         <div class="stepper-box">
           <button onclick="stepCoinToTon(-1000)">-</button>
           <b id="ui-c2t-coins">1,000</b>
@@ -854,7 +931,7 @@
       <!-- تبدیل TON به سکه -->
       <div class="card">
         <div class="card-title" data-i18n="tonToCoinTitle">تبدیل TON به سکه</div>
-        <div class="card-sub" data-i18n="tonToCoinSub">نرخ سودآور: هر 0.0100 TON = ۱,۰۰۰ سکه</div>
+        <div class="card-sub" data-i18n="tonToCoinSub">حداقل 0.0100 TON · هر 0.0100 TON = ۱,۰۰۰ سکه</div>
         <div class="stepper-box">
           <button onclick="stepTonToCoin(-0.01)">-</button>
           <b style="color:#38bdf8" id="ui-t2c-ton" dir="ltr">0.0100 TON</b>
@@ -865,7 +942,7 @@
         <button class="gold-btn" style="width:100%; margin-top:8px;" id="btn-t2c" onclick="convertTonToCoin()" data-i18n="convertBtn">تبدیل</button>
       </div>
 
-      <!-- تبدیل TON به الماس (حداقل 0.015 TON) -->
+      <!-- تبدیل TON به الماس -->
       <div class="card">
         <div class="card-title" data-i18n="tonToGemTitle">تبدیل TON به الماس (💎)</div>
         <div class="card-sub" data-i18n="tonToGemSub">حداقل 0.0150 TON · هر 0.0150 TON = ۵ الماس 💎</div>
@@ -879,10 +956,10 @@
         <button class="gem-btn" style="width:100%; margin-top:8px;" id="btn-t2g" onclick="convertTonToGems()" data-i18n="convertGemBtn">تبدیل TON به الماس</button>
       </div>
 
-      <!-- تبدیل الماس به سکه (سودآور) -->
+      <!-- تبدیل الماس به سکه -->
       <div class="card">
         <div class="card-title" data-i18n="gemToCoinTitle">تبدیل الماس به سکه (💎 ➔ 🪙)</div>
-        <div class="card-sub" data-i18n="gemToCoinSub">نرخ سودآور: هر ۵ الماس = ۱۵۰ سکه</div>
+        <div class="card-sub" data-i18n="gemToCoinSub">حداقل ۵ الماس · هر ۵ الماس = ۱۵۰ سکه</div>
         <div class="stepper-box">
           <button onclick="stepGemToCoin(-5)">-</button>
           <b style="color:#7dd3fc" id="ui-g2c-gems">5 💎</b>
@@ -940,7 +1017,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v8";
+    const STORAGE_KEY = "royal_gold_diamond_v9";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -950,7 +1027,12 @@
     const VIP_DURATION_MS = 12 * 60 * 60 * 1000;
     const VIP_GEM_COST = 20;
 
-    // حد نصاب‌ها و نرخ‌های سودآور
+    // اقتصاد ماینینگ و ارتقا با الماس (سودآور برای اپ)
+    const GEM_POWER_UPGRADE_COST = 4;
+    const GEM_POWER_GAIN = 25;
+    const GEM_SPIN_PACK_COST = 3;
+    const GEM_SPIN_PACK_GAIN = 4;
+
     const COIN_PACK = 1000;
     const TON_PER_1000_COINS = 0.008;
     const TON_PACK_FOR_COINS = 0.01;
@@ -967,7 +1049,10 @@
         dir: "rtl",
         coinsLabel: "سکه", gemsLabel: "الماس", spinsLabel: "اسپین",
         navTasks: "تسک", navShare: "دعوت", navSpin: "چرخش", navTop: "رتبه", navMe: "من",
-        qBonus: "بونوس", qQuests: "مأموریت", qRules: "قوانین", qLog: "گزارش",
+        qBonus: "بونوس", qQuests: "مأموریت", qGoals: "اهداف", qRewards: "پاداش‌ها",
+        levelLabel: "سطح", mineCycleLbl: "دوره استخراج",
+        minedBalanceLbl: "سکه استخراج‌شده", claimMinedBtn: "برداشت استخراج",
+        powerLbl: "قدرت استخراج (POWER)",
         remPrefix: "باقیمانده تا برداشت:",
         spinBtn: "چرخش", multPrefix: "ضریب", autoSpin: "چرخش خودکار", stopAuto: "توقف خودکار",
         dailyInviteTitle: "دعوت برای چرخش اضافه (۱ بار در روز)", inviteBtn: "دعوت + تبلیغ",
@@ -993,13 +1078,17 @@
         convertBtn: "تبدیل", convertGemBtn: "تبدیل TON به الماس", convertGemToCoinBtn: "تبدیل الماس به سکه",
         withdrawTitle: "برداشت TON", withdrawFeeLbl: "کارمزد شبکه:", withdrawBtn: "برداشت", payoutsTitle: "تاریخچه برداشت‌ها",
         noPayouts: "هنوز درخواستی ثبت نشده است.",
+        connectWallet: "اتصال ولت", walletConnected: "ولت متصل",
         slices: ["+۵ سکه", "0.0001 TON", "+۱ اسپین", "0.0002 TON", "تلاش مجدد", "0.005 TON", "+۱ الماس", "بوست ۲x", "+۳ سکه", "0.0002 TON"]
       },
       ar: {
         dir: "rtl",
         coinsLabel: "عملات", gemsLabel: "ماسات", spinsLabel: "لفات",
         navTasks: "مهام", navShare: "دعوة", navSpin: "دوران", navTop: "الترتيب", navMe: "حسابي",
-        qBonus: "مكافأة", qQuests: "مهام", qRules: "القواعد", qLog: "السجل",
+        qBonus: "مكافأة", qQuests: "مهام", qGoals: "الأهداف", qRewards: "المكافآت",
+        levelLabel: "المستوى", mineCycleLbl: "دورة التعدين",
+        minedBalanceLbl: "العملات المعدّنة", claimMinedBtn: "استلام التعدين",
+        powerLbl: "قوة التعدين (POWER)",
         remPrefix: "المتبقي للسحب:",
         spinBtn: "لف", multPrefix: "المضاعف", autoSpin: "دوران تلقائي", stopAuto: "إيقاف التلقائي",
         dailyInviteTitle: "دعوة للفة إضافية (مرة واحدة يومياً)", inviteBtn: "دعوة + إعلان",
@@ -1025,13 +1114,17 @@
         convertBtn: "تحويل", convertGemBtn: "تحويل TON إلى ماس", convertGemToCoinBtn: "تحويل الماس إلى عملات",
         withdrawTitle: "سحب TON", withdrawFeeLbl: "رسوم الشبكة:", withdrawBtn: "سحب", payoutsTitle: "سجل السحوبات",
         noPayouts: "لا توجد طلبات سحب حتى الآن.",
+        connectWallet: "ربط المحفظة", walletConnected: "محفظة متصلة",
         slices: ["+٥ عملات", "0.0001 TON", "+١ لفة", "0.0002 TON", "حاول مجدداً", "0.005 TON", "+١ ماس", "تعزيز ٢x", "+٣ عملات", "0.0002 TON"]
       },
       en: {
         dir: "ltr",
         coinsLabel: "Coins", gemsLabel: "Gems", spinsLabel: "Spins",
         navTasks: "Tasks", navShare: "Invite", navSpin: "Spin", navTop: "Ranks", navMe: "Me",
-        qBonus: "Bonus", qQuests: "Quests", qRules: "Rules", qLog: "Log",
+        qBonus: "Bonus", qQuests: "Quests", qGoals: "Goals", qRewards: "Rewards",
+        levelLabel: "Level", mineCycleLbl: "Mining Cycle",
+        minedBalanceLbl: "Mined Coins", claimMinedBtn: "Claim Mined",
+        powerLbl: "Mining Power",
         remPrefix: "Remaining to cash out:",
         spinBtn: "SPIN", multPrefix: "Mult", autoSpin: "Auto Spin", stopAuto: "Stop Auto",
         dailyInviteTitle: "Daily Bonus Spin Invite (1x / Day)", inviteBtn: "Invite + Ad",
@@ -1057,11 +1150,11 @@
         convertBtn: "Convert", convertGemBtn: "Convert TON to Gems", convertGemToCoinBtn: "Convert Gems to Coins",
         withdrawTitle: "Withdraw TON", withdrawFeeLbl: "Network Fee:", withdrawBtn: "Withdraw", payoutsTitle: "Payout History",
         noPayouts: "No payout requests yet.",
+        connectWallet: "Wallet", walletConnected: "Connected",
         slices: ["+5 Coins", "0.0001 TON", "+1 Spin", "0.0002 TON", "Try again", "0.005 TON", "+1 Gem", "2x Boost", "+3 Coins", "0.0002 TON"]
       }
     };
 
-    // ۱۰ بخش چرخ شانس: +۵ سکه و +۱ الماس، بدون تاثیر بوست روی TON
     const WHEEL_SLICES = [
       { deg: 18, type: "coins", amount: 5, weight: 20 },
       { deg: 54, type: "ton", amount: 0.0001, weight: 14 },
@@ -1095,8 +1188,14 @@
         lang: "fa",
         username: tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") || "Royal Player" : "Royal Player",
         handle: tgUser && tgUser.username ? `@${tgUser.username}` : "@royal_spin_user",
+        walletConnected: false,
+        level: 1,
+        miningPower: 100,
+        miningCycleStart: now,
+        lastMineAccrual: now,
+        minedPending: 0,
         coins: 450,
-        gems: 5,
+        gems: 6,
         spins: 6,
         tonBalance: 0.0096,
         refsCount: 0,
@@ -1191,7 +1290,74 @@
         state.ticketsEarned = 0;
         state.spinsToday = 0;
       }
+
+      // چرخه استخراج ۲۴ ساعته و محاسبه سودآور
+      const cycleElapsed = now - state.miningCycleStart;
+      if (cycleElapsed >= DAY_MS) {
+        state.miningCycleStart = now;
+        state.lastMineAccrual = now;
+      }
+
+      const deltaSec = Math.max(0, Math.floor((now - state.lastMineAccrual) / 1000));
+      if (deltaSec > 0) {
+        const ratePerHour = (state.miningPower / 100) * 1.5;
+        const gainedCoins = +(ratePerHour * (deltaSec / 3600)).toFixed(2);
+        if (gainedCoins >= 0.05) {
+          state.minedPending = +(state.minedPending + gainedCoins).toFixed(2);
+          state.lastMineAccrual = now;
+        }
+      }
       saveState();
+    }
+
+    function claimMinedCoins() {
+      syncTime();
+      const whole = Math.floor(state.minedPending);
+      if (whole < 1) return;
+      state.coins += whole;
+      state.minedPending = +(state.minedPending - whole).toFixed(2);
+      recalcLevel();
+      addLog(`+${whole} (Mine)`);
+      saveState();
+      render();
+      showToast(`+${whole}`);
+    }
+
+    function upgradePowerWithGems() {
+      if (state.gems < GEM_POWER_UPGRADE_COST) return;
+      state.gems -= GEM_POWER_UPGRADE_COST;
+      state.miningPower += GEM_POWER_GAIN;
+      recalcLevel();
+      addLog(`-${GEM_POWER_UPGRADE_COST} 💎 -> +${GEM_POWER_GAIN} PWR`);
+      saveState();
+      render();
+      showToast(`+${GEM_POWER_GAIN} PWR`);
+    }
+
+    function buySpinsWithGems() {
+      if (state.gems < GEM_SPIN_PACK_COST) return;
+      state.gems -= GEM_SPIN_PACK_COST;
+      state.spins += GEM_SPIN_PACK_GAIN;
+      addLog(`-${GEM_SPIN_PACK_COST} 💎 -> +${GEM_SPIN_PACK_GAIN}`);
+      saveState();
+      render();
+      showToast(`+${GEM_SPIN_PACK_GAIN}`);
+      closeInfoModal();
+    }
+
+    function recalcLevel() {
+      const score = state.miningPower + state.totalSpinsAllTime * 2 + (state.adsGramToday + state.altAdsToday) * 10;
+      state.level = Math.max(1, Math.floor(score / 120) + 1);
+    }
+
+    function toggleWalletConnection() {
+      state.walletConnected = !state.walletConnected;
+      if (state.walletConnected && !state.walletAddress.trim()) {
+        state.walletAddress = "UQ_Royal_TON_Wallet_Demo";
+      }
+      saveState();
+      render();
+      showToast(state.walletConnected ? (I18N[state.lang] || I18N.fa).walletConnected : (I18N[state.lang] || I18N.fa).connectWallet);
     }
 
     function isVipActive() {
@@ -1234,7 +1400,7 @@
     }
 
     function toggleAutoSpin() {
-      if (document.getElementById("tab-spin").classList.contains("active") === false) {
+      if (!document.getElementById("tab-spin").classList.contains("active")) {
         stopAutoSpin();
         render();
         return;
@@ -1299,6 +1465,7 @@
       state.spinsToday += mult;
       state.totalSpinsAllTime += mult;
       state.ticketsEarned += mult;
+      recalcLevel();
 
       const idx = pickWeightedSlice();
       const slice = WHEEL_SLICES[idx];
@@ -1412,6 +1579,7 @@
           state.pendingAltAdClaim = false;
           state.altAdCooldownUntil = now + AD_COOLDOWN_SEC * 1000;
         }
+        recalcLevel();
         addLog(`+${gained}`);
         saveState();
         render();
@@ -1566,7 +1734,8 @@
     }
 
     function requestCashout() {
-      if (!state.walletAddress.trim() || state.tonBalance < CASH_OUT_GOAL) return;
+      const hasActivity = (state.adsGramToday + state.altAdsToday) >= 1 || state.totalSpinsAllTime >= 5;
+      if (!state.walletAddress.trim() || state.tonBalance < CASH_OUT_GOAL || !hasActivity) return;
       const gross = +state.tonBalance.toFixed(5);
       const net = Math.max(0, +(gross - WITHDRAW_FEE_TON).toFixed(5));
       state.tonBalance = 0;
@@ -1585,9 +1754,24 @@
     function openInfoModal(type) {
       const t = document.getElementById("ui-modal-title");
       const b = document.getElementById("ui-modal-body");
-      if (type === "rules") {
-        t.textContent = "Rules";
-        b.innerHTML = "• Spin = 10 Coins · Boosts do not affect TON.<br/>• Auto Spin stops automatically when leaving Spin tab.<br/>• Conversions stay disabled until minimum balance is reached.";
+      if (type === "goals") {
+        t.textContent = "Goals";
+        b.innerHTML = `
+          • Level: <b>${state.level}</b> · Power: <b>${state.miningPower}</b><br/>
+          • Spins Today: <b>${state.spinsToday} / 200</b><br/>
+          • Withdraw Requirement: <b>0.1500 TON</b> + activity
+        `;
+      } else if (type === "rewards") {
+        t.textContent = "Gem Rewards";
+        b.innerHTML = `
+          • Upgrade Mining Power: <b>-${GEM_POWER_UPGRADE_COST} 💎 ➔ +${GEM_POWER_GAIN} PWR</b><br/>
+          • Spin Pack: <b>-${GEM_SPIN_PACK_COST} 💎 ➔ +${GEM_SPIN_PACK_GAIN} Spins</b><br/>
+          <div style="margin-top:10px;">
+            <button class="gem-btn" style="width:100%;" ${state.gems < GEM_SPIN_PACK_COST ? "disabled" : ""} onclick="buySpinsWithGems()">
+              +${GEM_SPIN_PACK_GAIN} Spins (${GEM_SPIN_PACK_COST} 💎)
+            </button>
+          </div>
+        `;
       } else {
         t.textContent = "Log";
         b.innerHTML = state.logs.length ? state.logs.map(x => `• ${x}`).join("<br/>") : "-";
@@ -1637,6 +1821,7 @@
       document.getElementById("ui-username").textContent = state.username;
       document.getElementById("ui-handle").textContent = state.handle;
       document.getElementById("ui-avatar").textContent = state.username.slice(0, 2).toUpperCase();
+      document.getElementById("btn-connect-wallet").textContent = state.walletConnected ? dict.walletConnected : dict.connectWallet;
 
       const curTon = +state.tonBalance.toFixed(4);
       const remGoal = Math.max(0, +(CASH_OUT_GOAL - curTon)).toFixed(4);
@@ -1647,7 +1832,23 @@
       document.getElementById("ui-top-spins").textContent = state.spins.toLocaleString("en-US");
       document.getElementById("ui-top-ton").textContent = curTon.toFixed(4);
 
-      document.getElementById("ui-live-ticker").textContent = state.logs[0] || "10";
+      document.getElementById("ui-live-ticker").textContent = state.logs[0] || `Lv.${state.level} · ${state.miningPower} PWR`;
+
+      // ماینینگ و ارتقا با الماس
+      document.getElementById("ui-level").textContent = state.level;
+      const remCycleMs = Math.max(0, DAY_MS - (now - state.miningCycleStart));
+      const remH = Math.floor(remCycleMs / (60 * 60 * 1000));
+      const remM = Math.floor((remCycleMs % (60 * 60 * 1000)) / (60 * 1000));
+      document.getElementById("ui-mine-timer").textContent = `${remH}h ${String(remM).padStart(2, "0")}m`;
+
+      const wholeMined = Math.floor(state.minedPending);
+      document.getElementById("ui-mined-pending").textContent = state.minedPending.toFixed(2);
+      document.getElementById("btn-claim-mined").disabled = wholeMined < 1;
+
+      document.getElementById("ui-mine-power").textContent = state.miningPower;
+      const btnUpPower = document.getElementById("btn-upgrade-power-gem");
+      btnUpPower.textContent = `+${GEM_POWER_GAIN} PWR (${GEM_POWER_UPGRADE_COST} 💎)`;
+      btnUpPower.disabled = state.gems < GEM_POWER_UPGRADE_COST;
 
       const vipStatusTxt = isVipActive() ? "VIP ✓" : "VIP ✕";
       const boostStatusTxt = now < state.boostUntil ? `2x (${Math.ceil((state.boostUntil - now) / 1000)}s)` : "2x ✕";
@@ -1789,11 +1990,12 @@
       document.getElementById("btn-g2c").disabled = state.gems < g2cCost;
 
       const netCashout = Math.max(0, +(curTon - WITHDRAW_FEE_TON)).toFixed(4);
+      const hasActivity = (state.adsGramToday + state.altAdsToday) >= 1 || state.totalSpinsAllTime >= 5;
       document.getElementById("ui-fee-info").innerHTML = `${dict.withdrawFeeLbl} <b dir="ltr">-${WITHDRAW_FEE_TON.toFixed(4)} TON</b>`;
       document.getElementById("ui-me-cashout").textContent = `${netCashout} TON`;
       document.getElementById("ui-me-bar").style.width = `${pct}%`;
       document.getElementById("ui-me-pct").textContent = `${curTon.toFixed(4)} / ${CASH_OUT_GOAL.toFixed(4)} TON (${pct}%)`;
-      document.getElementById("btn-cashout").disabled = curTon < CASH_OUT_GOAL || !state.walletAddress.trim();
+      document.getElementById("btn-cashout").disabled = curTon < CASH_OUT_GOAL || !state.walletAddress.trim() || !hasActivity;
 
       const wInput = document.getElementById("wallet-address-input");
       if (document.activeElement !== wInput) {
