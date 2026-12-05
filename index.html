@@ -382,7 +382,6 @@
       margin-top: 4px;
     }
 
-    /* گیج بوست مدرج (شبیه تصویر ۶ حالته با تغییر به قرمز در ۱۰ درجه آخر) */
     .boost-gauge-box {
       width: 68px;
       height: 68px;
@@ -510,7 +509,6 @@
       animation: rainbowBlurSpin 1.15s linear infinite;
     }
 
-    /* متن و آیکون در اسلات‌های چرخ شانس کنار هم و بزرگ‌تر */
     .slice-label {
       position: absolute;
       top: 50%;
@@ -530,19 +528,19 @@
       transition: opacity 0.35s ease;
     }
 
-    /* آیکون سکه طلایی براق با حاشیه روشن و سایه تیره برای وضوح کامل در هر دو تم */
+    /* آیکون سکه طلایی براق با رنگ ثابت و بدون ID تکراری تا در هر دو تم کاملاً نمایان باشد */
     .coin-inline-ico {
       width: 22px;
       height: 22px;
       display: inline-block;
       vertical-align: -4px;
       flex-shrink: 0;
-      filter: drop-shadow(0 0 2px rgba(255, 248, 190, 0.95)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
+      filter: drop-shadow(0 0 2px rgba(255, 248, 185, 0.95)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
     }
 
     .slice-coin-ico {
-      width: 30px;
-      height: 30px;
+      width: 31px;
+      height: 31px;
       flex-shrink: 0;
       filter: drop-shadow(0 0 2px rgba(255, 250, 200, 0.95)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.85));
     }
@@ -554,18 +552,20 @@
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
     }
 
+    /* آیکون اسپین درشت‌تر */
     .slice-spin-ico {
-      width: 30px;
-      height: 30px;
+      width: 35px;
+      height: 35px;
       flex-shrink: 0;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.75));
     }
 
+    /* آیکون بوست درشت‌تر */
     .slice-boost-ico {
-      width: 30px;
-      height: 30px;
+      width: 35px;
+      height: 35px;
       flex-shrink: 0;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.75));
     }
 
     .slice-retry-ico {
@@ -575,7 +575,6 @@
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
     }
 
-    /* آیکون‌های بزرگ و واضح برای تب‌های نوار پایین */
     .nav-custom-ico {
       width: 30px;
       height: 30px;
@@ -601,7 +600,7 @@
     .slice-label.coin-max,
     .slice-label.spin-max,
     .slice-label.boost-max {
-      font-size: 16px;
+      font-size: 17px;
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
     }
 
@@ -1041,7 +1040,7 @@
       <div class="goal-card">
         <div class="goal-top">
           <span id="ui-goal-text"></span>
-          <span style="color:#0284c7" id="ui-goal-pct">0%</span>
+          <span id="ui-status-summary"></span>
         </div>
 
         <div class="goal-middle-row">
@@ -1050,7 +1049,7 @@
               <div class="progress-fill" id="ui-goal-bar"></div>
             </div>
             <div class="goal-sub">
-              <span id="ui-status-summary"></span>
+              <span style="color:#0284c7; font-weight:800;" id="ui-goal-pct">0%</span>
               <span id="ui-goal-cur" dir="ltr">0.0000 TON</span>
             </div>
           </div>
@@ -1062,23 +1061,10 @@
       <div class="wheel-stage">
         <div class="wheel-pointer-wrap" id="wheel-pointer">
           <svg class="wheel-pointer-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="goldBlade" x1="6" y1="32" x2="58" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fff8cc"/>
-                <stop offset="35%" stop-color="#facc15"/>
-                <stop offset="75%" stop-color="#b45309"/>
-                <stop offset="100%" stop-color="#fff099"/>
-              </linearGradient>
-              <linearGradient id="goldBevel" x1="8" y1="12" x2="56" y2="52" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="50%" stop-color="#eab308"/>
-                <stop offset="100%" stop-color="#6b3e04"/>
-              </linearGradient>
-            </defs>
-            <polygon points="4,32 56,11 47,32 56,53" fill="url(#goldBlade)" stroke="#fff7c2" stroke-width="1.8" stroke-linejoin="miter"/>
-            <polygon points="4,32 47,32 56,53" fill="rgba(66, 35, 0, 0.38)"/>
+            <polygon points="4,32 56,11 47,32 56,53" fill="#facc15" stroke="#fff7c2" stroke-width="1.8" stroke-linejoin="miter"/>
+            <polygon points="4,32 47,32 56,53" fill="rgba(120, 53, 15, 0.45)"/>
             <line x1="8" y1="31" x2="46" y2="31" stroke="#fffbe0" stroke-width="1.4" opacity="0.9"/>
-            <circle cx="51" cy="32" r="6.5" fill="url(#goldBevel)" stroke="#fff7c2" stroke-width="1.5"/>
+            <circle cx="51" cy="32" r="6.5" fill="#eab308" stroke="#fff7c2" stroke-width="1.5"/>
           </svg>
         </div>
 
@@ -1291,7 +1277,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v17";
+    const STORAGE_KEY = "royal_gold_diamond_v18";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1322,27 +1308,26 @@
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
 
-    // آیکون TON از نمای مستقیم (روبه‌رو)
-    const TON_FRONT_SVG = `<svg class="ton-front-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="tf1" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.5"/><path d="M8.5 10.5H23.5C24.7 10.5 25.4 11.8 24.8 12.8L17.1 25.6C16.6 26.4 15.4 26.4 14.9 25.6L7.2 12.8C6.6 11.8 7.3 10.5 8.5 10.5Z" fill="url(#tf1)" stroke="#0369a1" stroke-width="1.2"/><path d="M16 10.5V26" stroke="#38bdf8" stroke-width="1.6"/></svg>`;
+    // آیکون TON از نمای مستقیم (روبه‌رو) بدون <defs> تکراری
+    const TON_FRONT_SVG = `<svg class="ton-front-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.6"/><path d="M8.5 10.5H23.5C24.7 10.5 25.4 11.8 24.8 12.8L17.1 25.6C16.6 26.4 15.4 26.4 14.9 25.6L7.2 12.8C6.6 11.8 7.3 10.5 8.5 10.5Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/><path d="M16 10.5V26" stroke="#0ea5e9" stroke-width="1.8"/></svg>`;
 
-    // ۱) تلاش مجدد (1000837529.jpg با پس‌زمینه شفاف)
-    const RETRY_TRANSPARENT_SVG = `<svg class="slice-retry-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="rtBezel" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8fafc"/><stop offset="48%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient><radialGradient id="rtCore" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#rtBezel)" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="32" cy="32" r="22.5" fill="url(#rtCore)" stroke="#0f172a" stroke-width="1.2"/><path d="M20 27.5A13 13 0 0 1 42.5 21.5L45.5 18.5L47.5 30.5L35.5 28.5L38.5 25.5A8.5 8.5 0 0 0 24.5 29.5Z" fill="#ffffff"/><path d="M22.5 39.5L26.5 37.5A8.5 8.5 0 0 0 30.5 40.2L29.5 44.5A13 13 0 0 1 22.5 39.5ZM32.5 40.6A8.5 8.5 0 0 0 35.8 39.6L38 43.3A13 13 0 0 1 32.5 44.9V40.6ZM38.2 38A8.5 8.5 0 0 0 40.2 35.6L43.8 37.6A13 13 0 0 1 40.3 41.4L38.2 38Z" fill="#f1f5f9"/></svg>`;
+    // تلاش مجدد
+    const RETRY_TRANSPARENT_SVG = `<svg class="slice-retry-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/><circle cx="32" cy="32" r="22.5" fill="#2563eb" stroke="#0f172a" stroke-width="1.4"/><path d="M20 27.5A13 13 0 0 1 42.5 21.5L45.5 18.5L47.5 30.5L35.5 28.5L38.5 25.5A8.5 8.5 0 0 0 24.5 29.5Z" fill="#ffffff"/><path d="M22.5 39.5L26.5 37.5A8.5 8.5 0 0 0 30.5 40.2L29.5 44.5A13 13 0 0 1 22.5 39.5ZM32.5 40.6A8.5 8.5 0 0 0 35.8 39.6L38 43.3A13 13 0 0 1 32.5 44.9V40.6ZM38.2 38A8.5 8.5 0 0 0 40.2 35.6L43.8 37.6A13 13 0 0 1 40.3 41.4L38.2 38Z" fill="#f1f5f9"/></svg>`;
 
-    // ۲) اسپین (1000837527.png با پس‌زمینه شفاف)
-    const SPIN_TRANSPARENT_SVG = `<svg class="slice-spin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="rgba(255,255,255,0.22)" stroke="#1e293b" stroke-width="3"/><path d="M32 34L32 14A20 20 0 0 1 49.3 24Z" fill="#fb923c"/><path d="M32 34L49.3 24A20 20 0 0 1 49.3 44Z" fill="#ef4444"/><path d="M32 34L49.3 44A20 20 0 0 1 32 54Z" fill="#f472b6"/><path d="M32 34L32 54A20 20 0 0 1 14.7 44Z" fill="#8b5cf6"/><path d="M32 34L14.7 44A20 20 0 0 1 14.7 24Z" fill="#38bdf8"/><path d="M32 34L14.7 24A20 20 0 0 1 23.5 15.8Z" fill="#2dd4bf"/><path d="M32 34L23.5 15.8A20 20 0 0 1 32 14Z" fill="#facc15"/><circle cx="32" cy="34" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/><path d="M25 6H39L32 18Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+    // اسپین (درشت‌تر)
+    const SPIN_TRANSPARENT_SVG = `<svg class="slice-spin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="25" fill="#ffffff" stroke="#1e293b" stroke-width="3"/><path d="M32 34L32 13A21 21 0 0 1 50.2 23.5Z" fill="#fb923c"/><path d="M32 34L50.2 23.5A21 21 0 0 1 50.2 44.5Z" fill="#ef4444"/><path d="M32 34L50.2 44.5A21 21 0 0 1 32 55Z" fill="#f472b6"/><path d="M32 34L32 55A21 21 0 0 1 13.8 44.5Z" fill="#8b5cf6"/><path d="M32 34L13.8 44.5A21 21 0 0 1 13.8 23.5Z" fill="#38bdf8"/><path d="M32 34L13.8 23.5A21 21 0 0 1 23 14.8Z" fill="#2dd4bf"/><path d="M32 34L23 14.8A21 21 0 0 1 32 13Z" fill="#facc15"/><circle cx="32" cy="34" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/><path d="M24.5 5H39.5L32 17.5Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 
-    // ۳) بوست (1000837537.jpg با پس‌زمینه شفاف)
-    const BOOST_TRANSPARENT_SVG = `<svg class="slice-boost-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="bstGrad" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fffbeb"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path d="M18 45A18 18 0 0 1 30 14L27 9L41 13L33 24L31.5 18.5A13.5 13.5 0 0 0 22 42Z" fill="url(#bstGrad)" stroke="#fef08a" stroke-width="1.2"/><path d="M46 19A18 18 0 0 1 32 50" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2.5 5.5"/><polygon points="34,19 23,35 31.5,35 29.5,46 41.5,30 33,30" fill="url(#bstGrad)" stroke="#fffbeb" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+    // بوست (درشت‌تر)
+    const BOOST_TRANSPARENT_SVG = `<svg class="slice-boost-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 46A19 19 0 0 1 30 13L27 8L42 12.5L33.5 24.5L32 18.5A14 14 0 0 0 21.5 43Z" fill="#fde047" stroke="#fef9c3" stroke-width="1.4"/><path d="M47 18.5A19 19 0 0 1 32 51" stroke="#fef9c3" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2.5 5.5"/><polygon points="34.5,18 22,35.5 31.5,35.5 29,48 42.5,29.5 33,29.5" fill="#facc15" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
-    // ۴) سکه طلایی درخشان (1000837536.jpg با پس‌زمینه شفاف + حاشیه روشن و سایه تیره برای دید عالی در هر دو تم)
+    // سکه طلایی درخشان بدون <defs> تکراری تا در هر دو تم کاملاً واضح دیده شود
     function makeCoinSvg(clsName) {
-      return `<svg class="${clsName}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="cnOuterBright" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#fde047"/><stop offset="70%" stop-color="#d97706"/><stop offset="100%" stop-color="#fef08a"/></linearGradient><linearGradient id="cnFaceBright" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef9c3"/><stop offset="48%" stop-color="#facc15"/><stop offset="54%" stop-color="#b45309"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#cnOuterBright)" stroke="#ffffff" stroke-width="2"/><circle cx="32" cy="32" r="22.5" fill="url(#cnFaceBright)" stroke="#fffbeb" stroke-width="1.5"/><path d="M13 31C18 22 46 22 51 31C44 27 20 27 13 31Z" fill="rgba(255,255,255,0.78)"/></svg>`;
+      return `<svg class="${clsName}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#facc15" stroke="#ffffff" stroke-width="2.2"/><circle cx="32" cy="32" r="22" fill="#eab308" stroke="#fef9c3" stroke-width="1.6"/><path d="M14 31C19 22 45 22 50 31C43 27 21 27 14 31Z" fill="#fef9c3" opacity="0.88"/><circle cx="32" cy="32" r="14" fill="none" stroke="#b45309" stroke-width="1.4" opacity="0.55"/></svg>`;
     }
 
     const COIN_INLINE_SVG = makeCoinSvg("coin-inline-ico");
     const COIN_SLICE_SVG = makeCoinSvg("slice-coin-ico");
 
-    // آیکون‌های بزرگ و واضح تب‌های نوار پایین
     const NAV_ICONS = {
       tasks: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><rect x="7" y="5" width="22" height="27" rx="4" fill="#fde047" stroke="#b45309" stroke-width="2"/><rect x="12" y="3" width="12" height="5" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/><path d="M11 15L14 18L19 13" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="15.5" x2="25" y2="15.5" stroke="#78350f" stroke-width="2" stroke-linecap="round"/><path d="M11 23L14 26L19 21" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="23.5" x2="25" y2="23.5" stroke="#78350f" stroke-width="2" stroke-linecap="round"/></svg>`,
       share: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><path d="M5 17.5L31 7L24.5 29L17.5 22.5L13.5 26.5L14.5 20.5L5 17.5Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/><path d="M31 7L14.5 20.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
@@ -1351,7 +1336,6 @@
       me: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="6.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><path d="M7 29.5C7.5 24 12 20.5 18 20.5C24 20.5 28.5 24 29 29.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/></svg>`
     };
 
-    // ساخت SVG گیج بوست مدرج (۳۶ درجه/درجه شبیه 1000837538.jpg؛ سبز و در ۱۰ درجه آخر قرمز)
     function renderBoostGauge(now) {
       const box = document.getElementById("ui-boost-gauge");
       if (!box) return;
