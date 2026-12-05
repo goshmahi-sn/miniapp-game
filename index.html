@@ -61,7 +61,7 @@
       background-color: var(--bg-dark);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 108px;
+      padding-bottom: 112px;
       font-size: 16px;
       line-height: 1.5;
       overflow-x: hidden;
@@ -87,7 +87,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)) drop-shadow(0 -1px 1px rgba(255, 255, 255, 0.35));
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 -1px 1px rgba(255, 255, 255, 0.35));
     }
 
     .topbar {
@@ -341,11 +341,27 @@
       margin-bottom: 8px;
     }
 
+    .goal-middle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 6px 0;
+    }
+
+    .goal-left-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .progress-track {
       width: 100%;
       height: 11px;
       border-radius: 999px;
-      background: rgba(128, 128, 128, 0.22);
+      background: rgba(128, 128, 128, 0.24);
       overflow: hidden;
     }
 
@@ -360,9 +376,31 @@
     .goal-sub {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 13px;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 4px;
+    }
+
+    /* گیج بوست مدرج (شبیه تصویر ۶ حالته با تغییر به قرمز در ۱۰ درجه آخر) */
+    .boost-gauge-box {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 4px;
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.15), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .boost-gauge-svg {
+      width: 58px;
+      height: 58px;
+      overflow: visible;
     }
 
     .wheel-stage {
@@ -377,7 +415,6 @@
       border-radius: 50%;
     }
 
-    /* نشانگر فلزی طلایی سه‌بعدی و تیز در سمت راست چرخ (۹۰ درجه از بالا) */
     .wheel-pointer-wrap {
       position: absolute;
       right: -22px;
@@ -473,16 +510,17 @@
       animation: rainbowBlurSpin 1.15s linear infinite;
     }
 
+    /* متن و آیکون در اسلات‌های چرخ شانس کنار هم و بزرگ‌تر */
     .slice-label {
       position: absolute;
       top: 50%;
       left: 50%;
       direction: ltr;
       display: inline-flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 4px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 2px 7px rgba(0, 0, 0, 0.96);
@@ -492,72 +530,84 @@
       transition: opacity 0.35s ease;
     }
 
-    .ton-front-ico {
-      width: 24px;
-      height: 24px;
+    /* آیکون سکه طلایی براق با حاشیه روشن و سایه تیره برای وضوح کامل در هر دو تم */
+    .coin-inline-ico {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      vertical-align: -4px;
       flex-shrink: 0;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 0 2px rgba(255, 248, 190, 0.95)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));
     }
 
     .slice-coin-ico {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
-    }
-
-    .slice-spin-ico {
-      width: 25px;
-      height: 25px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
-    }
-
-    .slice-boost-ico {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
-    }
-
-    .slice-retry-ico {
       width: 30px;
       height: 30px;
       flex-shrink: 0;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+      filter: drop-shadow(0 0 2px rgba(255, 250, 200, 0.95)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.85));
     }
 
+    .ton-front-ico {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+    }
+
+    .slice-spin-ico {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+    }
+
+    .slice-boost-ico {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+    }
+
+    .slice-retry-ico {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
+    }
+
+    /* آیکون‌های بزرگ و واضح برای تب‌های نوار پایین */
     .nav-custom-ico {
-      width: 25px;
-      height: 25px;
-      display: inline-block;
-      vertical-align: middle;
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
     }
 
     .slice-label.ton-max {
       font-size: 15px;
-      background: rgba(2, 132, 199, 0.62);
+      background: rgba(2, 132, 199, 0.68);
       padding: 3px 6px;
       border-radius: 9px;
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 3px 6px rgba(0, 0, 0, 0.45);
     }
 
     .slice-label.gem-max {
-      font-size: 26px;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+      font-size: 27px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
     }
 
     .slice-label.coin-max,
     .slice-label.spin-max,
     .slice-label.boost-max {
       font-size: 16px;
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.65));
     }
 
     .slice-label.retry-max {
       font-size: 16px;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
     }
 
     .wheel.high-speed .slice-label {
@@ -805,14 +855,14 @@
     }
 
     .task-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background: rgba(247, 201, 72, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 25px;
+      font-size: 26px;
       flex-shrink: 0;
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
     }
@@ -876,7 +926,7 @@
     }
 
     .nav-btn {
-      padding: 8px 4px;
+      padding: 7px 4px;
       border-radius: 14px;
       font-size: 13px;
       font-weight: 800;
@@ -890,10 +940,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 27px;
-      line-height: 1.15;
-      margin-bottom: 3px;
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+      min-height: 32px;
+      line-height: 1.1;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
     }
 
     .nav-btn.active {
@@ -993,12 +1043,19 @@
           <span id="ui-goal-text"></span>
           <span style="color:#0284c7" id="ui-goal-pct">0%</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="ui-goal-bar"></div>
-        </div>
-        <div class="goal-sub">
-          <span id="ui-goal-cur" dir="ltr">0.0000 TON</span>
-          <span id="ui-status-summary"></span>
+
+        <div class="goal-middle-row">
+          <div class="goal-left-col">
+            <div class="progress-track">
+              <div class="progress-fill" id="ui-goal-bar"></div>
+            </div>
+            <div class="goal-sub">
+              <span id="ui-status-summary"></span>
+              <span id="ui-goal-cur" dir="ltr">0.0000 TON</span>
+            </div>
+          </div>
+
+          <div class="boost-gauge-box" id="ui-boost-gauge"></div>
         </div>
       </div>
 
@@ -1220,11 +1277,11 @@
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn" id="nav-tasks" onclick="switchTabByName('tasks')"><span class="nav-ico">📋</span><span data-i18n="navTasks">تسک</span></button>
-    <button class="nav-btn" id="nav-share" onclick="switchTabByName('share')"><span class="nav-ico">✈️</span><span data-i18n="navShare">دعوت</span></button>
+    <button class="nav-btn" id="nav-tasks" onclick="switchTabByName('tasks')"><span class="nav-ico" id="nav-tasks-ico"></span><span data-i18n="navTasks">تسک</span></button>
+    <button class="nav-btn" id="nav-share" onclick="switchTabByName('share')"><span class="nav-ico" id="nav-share-ico"></span><span data-i18n="navShare">دعوت</span></button>
     <button class="nav-btn active" id="nav-spin" onclick="switchTabByName('spin')"><span class="nav-ico" id="nav-spin-ico"></span><span data-i18n="navSpin">چرخش</span></button>
-    <button class="nav-btn" id="nav-top" onclick="switchTabByName('top')"><span class="nav-ico">🏆</span><span data-i18n="navTop">رتبه</span></button>
-    <button class="nav-btn" id="nav-me" onclick="switchTabByName('me')"><span class="nav-ico">👤</span><span data-i18n="navMe">من</span></button>
+    <button class="nav-btn" id="nav-top" onclick="switchTabByName('top')"><span class="nav-ico" id="nav-top-ico"></span><span data-i18n="navTop">رتبه</span></button>
+    <button class="nav-btn" id="nav-me" onclick="switchTabByName('me')"><span class="nav-ico" id="nav-me-ico"></span><span data-i18n="navMe">من</span></button>
   </nav>
 
   <script>
@@ -1234,7 +1291,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v16";
+    const STORAGE_KEY = "royal_gold_diamond_v17";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1243,6 +1300,7 @@
     const SPIN_MULTIPLIERS = [1, 2, 5, 10, 50, 100];
     const VIP_DURATION_MS = 12 * 60 * 60 * 1000;
     const VIP_GEM_COST = 20;
+    const BOOST_DURATION_SEC = 30;
 
     const WELCOME_COINS = 25;
     const WELCOME_SPINS = 1;
@@ -1264,20 +1322,68 @@
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
 
-    // آیکون TON از نمای مستقیم (روبه‌رو) با پس‌زمینه شفاف
+    // آیکون TON از نمای مستقیم (روبه‌رو)
     const TON_FRONT_SVG = `<svg class="ton-front-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="tf1" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.5"/><path d="M8.5 10.5H23.5C24.7 10.5 25.4 11.8 24.8 12.8L17.1 25.6C16.6 26.4 15.4 26.4 14.9 25.6L7.2 12.8C6.6 11.8 7.3 10.5 8.5 10.5Z" fill="url(#tf1)" stroke="#0369a1" stroke-width="1.2"/><path d="M16 10.5V26" stroke="#38bdf8" stroke-width="1.6"/></svg>`;
 
-    // ۱) آیکون تلاش مجدد (بر اساس 1000837529.jpg با پس‌زمینه شفاف و حاشیه فلزی سه‌بعدی)
+    // ۱) تلاش مجدد (1000837529.jpg با پس‌زمینه شفاف)
     const RETRY_TRANSPARENT_SVG = `<svg class="slice-retry-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="rtBezel" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8fafc"/><stop offset="48%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient><radialGradient id="rtCore" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#rtBezel)" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="32" cy="32" r="22.5" fill="url(#rtCore)" stroke="#0f172a" stroke-width="1.2"/><path d="M20 27.5A13 13 0 0 1 42.5 21.5L45.5 18.5L47.5 30.5L35.5 28.5L38.5 25.5A8.5 8.5 0 0 0 24.5 29.5Z" fill="#ffffff"/><path d="M22.5 39.5L26.5 37.5A8.5 8.5 0 0 0 30.5 40.2L29.5 44.5A13 13 0 0 1 22.5 39.5ZM32.5 40.6A8.5 8.5 0 0 0 35.8 39.6L38 43.3A13 13 0 0 1 32.5 44.9V40.6ZM38.2 38A8.5 8.5 0 0 0 40.2 35.6L43.8 37.6A13 13 0 0 1 40.3 41.4L38.2 38Z" fill="#f1f5f9"/></svg>`;
 
-    // ۲) آیکون اسپین (بر اساس 1000837527.png با پس‌زمینه شفاف و بخش‌های رنگی چرخ)
-    const SPIN_TRANSPARENT_SVG = `<svg class="slice-spin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="rgba(255,255,255,0.18)" stroke="#1e293b" stroke-width="3"/><path d="M32 34L32 14A20 20 0 0 1 49.3 24Z" fill="#fb923c"/><path d="M32 34L49.3 24A20 20 0 0 1 49.3 44Z" fill="#ef4444"/><path d="M32 34L49.3 44A20 20 0 0 1 32 54Z" fill="#f472b6"/><path d="M32 34L32 54A20 20 0 0 1 14.7 44Z" fill="#8b5cf6"/><path d="M32 34L14.7 44A20 20 0 0 1 14.7 24Z" fill="#38bdf8"/><path d="M32 34L14.7 24A20 20 0 0 1 23.5 15.8Z" fill="#2dd4bf"/><path d="M32 34L23.5 15.8A20 20 0 0 1 32 14Z" fill="#facc15"/><circle cx="32" cy="34" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/><path d="M25 6H39L32 18Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+    // ۲) اسپین (1000837527.png با پس‌زمینه شفاف)
+    const SPIN_TRANSPARENT_SVG = `<svg class="slice-spin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="rgba(255,255,255,0.22)" stroke="#1e293b" stroke-width="3"/><path d="M32 34L32 14A20 20 0 0 1 49.3 24Z" fill="#fb923c"/><path d="M32 34L49.3 24A20 20 0 0 1 49.3 44Z" fill="#ef4444"/><path d="M32 34L49.3 44A20 20 0 0 1 32 54Z" fill="#f472b6"/><path d="M32 34L32 54A20 20 0 0 1 14.7 44Z" fill="#8b5cf6"/><path d="M32 34L14.7 44A20 20 0 0 1 14.7 24Z" fill="#38bdf8"/><path d="M32 34L14.7 24A20 20 0 0 1 23.5 15.8Z" fill="#2dd4bf"/><path d="M32 34L23.5 15.8A20 20 0 0 1 32 14Z" fill="#facc15"/><circle cx="32" cy="34" r="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/><path d="M25 6H39L32 18Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 
-    // ۳) آیکون بوست (بر اساس 1000837537.jpg با پس‌زمینه شفاف و جلوه درخشان رعدوبرق و دایره)
+    // ۳) بوست (1000837537.jpg با پس‌زمینه شفاف)
     const BOOST_TRANSPARENT_SVG = `<svg class="slice-boost-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="bstGrad" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fffbeb"/><stop offset="45%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><path d="M18 45A18 18 0 0 1 30 14L27 9L41 13L33 24L31.5 18.5A13.5 13.5 0 0 0 22 42Z" fill="url(#bstGrad)" stroke="#fef08a" stroke-width="1.2"/><path d="M46 19A18 18 0 0 1 32 50" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="2.5 5.5"/><polygon points="34,19 23,35 31.5,35 29.5,46 41.5,30 33,30" fill="url(#bstGrad)" stroke="#fffbeb" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 
-    // ۴) آیکون سکه طلایی (بر اساس 1000837536.jpg با پس‌زمینه شفاف و انعکاس براق طلایی)
-    const COIN_TRANSPARENT_SVG = `<svg class="slice-coin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="cnOuter" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fffbeb"/><stop offset="32%" stop-color="#facc15"/><stop offset="68%" stop-color="#92400e"/><stop offset="100%" stop-color="#fde047"/></linearGradient><linearGradient id="cnFace" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef9c3"/><stop offset="46%" stop-color="#eab308"/><stop offset="52%" stop-color="#78350f"/><stop offset="100%" stop-color="#ca8a04"/></linearGradient></defs><circle cx="32" cy="32" r="27.5" fill="url(#cnOuter)" stroke="#fef08a" stroke-width="1.4"/><circle cx="32" cy="32" r="22.5" fill="url(#cnFace)" stroke="#fef9c3" stroke-width="1.2"/><path d="M13 31C18 22 46 22 51 31C44 27 20 27 13 31Z" fill="rgba(255,255,255,0.65)"/></svg>`;
+    // ۴) سکه طلایی درخشان (1000837536.jpg با پس‌زمینه شفاف + حاشیه روشن و سایه تیره برای دید عالی در هر دو تم)
+    function makeCoinSvg(clsName) {
+      return `<svg class="${clsName}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="cnOuterBright" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="30%" stop-color="#fde047"/><stop offset="70%" stop-color="#d97706"/><stop offset="100%" stop-color="#fef08a"/></linearGradient><linearGradient id="cnFaceBright" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef9c3"/><stop offset="48%" stop-color="#facc15"/><stop offset="54%" stop-color="#b45309"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#cnOuterBright)" stroke="#ffffff" stroke-width="2"/><circle cx="32" cy="32" r="22.5" fill="url(#cnFaceBright)" stroke="#fffbeb" stroke-width="1.5"/><path d="M13 31C18 22 46 22 51 31C44 27 20 27 13 31Z" fill="rgba(255,255,255,0.78)"/></svg>`;
+    }
+
+    const COIN_INLINE_SVG = makeCoinSvg("coin-inline-ico");
+    const COIN_SLICE_SVG = makeCoinSvg("slice-coin-ico");
+
+    // آیکون‌های بزرگ و واضح تب‌های نوار پایین
+    const NAV_ICONS = {
+      tasks: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><rect x="7" y="5" width="22" height="27" rx="4" fill="#fde047" stroke="#b45309" stroke-width="2"/><rect x="12" y="3" width="12" height="5" rx="2" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/><path d="M11 15L14 18L19 13" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="15.5" x2="25" y2="15.5" stroke="#78350f" stroke-width="2" stroke-linecap="round"/><path d="M11 23L14 26L19 21" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="23.5" x2="25" y2="23.5" stroke="#78350f" stroke-width="2" stroke-linecap="round"/></svg>`,
+      share: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><path d="M5 17.5L31 7L24.5 29L17.5 22.5L13.5 26.5L14.5 20.5L5 17.5Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/><path d="M31 7L14.5 20.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      spin: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="19" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/><path d="M18 19L18 8A11 11 0 0 1 27.5 13.5Z" fill="#fb923c"/><path d="M18 19L27.5 13.5A11 11 0 0 1 27.5 24.5Z" fill="#ef4444"/><path d="M18 19L27.5 24.5A11 11 0 0 1 18 30Z" fill="#f472b6"/><path d="M18 19L18 30A11 11 0 0 1 8.5 24.5Z" fill="#8b5cf6"/><path d="M18 19L8.5 24.5A11 11 0 0 1 8.5 13.5Z" fill="#38bdf8"/><path d="M18 19L8.5 13.5A11 11 0 0 1 18 8Z" fill="#facc15"/><circle cx="18" cy="19" r="3.8" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><path d="M14.5 3.5H21.5L18 9.5Z" fill="#facc15" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+      top: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><path d="M10 7H26V15C26 19.4 22.4 23 18 23C13.6 23 10 19.4 10 15V7Z" fill="#facc15" stroke="#92400e" stroke-width="2"/><path d="M10 10H6.5C6.5 14 8.5 16.5 10.5 17M26 10H29.5C29.5 14 27.5 16.5 25.5 17" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><path d="M15 23H21L22.5 29H13.5L15 23Z" fill="#eab308" stroke="#92400e" stroke-width="1.8"/><rect x="11" y="29" width="14" height="3.5" rx="1.5" fill="#fde047" stroke="#92400e" stroke-width="1.5"/></svg>`,
+      me: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="6.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><path d="M7 29.5C7.5 24 12 20.5 18 20.5C24 20.5 28.5 24 29 29.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/></svg>`
+    };
+
+    // ساخت SVG گیج بوست مدرج (۳۶ درجه/درجه شبیه 1000837538.jpg؛ سبز و در ۱۰ درجه آخر قرمز)
+    function renderBoostGauge(now) {
+      const box = document.getElementById("ui-boost-gauge");
+      if (!box) return;
+
+      const totalTicks = 36;
+      const remMs = Math.max(0, state.boostUntil - now);
+      const isActive = remMs > 0;
+      const ratio = isActive ? Math.min(1, remMs / (BOOST_DURATION_SEC * 1000)) : 0;
+      const litCount = isActive ? Math.max(1, Math.ceil(ratio * totalTicks)) : 0;
+      const isDangerZone = isActive && litCount <= 10;
+
+      const activeColor = isDangerZone ? "#ef4444" : "#22c55e";
+      const inactiveColor = document.body.classList.contains("light-theme")
+        ? "rgba(15, 76, 84, 0.22)"
+        : "rgba(255, 255, 255, 0.2)";
+
+      let ticksSvg = "";
+      for (let i = 0; i < totalTicks; i++) {
+        const angle = i * (360 / totalTicks);
+        const isLit = i < litCount;
+        const strokeCol = isLit ? activeColor : inactiveColor;
+        const opacity = isLit ? "1" : "0.75";
+        ticksSvg += `<line x1="32" y1="3" x2="32" y2="9.5" stroke="${strokeCol}" stroke-width="2.6" stroke-linecap="round" opacity="${opacity}" transform="rotate(${angle} 32 32)"/>`;
+      }
+
+      box.innerHTML = `
+        <svg class="boost-gauge-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          ${ticksSvg}
+          <polygon points="35,17 21,35 31.5,35 29,47 43,29 32.5,29" fill="${isActive ? activeColor : inactiveColor}"/>
+        </svg>
+      `;
+    }
 
     const I18N = {
       fa: {
@@ -1295,18 +1401,18 @@
         dailyInviteDone: "امروز استفاده شده است؛ فردا دوباره فعال می‌شود.",
         adsGroup: "تماشای تبلیغ و برداشت سکه (تایمر ۱۵ ثانیه‌ای جداگانه)",
         adGramTitle: "تبلیغ AdsGram", altAdTitle: "تبلیغ مکمل",
-        rew3Coins: `+3 ${COIN_TRANSPARENT_SVG}`, rew2Coins: `+2 ${COIN_TRANSPARENT_SVG}`,
+        rew3Coins: `+3 ${COIN_INLINE_SVG}`, rew2Coins: `+2 ${COIN_INLINE_SVG}`,
         watchAdBtn: "مشاهده تبلیغ", claimCoinBtn: "برداشت سکه",
         milestonesGroup: "۱۰ مرحله پاداش امروز (شروع از ۵ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)",
         adMilestoneName: "تماشای تبلیغ امروز",
         spinMilestone200Name: "۲۰۰ چرخش چرخ شانس",
         claimBtn: "دریافت",
         shareTitle: "دعوت دوستان و اشتراک‌گذاری", refsTotal: "دوستان ثبت‌شده",
-        refReward: "پاداش", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} و +15 ${COIN_TRANSPARENT_SVG}`, registerInvite: "ثبت دعوت", copyLink: "کپی لینک",
+        refReward: "پاداش", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} و +15 ${COIN_INLINE_SVG}`, registerInvite: "ثبت دعوت", copyLink: "کپی لینک",
         myReferralsTitle: "👥 زیرمجموعه‌های شما",
         myReferralsSub: "با فعالیت هر زیرمجموعه، ۱۰٪ پاداش سکه به حساب شما واریز می‌شود.",
         refCommissionRateLbl: "درصد سود از زیرمجموعه‌ها",
-        refCommRateVal: `10% ${COIN_TRANSPARENT_SVG}`,
+        refCommRateVal: `10% ${COIN_INLINE_SVG}`,
         refEarnedCoinsLbl: "سکه کسب‌شده از زیرمجموعه‌ها",
         noReferrals: "هنوز زیرمجموعه‌ای ثبت نشده است.",
         topTitle: "آمار فصل یک‌ماهه (۳۰ روز)", tabTicket: "تیکت", tabInvite: "دعوت", tabSpin: "اسپین",
@@ -1321,7 +1427,7 @@
         noPayouts: "هنوز درخواستی ثبت نشده است.",
         connectWallet: "اتصال ولت", walletConnected: "ولت متصل",
         slices: [
-          { html: `${COIN_TRANSPARENT_SVG}<span>+5</span>`, cls: "coin-max" },
+          { html: `${COIN_SLICE_SVG}<span>+5</span>`, cls: "coin-max" },
           { html: `${TON_FRONT_SVG}<span>0.0001</span>`, cls: "ton-max" },
           { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" },
           { html: `${TON_FRONT_SVG}<span>0.00015</span>`, cls: "ton-max" },
@@ -1329,7 +1435,7 @@
           { html: `${TON_FRONT_SVG}<span>0.0002</span>`, cls: "ton-max" },
           { html: `+💎`, cls: "gem-max" },
           { html: `${BOOST_TRANSPARENT_SVG}<span>2x</span>`, cls: "boost-max" },
-          { html: `${COIN_TRANSPARENT_SVG}<span>+3</span>`, cls: "coin-max" },
+          { html: `${COIN_SLICE_SVG}<span>+3</span>`, cls: "coin-max" },
           { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" }
         ]
       },
@@ -1348,18 +1454,18 @@
         dailyInviteDone: "تم الاستخدام اليوم؛ يعود غداً.",
         adsGroup: "مشاهدة الإعلان واستلام العملات (مؤقت ١٥ ثانية مستقل)",
         adGramTitle: "إعلان AdsGram", altAdTitle: "إعلان بديل",
-        rew3Coins: `+3 ${COIN_TRANSPARENT_SVG}`, rew2Coins: `+2 ${COIN_TRANSPARENT_SVG}`,
+        rew3Coins: `+3 ${COIN_INLINE_SVG}`, rew2Coins: `+2 ${COIN_INLINE_SVG}`,
         watchAdBtn: "مشاهدة الإعلان", claimCoinBtn: "استلام العملات",
         milestonesGroup: "١٠ مراحل مكافآت اليوم (تبدأ من ٥ إعلانات · المرحلة ١٠ لـ ٢٠٠ لفة)",
         adMilestoneName: "مشاهدة إعلانات اليوم",
         spinMilestone200Name: "٢٠٠ لفة في عجلة الحظ",
         claimBtn: "استلام",
         shareTitle: "دعوة الأصدقاء والمشاركة", refsTotal: "الأصدقاء المسجلون",
-        refReward: "المكافأة", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} و +15 ${COIN_TRANSPARENT_SVG}`, registerInvite: "تسجيل دعوة", copyLink: "نسخ الرابط",
+        refReward: "المكافأة", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} و +15 ${COIN_INLINE_SVG}`, registerInvite: "تسجيل دعوة", copyLink: "نسخ الرابط",
         myReferralsTitle: "👥 إحالاتك",
         myReferralsSub: "تحصل على ١٠٪ من مكافآت العملات الناتجة عن نشاط إحالاتك.",
         refCommissionRateLbl: "نسبة العمولة من الإحالات",
-        refCommRateVal: `10% ${COIN_TRANSPARENT_SVG}`,
+        refCommRateVal: `10% ${COIN_INLINE_SVG}`,
         refEarnedCoinsLbl: "العملات المكتسبة من الإحالات",
         noReferrals: "لا توجد إحالات مسجلة حتى الآن.",
         topTitle: "إحصائيات الموسم الشهري (٣٠ يوماً)", tabTicket: "تذاكر", tabInvite: "دعوات", tabSpin: "دوران",
@@ -1374,7 +1480,7 @@
         noPayouts: "لا توجد طلبات سحب حتى الآن.",
         connectWallet: "ربط المحفظة", walletConnected: "محفظة متصلة",
         slices: [
-          { html: `${COIN_TRANSPARENT_SVG}<span>+5</span>`, cls: "coin-max" },
+          { html: `${COIN_SLICE_SVG}<span>+5</span>`, cls: "coin-max" },
           { html: `${TON_FRONT_SVG}<span>0.0001</span>`, cls: "ton-max" },
           { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" },
           { html: `${TON_FRONT_SVG}<span>0.00015</span>`, cls: "ton-max" },
@@ -1382,7 +1488,7 @@
           { html: `${TON_FRONT_SVG}<span>0.0002</span>`, cls: "ton-max" },
           { html: `+💎`, cls: "gem-max" },
           { html: `${BOOST_TRANSPARENT_SVG}<span>2x</span>`, cls: "boost-max" },
-          { html: `${COIN_TRANSPARENT_SVG}<span>+3</span>`, cls: "coin-max" },
+          { html: `${COIN_SLICE_SVG}<span>+3</span>`, cls: "coin-max" },
           { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" }
         ]
       },
@@ -1401,18 +1507,18 @@
         dailyInviteDone: "Used today; resets tomorrow.",
         adsGroup: "Watch Ad & Claim Coins (Separate 15s Cooldowns)",
         adGramTitle: "AdsGram Ad", altAdTitle: "Alternate Ad",
-        rew3Coins: `+3 ${COIN_TRANSPARENT_SVG}`, rew2Coins: `+2 ${COIN_TRANSPARENT_SVG}`,
+        rew3Coins: `+3 ${COIN_INLINE_SVG}`, rew2Coins: `+2 ${COIN_INLINE_SVG}`,
         watchAdBtn: "Watch Ad", claimCoinBtn: "Claim Coins",
         milestonesGroup: "Today's 10 Reward Stages (Starts at 5 Ads · Stage 10: 200 Spins)",
         adMilestoneName: "Ads Watched Today",
         spinMilestone200Name: "200 Wheel Spins Today",
         claimBtn: "Claim",
         shareTitle: "Invite Friends & Share", refsTotal: "Registered Friends",
-        refReward: "Reward", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} & +15 ${COIN_TRANSPARENT_SVG}`, registerInvite: "Log Invite", copyLink: "Copy Link",
+        refReward: "Reward", refRewardVal: `+1 ${SPIN_TRANSPARENT_SVG} & +15 ${COIN_INLINE_SVG}`, registerInvite: "Log Invite", copyLink: "Copy Link",
         myReferralsTitle: "👥 Your Referrals",
         myReferralsSub: "Earn 10% coin commission from your referrals' activity.",
         refCommissionRateLbl: "Referral Commission Rate",
-        refCommRateVal: `10% ${COIN_TRANSPARENT_SVG}`,
+        refCommRateVal: `10% ${COIN_INLINE_SVG}`,
         refEarnedCoinsLbl: "Coins Earned from Referrals",
         noReferrals: "No referrals recorded yet.",
         topTitle: "Monthly Season Stats (30 Days)", tabTicket: "Tickets", tabInvite: "Invites", tabSpin: "Spins",
@@ -1427,7 +1533,7 @@
         noPayouts: "No payout requests yet.",
         connectWallet: "Wallet", walletConnected: "Connected",
         slices: [
-          { html: `${COIN_TRANSPARENT_SVG}<span>+5</span>`, cls: "coin-max" },
+          { html: `${COIN_SLICE_SVG}<span>+5</span>`, cls: "coin-max" },
           { html: `${TON_FRONT_SVG}<span>0.0001</span>`, cls: "ton-max" },
           { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" },
           { html: `${TON_FRONT_SVG}<span>0.00015</span>`, cls: "ton-max" },
@@ -1435,13 +1541,12 @@
           { html: `${TON_FRONT_SVG}<span>0.0002</span>`, cls: "ton-max" },
           { html: `+💎`, cls: "gem-max" },
           { html: `${BOOST_TRANSPARENT_SVG}<span>2x</span>`, cls: "boost-max" },
-          { html: `${COIN_TRANSPARENT_SVG}<span>+3</span>`, cls: "coin-max" },
+          { html: `${COIN_SLICE_SVG}<span>+3</span>`, cls: "coin-max" },
           { html: `${SPIN_TRANSPARENT_SVG}<span>+1</span>`, cls: "spin-max" }
         ]
       }
     };
 
-    // هر بخش ۳۶ درجه است و مرکز دقیق آن در 36*i + 18 قرار دارد
     const WHEEL_SLICES = [
       { deg: 18, type: "coins", amount: 5, weight: 22 },
       { deg: 54, type: "ton", amount: 0.0001, weight: 14 },
@@ -1450,7 +1555,7 @@
       { deg: 162, type: "retry", amount: 0, weight: 18 },
       { deg: 198, type: "ton", amount: 0.0002, weight: 1.5 },
       { deg: 234, type: "gems", amount: 1, weight: 3.5 },
-      { deg: 270, type: "boost", amount: 30, weight: 8 },
+      { deg: 270, type: "boost", amount: BOOST_DURATION_SEC, weight: 8 },
       { deg: 306, type: "coins", amount: 3, weight: 12 },
       { deg: 342, type: "spins", amount: 1, weight: 6 }
     ];
@@ -1530,7 +1635,7 @@
       const layer = document.getElementById("wheel-slices-layer");
       if (!layer) return;
       const dict = I18N[state.lang] || I18N.fa;
-      const radius = 122;
+      const radius = 120;
 
       layer.innerHTML = WHEEL_SLICES.map((slice, idx) => {
         const rad = ((slice.deg - 90) * Math.PI) / 180;
@@ -1585,6 +1690,7 @@
       state.theme = state.theme === "light" ? "dark" : "light";
       applyTheme();
       saveState();
+      render();
     }
 
     function grantWelcomeGiftIfNeeded() {
@@ -2226,9 +2332,12 @@
 
       applyTheme();
       buildWheelLabels();
+      renderBoostGauge(now);
 
-      const navSpinIco = document.getElementById("nav-spin-ico");
-      if (navSpinIco) navSpinIco.innerHTML = SPIN_TRANSPARENT_SVG;
+      Object.keys(NAV_ICONS).forEach(k => {
+        const el = document.getElementById(`nav-${k}-ico`);
+        if (el) el.innerHTML = NAV_ICONS[k];
+      });
 
       const rew3El = document.getElementById("ui-rew-3coins");
       if (rew3El) rew3El.innerHTML = dict.rew3Coins;
@@ -2352,7 +2461,7 @@
           <div class="task-icon">${m.kind === "ads" ? "🎬" : SPIN_TRANSPARENT_SVG}</div>
           <div class="task-info">
             <div class="task-name">${titleText}</div>
-            <div class="task-meta"><span class="reward-txt">+${m.reward} ${COIN_TRANSPARENT_SVG}</span> · ${prog}/${m.target}</div>
+            <div class="task-meta"><span class="reward-txt">+${m.reward} ${COIN_INLINE_SVG}</span> · ${prog}/${m.target}</div>
           </div>
           <button class="${ready ? "claim-ready" : ""}" ${claimed || !ready ? "disabled" : ""} onclick="claimDailyMilestone('${m.id}')">
             ${claimed ? "✓" : ready ? dict.claimBtn : `${prog}/${m.target}`}
@@ -2366,7 +2475,7 @@
       const refListEl = document.getElementById("ui-referrals-list");
       if (state.referrals && state.referrals.length) {
         refListEl.innerHTML = state.referrals
-          .map(r => `<div class="ref-box-item"><span>👤 ${r.name}</span><b style="color:var(--gold-bright)">+${r.commission} ${COIN_TRANSPARENT_SVG}</b></div>`)
+          .map(r => `<div class="ref-box-item"><span>👤 ${r.name}</span><b style="color:var(--gold-bright)">+${r.commission} ${COIN_INLINE_SVG}</b></div>`)
           .join("");
       } else {
         refListEl.textContent = dict.noReferrals;
