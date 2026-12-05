@@ -354,8 +354,8 @@
 
     .wheel-stage {
       position: relative;
-      width: min(96vw, 412px);
-      height: min(96vw, 412px);
+      width: min(94vw, 412px);
+      height: min(94vw, 412px);
       margin: 14px auto 18px;
       display: flex;
       align-items: center;
@@ -364,32 +364,33 @@
       border-radius: 50%;
     }
 
+    /* نشانگر چرخ شانس در سمت راست چرخ */
     .wheel-pointer {
       position: absolute;
-      top: -15px;
-      left: 50%;
+      right: -16px;
+      top: 50%;
       transform-origin: 50% 10px;
-      transform: translateX(-50%) rotate(0deg);
+      transform: translateY(-50%) rotate(90deg);
       z-index: 12;
       width: 0;
       height: 0;
-      border-left: 19px solid transparent;
-      border-right: 19px solid transparent;
-      border-top: 38px solid #fff0a8;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-top: 40px solid #fff0a8;
       filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.65));
-      transition: transform 0.09s cubic-bezier(0.22, 1.4, 0.36, 1);
+      transition: transform 0.08s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
     .wheel-pointer::after {
       content: "";
       position: absolute;
-      top: -35px;
-      left: -11px;
+      top: -37px;
+      left: -12px;
       width: 0;
       height: 0;
-      border-left: 11px solid transparent;
-      border-right: 11px solid transparent;
-      border-top: 24px solid #b45309;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 25px solid #b45309;
     }
 
     .wheel-ring {
@@ -410,7 +411,6 @@
         inset 0 -4px 10px rgba(68, 41, 0, 0.75);
     }
 
-    /* ۱۰ اسلایس ۳۶ درجه‌ای؛ بخش‌های TON (ایندکس ۱، ۳، ۵) آبی روشن و متمایز */
     .wheel {
       width: 100%;
       height: 100%;
@@ -475,49 +475,44 @@
       top: 50%;
       left: 50%;
       transform-origin: 0 0;
-      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
       font-weight: 900;
       color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 2px 7px rgba(0, 0, 0, 0.96);
       white-space: nowrap;
       pointer-events: none;
       z-index: 3;
       transition: opacity 0.35s ease;
     }
 
-    .slice-label.ton-big {
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffffff;
-      background: rgba(2, 132, 199, 0.52);
+    .ton-svg-ico {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+    }
+
+    .slice-label.ton-max {
+      font-size: 16px;
+      background: rgba(2, 132, 199, 0.56);
       padding: 2px 6px;
       border-radius: 8px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
     }
 
-    .slice-label.gem-big {
-      font-size: 18px;
-      font-weight: 900;
+    .slice-label.gem-max {
+      font-size: 22px;
     }
 
-    .slice-label.coin-big {
-      font-size: 16px;
-      font-weight: 900;
+    .slice-label.coin-max,
+    .slice-label.spin-max,
+    .slice-label.boost-max {
+      font-size: 19px;
     }
 
-    .slice-label.spin-big {
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .slice-label.retry-big {
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .slice-label.boost-big {
-      font-size: 16px;
-      font-weight: 900;
+    .slice-label.retry-max {
+      font-size: 24px;
     }
 
     .wheel.high-speed .slice-label {
@@ -526,8 +521,8 @@
 
     .wheel-center-btn {
       position: absolute;
-      width: 102px;
-      height: 102px;
+      width: 98px;
+      height: 98px;
       border-radius: 50%;
       padding: 0;
       background:
@@ -964,16 +959,16 @@
         <div class="wheel-ring">
           <div class="wheel spinning-settled" id="wheel">
             <div class="wheel-speed-rainbow" id="wheel-speed-rainbow"></div>
-            <span class="slice-label coin-big" data-slice="0" style="transform: rotate(-72deg) translate(76px, -11px);"></span>
-            <span class="slice-label ton-big" data-slice="1" style="transform: rotate(-36deg) translate(68px, -12px);"></span>
-            <span class="slice-label spin-big" data-slice="2" style="transform: rotate(0deg) translate(76px, -11px);"></span>
-            <span class="slice-label ton-big" data-slice="3" style="transform: rotate(36deg) translate(68px, -12px);"></span>
-            <span class="slice-label retry-big" data-slice="4" style="transform: rotate(72deg) translate(78px, -13px);"></span>
-            <span class="slice-label ton-big" data-slice="5" style="transform: rotate(108deg) translate(68px, -12px);"></span>
-            <span class="slice-label gem-big" data-slice="6" style="transform: rotate(144deg) translate(76px, -14px);"></span>
-            <span class="slice-label boost-big" data-slice="7" style="transform: rotate(180deg) translate(74px, -11px);"></span>
-            <span class="slice-label coin-big" data-slice="8" style="transform: rotate(216deg) translate(76px, -11px);"></span>
-            <span class="slice-label spin-big" data-slice="9" style="transform: rotate(252deg) translate(76px, -11px);"></span>
+            <span class="slice-label coin-max" data-slice="0" style="transform: rotate(-72deg) translate(62px, -14px);"></span>
+            <span class="slice-label ton-max" data-slice="1" style="transform: rotate(-36deg) translate(56px, -13px);"></span>
+            <span class="slice-label spin-max" data-slice="2" style="transform: rotate(0deg) translate(62px, -14px);"></span>
+            <span class="slice-label ton-max" data-slice="3" style="transform: rotate(36deg) translate(56px, -13px);"></span>
+            <span class="slice-label retry-max" data-slice="4" style="transform: rotate(72deg) translate(68px, -16px);"></span>
+            <span class="slice-label ton-max" data-slice="5" style="transform: rotate(108deg) translate(56px, -13px);"></span>
+            <span class="slice-label gem-max" data-slice="6" style="transform: rotate(144deg) translate(65px, -16px);"></span>
+            <span class="slice-label boost-max" data-slice="7" style="transform: rotate(180deg) translate(60px, -14px);"></span>
+            <span class="slice-label coin-max" data-slice="8" style="transform: rotate(216deg) translate(62px, -14px);"></span>
+            <span class="slice-label spin-max" data-slice="9" style="transform: rotate(252deg) translate(62px, -14px);"></span>
           </div>
         </div>
         <button class="wheel-center-btn" id="btn-center-spin" onclick="spinWheel()">
@@ -1182,7 +1177,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v12";
+    const STORAGE_KEY = "royal_gold_diamond_v13";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1211,6 +1206,8 @@
     const COINS_PER_5_GEMS = 150;
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
+
+    const TON_ICON_SVG = `<svg class="ton-svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3.5 7.2L12 12.4L20.5 7.2L12 2Z" fill="#ffffff"/><path d="M3.5 7.2V16.8L12 22V12.4L3.5 7.2Z" fill="#e0f2fe"/><path d="M20.5 7.2V16.8L12 22V12.4L20.5 7.2Z" fill="#bae6fd"/></svg>`;
 
     const I18N = {
       fa: {
@@ -1252,7 +1249,18 @@
         withdrawTitle: "برداشت TON", withdrawFeeLbl: "کارمزد شبکه:", withdrawBtn: "برداشت", payoutsTitle: "تاریخچه برداشت‌ها",
         noPayouts: "هنوز درخواستی ثبت نشده است.",
         connectWallet: "اتصال ولت", walletConnected: "ولت متصل",
-        slices: ["+۵ 🪙", "💎 0.0001", "+۱ 🎡", "💎 0.00015", "🔄", "💎 0.0002", "+💎", "⚡ ۲x", "+۳ 🪙", "+۱ 🎡"]
+        slices: [
+          "+۵ 🪙",
+          `${TON_ICON_SVG}0.0001`,
+          "+۱ 🎡",
+          `${TON_ICON_SVG}0.00015`,
+          "🔄",
+          `${TON_ICON_SVG}0.0002`,
+          "+💎",
+          "⚡۲x",
+          "+۳ 🪙",
+          "+۱ 🎡"
+        ]
       },
       ar: {
         dir: "rtl",
@@ -1293,7 +1301,18 @@
         withdrawTitle: "سحب TON", withdrawFeeLbl: "رسوم الشبكة:", withdrawBtn: "سحب", payoutsTitle: "سجل السحوبات",
         noPayouts: "لا توجد طلبات سحب حتى الآن.",
         connectWallet: "ربط المحفظة", walletConnected: "محفظة متصلة",
-        slices: ["+٥ 🪙", "💎 0.0001", "+١ 🎡", "💎 0.00015", "🔄", "💎 0.0002", "+💎", "⚡ ٢x", "+٣ 🪙", "+١ 🎡"]
+        slices: [
+          "+٥ 🪙",
+          `${TON_ICON_SVG}0.0001`,
+          "+١ 🎡",
+          `${TON_ICON_SVG}0.00015`,
+          "🔄",
+          `${TON_ICON_SVG}0.0002`,
+          "+💎",
+          "⚡٢x",
+          "+٣ 🪙",
+          "+١ 🎡"
+        ]
       },
       en: {
         dir: "ltr",
@@ -1334,11 +1353,21 @@
         withdrawTitle: "Withdraw TON", withdrawFeeLbl: "Network Fee:", withdrawBtn: "Withdraw", payoutsTitle: "Payout History",
         noPayouts: "No payout requests yet.",
         connectWallet: "Wallet", walletConnected: "Connected",
-        slices: ["+5 🪙", "💎 0.0001", "+1 🎡", "💎 0.00015", "🔄", "💎 0.0002", "+💎", "⚡ 2x", "+3 🪙", "+1 🎡"]
+        slices: [
+          "+5 🪙",
+          `${TON_ICON_SVG}0.0001`,
+          "+1 🎡",
+          `${TON_ICON_SVG}0.00015`,
+          "🔄",
+          `${TON_ICON_SVG}0.0002`,
+          "+💎",
+          "⚡2x",
+          "+3 🪙",
+          "+1 🎡"
+        ]
       }
     };
 
-    // سه بخش TON با مقادیر متفاوت و احتمال متناسب برای سودآوری پایدار اپ
     const WHEEL_SLICES = [
       { deg: 18, type: "coins", amount: 5, weight: 22 },
       { deg: 54, type: "ton", amount: 0.0001, weight: 14 },
@@ -1352,7 +1381,6 @@
       { deg: 342, type: "spins", amount: 1, weight: 6 }
     ];
 
-    // ۱۰ مرحله از ۵ تماشای تبلیغ شروع می‌شود
     const DAILY_MILESTONES = [
       { id: "m1", kind: "ads", target: 5, reward: 5 },
       { id: "m2", kind: "ads", target: 7, reward: 7 },
@@ -1682,22 +1710,22 @@
 
         if (currentSector !== lastSector) {
           lastSector = currentSector;
-          const kick = progress > 0.8 ? -14 : -22;
-          pointer.style.transform = `translateX(-50%) rotate(${kick}deg)`;
+          const kick = progress > 0.8 ? 76 : 68;
+          pointer.style.transform = `translateY(-50%) rotate(${kick}deg)`;
           setTimeout(() => {
-            pointer.style.transform = `translateX(-50%) rotate(0deg)`;
+            pointer.style.transform = `translateY(-50%) rotate(90deg)`;
           }, 55);
         }
 
         if (progress >= 1) {
           clearInterval(pointerTickerId);
-          pointer.style.transform = `translateX(-50%) rotate(0deg)`;
+          pointer.style.transform = `translateY(-50%) rotate(90deg)`;
         }
       }, 28);
 
       pointerSettleTimeout = setTimeout(() => {
         clearInterval(pointerTickerId);
-        pointer.style.transform = `translateX(-50%) rotate(0deg)`;
+        pointer.style.transform = `translateY(-50%) rotate(90deg)`;
       }, durationMs + 80);
     }
 
@@ -1752,7 +1780,7 @@
         rainbowEl.classList.remove("active-speed");
         wheelEl.classList.remove("high-speed");
         clearInterval(pointerTickerId);
-        document.getElementById("wheel-pointer").style.transform = `translateX(-50%) rotate(0deg)`;
+        document.getElementById("wheel-pointer").style.transform = `translateY(-50%) rotate(90deg)`;
 
         let infoMsg = "";
         if (slice.type === "coins") {
@@ -1766,7 +1794,7 @@
         } else if (slice.type === "ton") {
           const wonTon = +(slice.amount * mult).toFixed(5);
           state.tonBalance = +(state.tonBalance + wonTon).toFixed(5);
-          infoMsg = `+${wonTon.toFixed(4)} 💎 TON (x${mult})`;
+          infoMsg = `+${wonTon.toFixed(4)} TON (x${mult})`;
         } else if (slice.type === "spins") {
           const wonSpins = slice.amount * mult;
           state.spins += wonSpins;
@@ -2118,7 +2146,7 @@
       });
 
       document.querySelectorAll(".slice-label").forEach((el, i) => {
-        if (dict.slices && dict.slices[i]) el.textContent = dict.slices[i];
+        if (dict.slices && dict.slices[i]) el.innerHTML = dict.slices[i];
       });
 
       document.getElementById("ui-username").textContent = state.username;
