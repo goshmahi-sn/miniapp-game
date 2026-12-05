@@ -27,7 +27,6 @@
       --wheel-shadow: 0 22px 38px rgba(0, 0, 0, 0.88), 0 8px 18px rgba(247, 201, 72, 0.16);
     }
 
-    /* تم روشن: رنگ سال ۲۰۲۷ (Aqua Splash #85CED1) */
     body.light-theme {
       --bg-dark: #85ced1;
       --bg-grad: radial-gradient(circle at 50% 0%, #a9dfe1 0%, #85ced1 60%, #6cbac0 100%);
@@ -84,6 +83,13 @@
       100% { transform: rotate(1440deg) scale(1.02); }
     }
 
+    .ico-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)) drop-shadow(0 -1px 1px rgba(255, 255, 255, 0.35));
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -121,6 +127,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.7);
     }
 
     .user-name {
@@ -157,10 +164,11 @@
       border-radius: 11px;
       font-size: 12px;
       font-weight: 900;
-      background: linear-gradient(180deg, #0284c7, #0369a1);
-      border: 1px solid #7dd3fc;
-      border-bottom: 3px solid #075985;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      border: 1px solid #bae6fd;
+      border-bottom: 3px solid #0369a1;
       color: #fff;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.4);
     }
 
     .lang-switcher {
@@ -196,6 +204,7 @@
       text-align: center;
       font-size: 14px;
       font-weight: 900;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.14);
     }
 
     .bal-mini span.lbl {
@@ -232,13 +241,14 @@
     }
 
     .live-badge {
-      background: #ef4444;
+      background: linear-gradient(180deg, #f87171, #dc2626);
       color: #fff;
       font-weight: 900;
       font-size: 12px;
       padding: 3px 9px;
       border-radius: 7px;
       margin-inline-end: 8px;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
     }
 
     .level-strip {
@@ -299,7 +309,10 @@
       position: relative;
     }
 
-    .quick-ico { font-size: 24px; }
+    .quick-ico {
+      font-size: 25px;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+    }
 
     .dot-alert {
       position: absolute;
@@ -364,7 +377,7 @@
       border-radius: 50%;
     }
 
-    /* نشانگر چرخ شانس در سمت راست چرخ */
+    /* نشانگر دقیق در سمت راست چرخ (۹۰ درجه از بالا) */
     .wheel-pointer {
       position: absolute;
       right: -16px;
@@ -470,14 +483,16 @@
       animation: rainbowBlurSpin 1.15s linear infinite;
     }
 
+    /* برچسب‌ها دقیقاً در مرکز هر بخش ۳۶ درجه‌ای با حداکثر سایز ممکن */
     .slice-label {
       position: absolute;
       top: 50%;
       left: 50%;
-      transform-origin: 0 0;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
+      gap: 2px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 2px 7px rgba(0, 0, 0, 0.96);
@@ -487,32 +502,36 @@
       transition: opacity 0.35s ease;
     }
 
-    .ton-svg-ico {
-      width: 17px;
-      height: 17px;
+    .ton-front-ico {
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
     }
 
     .slice-label.ton-max {
-      font-size: 16px;
-      background: rgba(2, 132, 199, 0.56);
-      padding: 2px 6px;
-      border-radius: 8px;
+      font-size: 15px;
+      background: rgba(2, 132, 199, 0.58);
+      padding: 3px 6px;
+      border-radius: 9px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 3px 6px rgba(0, 0, 0, 0.4);
     }
 
     .slice-label.gem-max {
-      font-size: 22px;
+      font-size: 25px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
     }
 
     .slice-label.coin-max,
     .slice-label.spin-max,
     .slice-label.boost-max {
-      font-size: 19px;
+      font-size: 20px;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
     }
 
     .slice-label.retry-max {
-      font-size: 24px;
+      font-size: 27px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
     }
 
     .wheel.high-speed .slice-label {
@@ -521,8 +540,8 @@
 
     .wheel-center-btn {
       position: absolute;
-      width: 98px;
-      height: 98px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       padding: 0;
       background:
@@ -767,8 +786,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 25px;
       flex-shrink: 0;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
     }
 
     .task-info { flex: 1; min-width: 0; }
@@ -842,9 +862,10 @@
 
     .nav-ico {
       display: block;
-      font-size: 23px;
+      font-size: 24px;
       line-height: 1.15;
       margin-bottom: 3px;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
     }
 
     .nav-btn.active {
@@ -908,7 +929,6 @@
   <div class="toast" id="toast"></div>
 
   <div class="container">
-    <!-- تب ۱: چرخ شانس + ماینینگ + ارتقای قدرت با الماس -->
     <section class="section active" id="tab-spin">
       <div class="live-banner" onclick="openInfoModal('log')">
         <div><span class="live-badge">LIVE</span><span id="ui-live-ticker"></span></div>
@@ -954,21 +974,22 @@
         </div>
       </div>
 
+      <!-- چرخ شانس با نشانگر در سمت راست (۹۰ درجه از بالا) و برچسب‌های دقیقاً در مرکز هر بخش ۳۶ درجه‌ای -->
       <div class="wheel-stage">
         <div class="wheel-pointer" id="wheel-pointer"></div>
         <div class="wheel-ring">
           <div class="wheel spinning-settled" id="wheel">
             <div class="wheel-speed-rainbow" id="wheel-speed-rainbow"></div>
-            <span class="slice-label coin-max" data-slice="0" style="transform: rotate(-72deg) translate(62px, -14px);"></span>
-            <span class="slice-label ton-max" data-slice="1" style="transform: rotate(-36deg) translate(56px, -13px);"></span>
-            <span class="slice-label spin-max" data-slice="2" style="transform: rotate(0deg) translate(62px, -14px);"></span>
-            <span class="slice-label ton-max" data-slice="3" style="transform: rotate(36deg) translate(56px, -13px);"></span>
-            <span class="slice-label retry-max" data-slice="4" style="transform: rotate(72deg) translate(68px, -16px);"></span>
-            <span class="slice-label ton-max" data-slice="5" style="transform: rotate(108deg) translate(56px, -13px);"></span>
-            <span class="slice-label gem-max" data-slice="6" style="transform: rotate(144deg) translate(65px, -16px);"></span>
-            <span class="slice-label boost-max" data-slice="7" style="transform: rotate(180deg) translate(60px, -14px);"></span>
-            <span class="slice-label coin-max" data-slice="8" style="transform: rotate(216deg) translate(62px, -14px);"></span>
-            <span class="slice-label spin-max" data-slice="9" style="transform: rotate(252deg) translate(62px, -14px);"></span>
+            <span class="slice-label coin-max" data-slice="0" style="left: calc(50% + 122px); top: calc(50% - 39px); transform: translate(-50%, -50%) rotate(18deg);"></span>
+            <span class="slice-label ton-max" data-slice="1" style="left: calc(50% + 104px); top: calc(50% + 76px); transform: translate(-50%, -50%) rotate(54deg);"></span>
+            <span class="slice-label spin-max" data-slice="2" style="left: calc(50% + 0px); top: calc(50% + 128px); transform: translate(-50%, -50%) rotate(90deg);"></span>
+            <span class="slice-label ton-max" data-slice="3" style="left: calc(50% - 104px); top: calc(50% + 76px); transform: translate(-50%, -50%) rotate(126deg);"></span>
+            <span class="slice-label retry-max" data-slice="4" style="left: calc(50% - 122px); top: calc(50% - 39px); transform: translate(-50%, -50%) rotate(162deg);"></span>
+            <span class="slice-label ton-max" data-slice="5" style="left: calc(50% - 104px); top: calc(50% - 76px); transform: translate(-50%, -50%) rotate(-144deg);"></span>
+            <span class="slice-label gem-max" data-slice="6" style="left: calc(50% - 75px); top: calc(50% - 104px); transform: translate(-50%, -50%) rotate(-108deg);"></span>
+            <span class="slice-label boost-max" data-slice="7" style="left: calc(50% - 39px); top: calc(50% - 122px); transform: translate(-50%, -50%) rotate(-72deg);"></span>
+            <span class="slice-label coin-max" data-slice="8" style="left: calc(50% + 39px); top: calc(50% - 122px); transform: translate(-50%, -50%) rotate(-54deg);"></span>
+            <span class="slice-label spin-max" data-slice="9" style="left: calc(50% + 75px); top: calc(50% - 104px); transform: translate(-50%, -50%) rotate(-18deg);"></span>
           </div>
         </div>
         <button class="wheel-center-btn" id="btn-center-spin" onclick="spinWheel()">
@@ -982,7 +1003,7 @@
           <span data-i18n="multPrefix">ضریب</span>: <b id="ui-mult-val">x1</b>
         </button>
         <button id="btn-auto-spin" onclick="toggleAutoSpin()">
-          🤖 <span id="ui-auto-label" data-i18n="autoSpin">چرخش خودکار</span>
+          <span class="ico-3d">🤖</span> <span id="ui-auto-label" data-i18n="autoSpin">چرخش خودکار</span>
         </button>
       </div>
 
@@ -997,7 +1018,6 @@
       </div>
     </section>
 
-    <!-- تب ۲: تسک -->
     <section class="section" id="tab-tasks">
       <div class="group-label" data-i18n="adsGroup">تماشای تبلیغ و برداشت سکه (تایمر ۱۵ ثانیه‌ای جداگانه)</div>
       <div class="task-row">
@@ -1022,7 +1042,6 @@
       <div id="milestones-tasks-list"></div>
     </section>
 
-    <!-- تب ۳: اشتراک و زیرمجموعه‌ها -->
     <section class="section" id="tab-share">
       <div class="card">
         <div class="card-title" data-i18n="shareTitle">دعوت دوستان و اشتراک‌گذاری</div>
@@ -1050,7 +1069,6 @@
       </div>
     </section>
 
-    <!-- تب ۴: رتبه‌بندی فصل یک‌ماهه -->
     <section class="section" id="tab-top">
       <div class="card-title" data-i18n="topTitle">آمار فصل یک‌ماهه (۳۰ روز)</div>
       <div class="card-sub" id="ui-season-days-sub"></div>
@@ -1064,7 +1082,6 @@
       <div class="real-rank-box" id="real-rank-box"></div>
     </section>
 
-    <!-- تب ۵: پروفایل و تبدیل‌ها -->
     <section class="section" id="tab-me">
       <div class="vip-banner">
         <div class="card-title" style="font-size:17px;" data-i18n="vipTitle">👑 عضویت VIP (تا ۱۲ ساعت · ۲ برابر سکه)</div>
@@ -1177,7 +1194,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v13";
+    const STORAGE_KEY = "royal_gold_diamond_v14";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1207,7 +1224,8 @@
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
 
-    const TON_ICON_SVG = `<svg class="ton-svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3.5 7.2L12 12.4L20.5 7.2L12 2Z" fill="#ffffff"/><path d="M3.5 7.2V16.8L12 22V12.4L3.5 7.2Z" fill="#e0f2fe"/><path d="M20.5 7.2V16.8L12 22V12.4L20.5 7.2Z" fill="#bae6fd"/></svg>`;
+    // نمای مستقیم از روبه‌رو (Front-facing) با برجستگی سه‌بعدی
+    const TON_FRONT_SVG = `<svg class="ton-front-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="tf1" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.5"/><path d="M8.5 10.5H23.5C24.7 10.5 25.4 11.8 24.8 12.8L17.1 25.6C16.6 26.4 15.4 26.4 14.9 25.6L7.2 12.8C6.6 11.8 7.3 10.5 8.5 10.5Z" fill="url(#tf1)" stroke="#0369a1" stroke-width="1.2"/><path d="M16 10.5V26" stroke="#38bdf8" stroke-width="1.6"/></svg>`;
 
     const I18N = {
       fa: {
@@ -1251,11 +1269,11 @@
         connectWallet: "اتصال ولت", walletConnected: "ولت متصل",
         slices: [
           "+۵ 🪙",
-          `${TON_ICON_SVG}0.0001`,
+          `${TON_FRONT_SVG}<span>0.0001</span>`,
           "+۱ 🎡",
-          `${TON_ICON_SVG}0.00015`,
+          `${TON_FRONT_SVG}<span>0.00015</span>`,
           "🔄",
-          `${TON_ICON_SVG}0.0002`,
+          `${TON_FRONT_SVG}<span>0.0002</span>`,
           "+💎",
           "⚡۲x",
           "+۳ 🪙",
@@ -1303,11 +1321,11 @@
         connectWallet: "ربط المحفظة", walletConnected: "محفظة متصلة",
         slices: [
           "+٥ 🪙",
-          `${TON_ICON_SVG}0.0001`,
+          `${TON_FRONT_SVG}<span>0.0001</span>`,
           "+١ 🎡",
-          `${TON_ICON_SVG}0.00015`,
+          `${TON_FRONT_SVG}<span>0.00015</span>`,
           "🔄",
-          `${TON_ICON_SVG}0.0002`,
+          `${TON_FRONT_SVG}<span>0.0002</span>`,
           "+💎",
           "⚡٢x",
           "+٣ 🪙",
@@ -1355,11 +1373,11 @@
         connectWallet: "Wallet", walletConnected: "Connected",
         slices: [
           "+5 🪙",
-          `${TON_ICON_SVG}0.0001`,
+          `${TON_FRONT_SVG}<span>0.0001</span>`,
           "+1 🎡",
-          `${TON_ICON_SVG}0.00015`,
+          `${TON_FRONT_SVG}<span>0.00015</span>`,
           "🔄",
-          `${TON_ICON_SVG}0.0002`,
+          `${TON_FRONT_SVG}<span>0.0002</span>`,
           "+💎",
           "⚡2x",
           "+3 🪙",
@@ -1368,6 +1386,7 @@
       }
     };
 
+    // هر بخش در conic-gradient از 36*i تا 36*(i+1) است و مرکز دقیق آن در 36*i + 18 قرار دارد
     const WHEEL_SLICES = [
       { deg: 18, type: "coins", amount: 5, weight: 22 },
       { deg: 54, type: "ton", amount: 0.0001, weight: 14 },
@@ -1755,7 +1774,8 @@
       const idx = pickWeightedSlice();
       const slice = WHEEL_SLICES[idx];
       const extraTurns = 5 * 360;
-      const targetMod = (360 - slice.deg + 360) % 360;
+      // نشانگر در زاویه 90 درجه (سمت راست) قرار دارد؛ پس زاویه توقف = (90 - slice.deg) mod 360
+      const targetMod = (90 - slice.deg + 360) % 360;
       const currentMod = ((state.wheelAngle % 360) + 360) % 360;
       const delta = ((targetMod - currentMod + 360) % 360) + extraTurns;
 
