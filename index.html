@@ -839,7 +839,6 @@
 
     .real-stat-line:last-child { border-bottom: none; }
 
-    /* بنر VIP سازگار با تم روشن و تاریک */
     .vip-hero-card {
       position: relative;
       overflow: hidden;
@@ -1623,13 +1622,12 @@
         <div class="vip-hero-top">
           <div class="vip-hero-texts">
             <div class="vip-hero-title" data-i18n="vipHeroTitle">سکه ۲ برابر · عضویت VIP</div>
-            <div class="vip-hero-desc" data-i18n="vipHeroDesc">تبلیغ، ورود روزانه و جوایز سکه دو برابر می‌شوند. سکه بیشتر، جایزه بیشتر!</div>
+            <div class="vip-hero-desc" data-i18n="vipHeroDesc">سکه‌ها ۲ برابر و جوایز TON در VIP یک‌سوم (+⅓) بیشتر می‌شوند (ضریب و بوست روی خانه TON اثر ندارد).</div>
             <div style="font-size:13px; color:var(--vip-title-col); font-weight:900; margin-top:5px;" id="ui-vip-desc"></div>
           </div>
           <div class="vip-badge-art" id="ui-vip-badge-art"></div>
         </div>
 
-        <!-- کارت معلق VIP PASS که پس از دریافت/فعال شدن VIP نمایش داده می‌شود -->
         <div class="vip-floating-pass-wrap" id="ui-vip-active-pass-box" style="display:none;">
           <div>
             <div style="font-size:14px; font-weight:900; color:var(--vip-title-col);" data-i18n="vipPassActiveTitle">کارت VIP فعال شما</div>
@@ -1828,7 +1826,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v20";
+    const STORAGE_KEY = "royal_gold_diamond_v21";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1836,8 +1834,8 @@
     const SPIN_COST_COINS = 10;
     const SPIN_MULTIPLIERS = [1, 2, 5, 10, 50, 100];
     const VIP_GEM_DURATION_MS = 12 * 60 * 60 * 1000;
-    const VIP_FREE_DURATION_MS = 1 * 60 * 60 * 1000; // ۱ ساعت VIP رایگان
-    const VIP_FREE_COOLDOWN_MS = 24 * 60 * 60 * 1000; // یک بار در ۲۴ ساعت
+    const VIP_FREE_DURATION_MS = 1 * 60 * 60 * 1000;
+    const VIP_FREE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
     const VIP_GEM_COST = 20;
     const VIP_FREE_AD_GOAL = 10;
     const FREE_AD_SPIN_REWARD = 2;
@@ -1913,7 +1911,6 @@
 
     const BOOST_TRANSPARENT_SVG = `<svg class="slice-boost-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 46A19 19 0 0 1 30 13L27 8L42 12.5L33.5 24.5L32 18.5A14 14 0 0 0 21.5 43Z" fill="#fde047" stroke="#fef9c3" stroke-width="1.4"/><path d="M47 18.5A19 19 0 0 1 32 51" stroke="#fef9c3" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2.5 5.5"/><polygon points="34.5,18 22,35.5 31.5,35.5 29,48 42.5,29.5 33,29.5" fill="#facc15" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
-    /* نشان تاج‌دار + لوگوی VIP بدون واترمارک */
     const VIP_BADGE_CLEAN_SVG = `<svg viewBox="0 0 92 92" fill="none" aria-hidden="true">
       <path d="M24 22L20 9L34 16L46 6L58 16L72 9L68 22H24Z" fill="#facc15" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
       <circle cx="46" cy="54" r="31" fill="url(#vipGoldGrad)" stroke="#fef08a" stroke-width="2.5"/>
@@ -1928,7 +1925,6 @@
       </defs>
     </svg>`;
 
-    /* کارت معلق VIP PASS با بند زرد */
     const VIP_PASS_CARD_SVG = `<svg viewBox="0 0 84 106" fill="none" aria-hidden="true">
       <path d="M22 2L38 30H46L62 2H54L42 23L30 2H22Z" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>
       <rect x="34" y="25" width="16" height="12" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
@@ -2050,7 +2046,7 @@
         noReferrals: "هنوز زیرمجموعه‌ای ثبت نشده است.",
         topTitle: "آمار فصل یک‌ماهه (۳۰ روز)", tabTicket: "تیکت", tabInvite: "دعوت", tabSpin: "اسپین",
         vipHeroTitle: "سکه ۲ برابر · عضویت VIP",
-        vipHeroDesc: "تبلیغ، ورود روزانه و جوایز سکه دو برابر می‌شوند. سکه بیشتر، جایزه بیشتر!",
+        vipHeroDesc: "سکه‌ها ۲ برابر و جوایز TON در VIP یک‌سوم (+⅓) بیشتر می‌شوند (ضریب و بوست روی خانه TON اثر ندارد).",
         vipPassActiveTitle: "کارت VIP فعال شما",
         vipFreeTitle: "🎁 VIP رایگان با تماشای ۱۰ تبلیغ",
         vipFreeSub: "با تکمیل ۱۰ تبلیغ، ۱ ساعت VIP رایگان فعال می‌شود (۱ بار در ۲۴ ساعت)",
@@ -2129,7 +2125,7 @@
         noReferrals: "لا توجد إحالات مسجلة حتى الآن.",
         topTitle: "إحصائيات الموسم الشهري (٣٠ يوماً)", tabTicket: "تذاكر", tabInvite: "دعوات", tabSpin: "دوران",
         vipHeroTitle: "عملات ٢x · عضوية VIP",
-        vipHeroDesc: "مكافآت الإعلانات والدخول اليومي تتضاعف مرتين!",
+        vipHeroDesc: "العملات ٢x وجوائز TON تزيد بمقدار الثلث (+⅓) في VIP (المضاعف والبوست لا يؤثران على خانة TON).",
         vipPassActiveTitle: "بطاقة VIP النشطة",
         vipFreeTitle: "🎁 VIP مجاني بمشاهدة ١٠ إعلانات",
         vipFreeSub: "أكمل ١٠ إعلانات لتفعيل ساعة VIP مجانية (مرة كل ٢٤ ساعة)",
@@ -2208,7 +2204,7 @@
         noReferrals: "No referrals recorded yet.",
         topTitle: "Monthly Season Stats (30 Days)", tabTicket: "Tickets", tabInvite: "Invites", tabSpin: "Spins",
         vipHeroTitle: "2x Coins · VIP Membership",
-        vipHeroDesc: "Ads, daily check-in, and coin prizes are doubled. More coins, better rewards!",
+        vipHeroDesc: "2x coins and +⅓ extra TON on TON slices in VIP (multiplier & boost do not affect TON slices).",
         vipPassActiveTitle: "Your Active VIP Pass",
         vipFreeTitle: "🎁 Free VIP by Watching 10 Ads",
         vipFreeSub: "Watch 10 ads to unlock 1h free VIP (once every 24h)",
@@ -2369,7 +2365,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        parsed.tonBalance = Math.max(0, +(Number(parsed.tonBalance) || 0).toFixed(5));
+        parsed.tonBalance = Math.max(0, +(Number(parsed.tonBalance) || 0).toFixed(6));
         parsed.autoSpinEnabled = false;
         parsed.isSpinning = false;
         return { ...defaultState(), ...parsed };
@@ -2379,7 +2375,7 @@
     }
 
     function saveState() {
-      state.tonBalance = Math.max(0, +(Number(state.tonBalance) || 0).toFixed(5));
+      state.tonBalance = Math.max(0, +(Number(state.tonBalance) || 0).toFixed(6));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
@@ -2616,7 +2612,6 @@
       showToast(`بسته ${pack.spins} اسپین (${pack.stars} ⭐) آماده اتصال به ربات استارز است.`);
     }
 
-    /* دریافت اسپین با تبلیغ وقتی سکه و اسپین تمام شده است */
     function watchAdForSpins() {
       playAdLoadingTransition(() => {
         state.spins += FREE_AD_SPIN_REWARD;
@@ -2867,10 +2862,13 @@
           state.gems += wonGems;
           infoMsg = `+${wonGems} 💎 (x${mult})`;
         } else if (slice.type === "ton") {
-          // دقیقاً همان مقدار نمایش‌داده‌شده روی نشانگر × ضریب به موجودی TON اضافه می‌شود
-          const wonTon = +(slice.amount * mult).toFixed(5);
-          state.tonBalance = +(state.tonBalance + wonTon).toFixed(5);
-          infoMsg = `+${wonTon.toFixed(4)} TON (x${mult})`;
+          // ضریب و بوست روی خانه TON اثر ندارند؛ در VIP مقدار خانه یک‌سوم (+⅓) بیشتر می‌شود
+          const vipBonusFactor = isVipActive() ? (4 / 3) : 1;
+          const wonTon = +(slice.amount * vipBonusFactor).toFixed(6);
+          state.tonBalance = +(state.tonBalance + wonTon).toFixed(6);
+          infoMsg = isVipActive()
+            ? `+${wonTon.toFixed(5)} TON (VIP +⅓)`
+            : `+${wonTon.toFixed(4)} TON`;
         } else if (slice.type === "spins") {
           const wonSpins = slice.amount * mult;
           state.spins += wonSpins;
@@ -3031,7 +3029,6 @@
       showToast(msg);
     }
 
-    /* دریافت VIP رایگان با ۱۰ تبلیغ: ۱ ساعت و یک بار در ۲۴ ساعت */
     function watchAdForVip() {
       const now = Date.now();
       const cdRem = (state.lastFreeVipClaimAt || 0) + VIP_FREE_COOLDOWN_MS - now;
@@ -3079,9 +3076,9 @@
       const packs = Math.floor(state.coinToTonInput / COIN_PACK);
       const costCoins = packs * COIN_PACK;
       if (packs < 1 || state.coins < costCoins) return;
-      const tonOut = +(packs * TON_PER_1000_COINS).toFixed(5);
+      const tonOut = +(packs * TON_PER_1000_COINS).toFixed(6);
       state.coins -= costCoins;
-      state.tonBalance = +(state.tonBalance + tonOut).toFixed(5);
+      state.tonBalance = +(state.tonBalance + tonOut).toFixed(6);
       const msg = `-${costCoins} سکه ➔ +${tonOut.toFixed(4)} TON`;
       addLog(msg);
       saveState();
@@ -3108,7 +3105,7 @@
       const costTon = +(packs * TON_PACK_FOR_COINS).toFixed(4);
       if (packs < 1 || state.tonBalance < costTon) return;
       const coinsOut = packs * COINS_PER_001_TON;
-      state.tonBalance = +(state.tonBalance - costTon).toFixed(5);
+      state.tonBalance = +(state.tonBalance - costTon).toFixed(6);
       state.coins += coinsOut;
       const msg = `-${costTon.toFixed(4)} TON ➔ +${coinsOut} سکه`;
       addLog(msg);
@@ -3136,7 +3133,7 @@
       const costTon = +(packs * MIN_TON_FOR_GEM).toFixed(4);
       if (packs < 1 || state.tonBalance < costTon) return;
       const gemsOut = packs * GEMS_PER_0015_TON;
-      state.tonBalance = +(state.tonBalance - costTon).toFixed(5);
+      state.tonBalance = +(state.tonBalance - costTon).toFixed(6);
       state.gems += gemsOut;
       const msg = `-${costTon.toFixed(4)} TON ➔ +${gemsOut} 💎`;
       addLog(msg);
@@ -3181,7 +3178,7 @@
     function requestCashout() {
       const hasActivity = (state.adsGramToday + state.altAdsToday) >= 1 || state.totalSpinsAllTime >= 5;
       if (!state.walletAddress.trim() || state.tonBalance < CASH_OUT_GOAL || !hasActivity) return;
-      const gross = +state.tonBalance.toFixed(5);
+      const gross = +state.tonBalance.toFixed(6);
       const net = Math.max(0, +(gross - WITHDRAW_FEE_TON).toFixed(5));
       state.tonBalance = 0;
       state.payouts.unshift(`${net.toFixed(4)} TON (${state.walletAddress.trim()})`);
@@ -3352,7 +3349,6 @@
       document.getElementById("ui-spin-cost-label").textContent = `${SPIN_COST_COINS * mult}`;
       document.getElementById("btn-center-spin").disabled = state.isSpinning;
 
-      /* نمایش باکس دریافت اسپین با تبلیغ وقتی سکه و اسپین برای چرخش کافی نباشد */
       const outOfSpinsBox = document.getElementById("ui-out-of-spins-ad-box");
       if (outOfSpinsBox) {
         outOfSpinsBox.style.display = !canAffordMult(mult) ? "flex" : "none";
@@ -3469,7 +3465,6 @@
         <div class="real-stat-line"><span>🥉 ${dict.tabInvite}</span><b>${state.refsCount}</b></div>
       `;
 
-      /* وضعیت VIP و کارت معلق */
       const vipDescEl = document.getElementById("ui-vip-desc");
       vipDescEl.textContent = vipActive
         ? `زمان باقیمانده VIP: ${formatHoursMinutes(vipRemMs)}`
