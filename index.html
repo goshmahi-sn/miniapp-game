@@ -905,12 +905,47 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vip-timers-side {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .vip-dual-timers {
+      display: flex;
+      align-items: center;
       gap: 12px;
+      margin-top: 8px;
+      direction: ltr;
+    }
+
+    .vip-dial-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vip-dial-svg {
+      width: 78px;
+      height: 78px;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.38));
+    }
+
+    .vip-dial-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--vip-desc-col);
     }
 
     .vip-floating-card-art {
-      width: 82px;
-      height: 102px;
+      width: 80px;
+      height: 100px;
       flex-shrink: 0;
       animation: vipPassFloat 3.2s ease-in-out infinite;
       filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.35));
@@ -1394,7 +1429,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- انیمیشن مکث لحظه‌ای لود شدن تبلیغ -->
   <div class="ad-loader-overlay" id="ad-loader-overlay">
     <div class="ad-loader-card">
       <span class="ad-corner tl"></span>
@@ -1494,7 +1528,6 @@
         </button>
       </div>
 
-      <!-- باکس دریافت اسپین با تبلیغ وقتی سکه و اسپین تمام شده است -->
       <div class="card free-spin-ad-banner" id="ui-out-of-spins-ad-box" style="display:none;">
         <div>
           <div class="card-title" data-i18n="outOfSpinsTitle">سکه و اسپین تمام شد!</div>
@@ -1628,10 +1661,20 @@
           <div class="vip-badge-art" id="ui-vip-badge-art"></div>
         </div>
 
+        <!-- کارت معلق VIP PASS + تایمرهای دایره‌ای دقیقه و ثانیه -->
         <div class="vip-floating-pass-wrap" id="ui-vip-active-pass-box" style="display:none;">
-          <div>
-            <div style="font-size:14px; font-weight:900; color:var(--vip-title-col);" data-i18n="vipPassActiveTitle">کارت VIP فعال شما</div>
-            <div style="font-size:12px; color:var(--vip-desc-col); margin-top:2px;" id="ui-vip-remaining-hm"></div>
+          <div class="vip-timers-side">
+            <div style="font-size:15px; font-weight:900; color:var(--vip-title-col);" data-i18n="vipPassActiveTitle">کارت VIP فعال شما</div>
+            <div class="vip-dual-timers">
+              <div class="vip-dial-item">
+                <div id="ui-vip-min-dial"></div>
+                <span class="vip-dial-lbl" data-i18n="minUnitLbl">دقیقه</span>
+              </div>
+              <div class="vip-dial-item">
+                <div id="ui-vip-sec-dial"></div>
+                <span class="vip-dial-lbl" data-i18n="secUnitLbl">ثانیه</span>
+              </div>
+            </div>
           </div>
           <div class="vip-floating-card-art" id="ui-vip-pass-art"></div>
         </div>
@@ -1736,7 +1779,6 @@
     </section>
   </div>
 
-  <!-- مودال عمومی اطلاعات -->
   <div class="modal-backdrop" id="info-modal" onclick="onModalBackdrop(event, 'info-modal')">
     <div class="modal-sheet">
       <div class="sheet-grabber"></div>
@@ -1748,7 +1790,6 @@
     </div>
   </div>
 
-  <!-- برگه نیم‌صفحه‌ای پاداش ورود روزانه (دوره ۳۰ روزه) -->
   <div class="modal-backdrop" id="daily-checkin-modal" onclick="onModalBackdrop(event, 'daily-checkin-modal')">
     <div class="modal-sheet">
       <div class="sheet-grabber"></div>
@@ -1783,7 +1824,6 @@
     </div>
   </div>
 
-  <!-- برگه نیم‌صفحه‌ای خرید چرخش با استارز -->
   <div class="modal-backdrop" id="buy-spins-modal" onclick="onModalBackdrop(event, 'buy-spins-modal')">
     <div class="modal-sheet">
       <div class="sheet-grabber"></div>
@@ -1826,7 +1866,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v21";
+    const STORAGE_KEY = "royal_gold_diamond_v22";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1959,6 +1999,80 @@
       return `${h} ساعت و ${m} دقیقه`;
     }
 
+    function getStatusColorByRatio(ratio) {
+      if (ratio > 0.5) return "#22c55e"; // سبز
+      if (ratio > 0.2) return "#f97316"; // نارنجی
+      return "#ef4444"; // قرمز
+    }
+
+    /* تایمر دایره‌ای وکتوری (دقیقه / ثانیه) با الگوبرداری از بیس وکتور تایمر و رنگ‌های سبز، نارنجی، قرمز */
+    function buildTimerDialSvg(displayVal, ratio, uid) {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const color = getStatusColorByRatio(clamped);
+      const r = 34;
+      const cx = 50;
+      const cy = 50;
+
+      let sectorPath = "";
+      if (clamped >= 0.999) {
+        sectorPath = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" opacity="0.92"/>`;
+      } else if (clamped > 0.001) {
+        const angleRad = (clamped * 360 - 90) * (Math.PI / 180);
+        const x = (cx + r * Math.cos(angleRad)).toFixed(2);
+        const y = (cy + r * Math.sin(angleRad)).toFixed(2);
+        const largeArc = clamped > 0.5 ? 1 : 0;
+        sectorPath = `<path d="M ${cx} ${cy} L ${cx} ${cy - r} A ${r} ${r} 0 ${largeArc} 1 ${x} ${y} Z" fill="${color}" opacity="0.92"/>`;
+      }
+
+      let ticks = "";
+      for (let i = 0; i < 60; i++) {
+        const deg = i * 6;
+        const isMajor = i % 5 === 0;
+        const y2 = isMajor ? 18.5 : 16;
+        const sw = isMajor ? 1.8 : 1.05;
+        ticks += `<line x1="50" y1="12.5" x2="50" y2="${y2}" stroke="#1e293b" stroke-width="${sw}" stroke-linecap="round" transform="rotate(${deg} 50 50)"/>`;
+      }
+
+      const fontSize = String(displayVal).length >= 3 ? "21" : "26";
+
+      return `
+        <svg class="vip-dial-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="bezel_${uid}" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="32%" stop-color="#cbd5e1"/>
+              <stop offset="65%" stop-color="#64748b"/>
+              <stop offset="100%" stop-color="#f1f5f9"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="url(#bezel_${uid})" stroke="#475569" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="39" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+          ${sectorPath}
+          ${ticks}
+          <circle cx="50" cy="50" r="18.5" fill="#ffffff" stroke="${color}" stroke-width="2.6"/>
+          <text x="50" y="51.5" text-anchor="middle" dominant-baseline="central" fill="#0f172a" font-size="${fontSize}" font-weight="900" font-family="system-ui, sans-serif">${displayVal}</text>
+        </svg>
+      `;
+    }
+
+    function renderVipDualTimers(now) {
+      const minBox = document.getElementById("ui-vip-min-dial");
+      const secBox = document.getElementById("ui-vip-sec-dial");
+      if (!minBox || !secBox) return;
+
+      const remMs = Math.max(0, state.vipUntil - now);
+      const totalSeconds = Math.ceil(remMs / 1000);
+      const minsLeft = Math.floor(totalSeconds / 60);
+      const secsLeft = totalSeconds % 60;
+
+      const totalPeriodMins = Math.max(60, Math.round((state.vipTotalDurationMs || VIP_FREE_DURATION_MS) / 60000));
+      const minRatio = Math.min(1, minsLeft / totalPeriodMins);
+      const secRatio = secsLeft / 60;
+
+      minBox.innerHTML = buildTimerDialSvg(minsLeft, minRatio, "vip_min");
+      secBox.innerHTML = buildTimerDialSvg(secsLeft, secRatio, "vip_sec");
+    }
+
     function renderBoostGauge(now) {
       const box = document.getElementById("ui-boost-gauge");
       if (!box) return;
@@ -2048,6 +2162,8 @@
         vipHeroTitle: "سکه ۲ برابر · عضویت VIP",
         vipHeroDesc: "سکه‌ها ۲ برابر و جوایز TON در VIP یک‌سوم (+⅓) بیشتر می‌شوند (ضریب و بوست روی خانه TON اثر ندارد).",
         vipPassActiveTitle: "کارت VIP فعال شما",
+        minUnitLbl: "دقیقه",
+        secUnitLbl: "ثانیه",
         vipFreeTitle: "🎁 VIP رایگان با تماشای ۱۰ تبلیغ",
         vipFreeSub: "با تکمیل ۱۰ تبلیغ، ۱ ساعت VIP رایگان فعال می‌شود (۱ بار در ۲۴ ساعت)",
         coinToTonTitle: "تبدیل سکه به TON", coinToTonSub: "حداقل ۱,۰۰۰ سکه · هر ۱,۰۰۰ سکه = 0.0080 TON",
@@ -2127,6 +2243,8 @@
         vipHeroTitle: "عملات ٢x · عضوية VIP",
         vipHeroDesc: "العملات ٢x وجوائز TON تزيد بمقدار الثلث (+⅓) في VIP (المضاعف والبوست لا يؤثران على خانة TON).",
         vipPassActiveTitle: "بطاقة VIP النشطة",
+        minUnitLbl: "دقيقة",
+        secUnitLbl: "ثانية",
         vipFreeTitle: "🎁 VIP مجاني بمشاهدة ١٠ إعلانات",
         vipFreeSub: "أكمل ١٠ إعلانات لتفعيل ساعة VIP مجانية (مرة كل ٢٤ ساعة)",
         coinToTonTitle: "تحويل العملات إلى TON", coinToTonSub: "الحد الأدنى ١,٠٠٠ عملة · كل ١,٠٠٠ عملة = 0.0080 TON",
@@ -2206,6 +2324,8 @@
         vipHeroTitle: "2x Coins · VIP Membership",
         vipHeroDesc: "2x coins and +⅓ extra TON on TON slices in VIP (multiplier & boost do not affect TON slices).",
         vipPassActiveTitle: "Your Active VIP Pass",
+        minUnitLbl: "Min",
+        secUnitLbl: "Sec",
         vipFreeTitle: "🎁 Free VIP by Watching 10 Ads",
         vipFreeSub: "Watch 10 ads to unlock 1h free VIP (once every 24h)",
         coinToTonTitle: "Convert Coins to TON", coinToTonSub: "Min 1,000 Coins · 1,000 Coins = 0.0080 TON",
@@ -2282,6 +2402,7 @@
         refEarnedCoins: 0,
         ticketsEarned: 0,
         vipUntil: 0,
+        vipTotalDurationMs: VIP_FREE_DURATION_MS,
         vipFreeAdCount: 0,
         lastFreeVipClaimAt: 0,
         boostUntil: 0,
@@ -2862,7 +2983,6 @@
           state.gems += wonGems;
           infoMsg = `+${wonGems} 💎 (x${mult})`;
         } else if (slice.type === "ton") {
-          // ضریب و بوست روی خانه TON اثر ندارند؛ در VIP مقدار خانه یک‌سوم (+⅓) بیشتر می‌شود
           const vipBonusFactor = isVipActive() ? (4 / 3) : 1;
           const wonTon = +(slice.amount * vipBonusFactor).toFixed(6);
           state.tonBalance = +(state.tonBalance + wonTon).toFixed(6);
@@ -3020,8 +3140,11 @@
 
     function activateVipWithGems() {
       if (state.gems < VIP_GEM_COST) return;
+      const now = Date.now();
       state.gems -= VIP_GEM_COST;
-      state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_GEM_DURATION_MS;
+      const baseTime = Math.max(now, state.vipUntil);
+      state.vipUntil = baseTime + VIP_GEM_DURATION_MS;
+      state.vipTotalDurationMs = Math.max(VIP_GEM_DURATION_MS, state.vipUntil - now);
       const msg = `VIP 12h (-${VIP_GEM_COST} 💎)`;
       addLog(msg);
       saveState();
@@ -3040,9 +3163,12 @@
       playAdLoadingTransition(() => {
         state.vipFreeAdCount = (state.vipFreeAdCount || 0) + 1;
         if (state.vipFreeAdCount >= VIP_FREE_AD_GOAL) {
+          const curNow = Date.now();
           state.vipFreeAdCount = 0;
-          state.lastFreeVipClaimAt = Date.now();
-          state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_FREE_DURATION_MS;
+          state.lastFreeVipClaimAt = curNow;
+          const baseTime = Math.max(curNow, state.vipUntil);
+          state.vipUntil = baseTime + VIP_FREE_DURATION_MS;
+          state.vipTotalDurationMs = Math.max(VIP_FREE_DURATION_MS, state.vipUntil - curNow);
           const msg = "🎉 ۱ ساعت VIP رایگان فعال شد! (تا ۲۴ ساعت دیگر دوباره قابل دریافت است)";
           addLog(msg);
           saveState();
@@ -3465,18 +3591,18 @@
         <div class="real-stat-line"><span>🥉 ${dict.tabInvite}</span><b>${state.refsCount}</b></div>
       `;
 
+      /* وضعیت VIP و تایمرهای دوقلو در کادر کارت فعال */
       const vipDescEl = document.getElementById("ui-vip-desc");
       vipDescEl.textContent = vipActive
-        ? `زمان باقیمانده VIP: ${formatHoursMinutes(vipRemMs)}`
+        ? ""
         : `${VIP_GEM_COST} 💎 · ۱۲ ساعت فعال‌سازی فوری`;
 
       const passBoxEl = document.getElementById("ui-vip-active-pass-box");
-      const passRemEl = document.getElementById("ui-vip-remaining-hm");
       if (passBoxEl) {
         passBoxEl.style.display = vipActive ? "flex" : "none";
       }
-      if (passRemEl && vipActive) {
-        passRemEl.textContent = `زمان باقیمانده: ${formatHoursMinutes(vipRemMs)}`;
+      if (vipActive) {
+        renderVipDualTimers(now);
       }
 
       const btnVip = document.getElementById("btn-vip-activate");
