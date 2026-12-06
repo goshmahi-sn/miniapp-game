@@ -27,6 +27,11 @@
       --wheel-shadow: 0 22px 38px rgba(0, 0, 0, 0.88), 0 8px 18px rgba(247, 201, 72, 0.16);
       --sheet-bg: linear-gradient(180deg, #241b0e 0%, #140f08 100%);
       --slot-bg: rgba(255, 255, 255, 0.04);
+      --vip-banner-bg: linear-gradient(135deg, #2d1e07 0%, #171005 55%, #3a2709 100%);
+      --vip-banner-border: #f7c948;
+      --vip-title-col: #ffe885;
+      --vip-desc-col: #e7d8b8;
+      --vip-sub-bg: rgba(255, 255, 255, 0.06);
     }
 
     body.light-theme {
@@ -50,6 +55,11 @@
       --wheel-shadow: 0 22px 36px rgba(10, 48, 54, 0.45), 0 8px 16px rgba(255, 255, 255, 0.45);
       --sheet-bg: linear-gradient(180deg, #ffffff 0%, #e7f6f7 100%);
       --slot-bg: rgba(15, 76, 84, 0.06);
+      --vip-banner-bg: linear-gradient(135deg, rgba(255, 252, 235, 0.96) 0%, rgba(224, 247, 248, 0.95) 100%);
+      --vip-banner-border: #b47b06;
+      --vip-title-col: #8a5a00;
+      --vip-desc-col: #184247;
+      --vip-sub-bg: rgba(15, 76, 84, 0.07);
     }
 
     * {
@@ -110,6 +120,11 @@
     @keyframes floatGift {
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-5px) scale(1.04); }
+    }
+
+    @keyframes vipPassFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+      50% { transform: translateY(-8px) rotate(2.5deg); }
     }
 
     .ico-3d {
@@ -677,6 +692,16 @@
       margin-bottom: 12px;
     }
 
+    .free-spin-ad-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(245, 158, 11, 0.12));
+      border: 1.5px solid var(--gold);
+    }
+
     button {
       border-radius: 15px;
       padding: 13px 14px;
@@ -762,7 +787,6 @@
       gap: 10px;
     }
 
-    /* کارت خرید چرخش با استارز در بخش چرخ شانس */
     .buy-spins-promo {
       display: flex;
       align-items: center;
@@ -815,17 +839,18 @@
 
     .real-stat-line:last-child { border-bottom: none; }
 
-    /* بنر VIP بهبودیافته */
+    /* بنر VIP سازگار با تم روشن و تاریک */
     .vip-hero-card {
       position: relative;
       overflow: hidden;
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
-      background: linear-gradient(135deg, #2d1e07 0%, #171005 55%, #3a2709 100%);
-      border: 1.5px solid #f7c948;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 2px rgba(255, 243, 176, 0.45);
-      color: #fffbeb;
+      background: var(--vip-banner-bg);
+      border: 1.5px solid var(--vip-banner-border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      color: var(--text);
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
     .vip-hero-card::after {
@@ -834,7 +859,7 @@
       top: 0;
       bottom: 0;
       width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 244, 179, 0.2), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 244, 179, 0.22), transparent);
       animation: vipShimmer 4.2s infinite ease-in-out;
       pointer-events: none;
     }
@@ -854,30 +879,50 @@
     .vip-hero-title {
       font-size: 17px;
       font-weight: 900;
-      color: #ffe885;
+      color: var(--vip-title-col);
       margin-bottom: 4px;
     }
 
     .vip-hero-desc {
       font-size: 13px;
-      color: #e7d8b8;
+      color: var(--vip-desc-col);
       line-height: 1.5;
     }
 
-    .vip-crown-art {
-      width: 78px;
-      height: 78px;
+    .vip-badge-art {
+      width: 82px;
+      height: 82px;
       flex-shrink: 0;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
       animation: floatGift 3s infinite ease-in-out;
+    }
+
+    .vip-floating-pass-wrap {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 15px;
+      background: var(--vip-sub-bg);
+      border: 1px dashed var(--vip-banner-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vip-floating-card-art {
+      width: 82px;
+      height: 102px;
+      flex-shrink: 0;
+      animation: vipPassFloat 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.35));
     }
 
     .vip-free-ad-box {
       margin-top: 12px;
       padding: 11px 12px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(247, 201, 72, 0.35);
+      background: var(--vip-sub-bg);
+      border: 1px solid var(--border-gold);
     }
 
     .vip-free-row {
@@ -977,7 +1022,6 @@
     .task-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .reward-txt { color: var(--gold-bright); font-weight: 800; }
 
-    /* برگه‌های نیم‌صفحه‌ای (Daily Check-in و Buy Spins Stars) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1026,7 +1070,6 @@
       color: var(--gold-bright);
     }
 
-    /* شبکه پاداش روزانه ۳۰ روزه */
     .daily-hero-wrap {
       text-align: center;
       margin-bottom: 12px;
@@ -1107,7 +1150,6 @@
       gap: 2px;
     }
 
-    /* بسته‌های خرید چرخش با استارز */
     .stars-pack-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1163,7 +1205,6 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     }
 
-    /* پنجره انیمیشن مکث لحظه‌ای لود شدن تبلیغ */
     .ad-loader-overlay {
       position: fixed;
       inset: 0;
@@ -1454,6 +1495,15 @@
         </button>
       </div>
 
+      <!-- باکس دریافت اسپین با تبلیغ وقتی سکه و اسپین تمام شده است -->
+      <div class="card free-spin-ad-banner" id="ui-out-of-spins-ad-box" style="display:none;">
+        <div>
+          <div class="card-title" data-i18n="outOfSpinsTitle">سکه و اسپین تمام شد!</div>
+          <div class="card-sub" data-i18n="outOfSpinsSub">با تماشای تبلیغ ۲ اسپین بگیرید و دوباره بچرخانید</div>
+        </div>
+        <button class="gold-btn" onclick="watchAdForSpins()" data-i18n="watchAdForSpinBtn">🎬 تبلیغ (+۲ اسپین)</button>
+      </div>
+
       <div class="spin-controls-row">
         <button class="gold-btn" id="btn-mult-cycle" onclick="cycleSpinMultiplier()">
           <span data-i18n="multPrefix">ضریب</span>: <b id="ui-mult-val">x1</b>
@@ -1463,7 +1513,6 @@
         </button>
       </div>
 
-      <!-- خرید چرخش با استارز در قسمت چرخ شانس -->
       <div class="card buy-spins-promo">
         <div style="display:flex; align-items:center; gap:10px;">
           <div id="ui-buy-spin-card-ico"></div>
@@ -1506,7 +1555,6 @@
         <button id="btn-ad-alt" onclick="handleAdTaskClick('alt')"></button>
       </div>
 
-      <!-- دو تسک جدید اضافه شده در تب تسک -->
       <div class="group-label" data-i18n="socialTasksGroup">مأموریت‌های ویژه و شبکه‌های اجتماعی</div>
       <div class="task-row">
         <div class="task-icon" style="background:rgba(56,189,248,0.2);">✈️</div>
@@ -1571,15 +1619,23 @@
     </section>
 
     <section class="section" id="tab-me">
-      <!-- بنر VIP جدید و بهبودیافته + دریافت رایگان با ۱۰ تبلیغ -->
       <div class="vip-hero-card">
         <div class="vip-hero-top">
           <div class="vip-hero-texts">
             <div class="vip-hero-title" data-i18n="vipHeroTitle">سکه ۲ برابر · عضویت VIP</div>
             <div class="vip-hero-desc" data-i18n="vipHeroDesc">تبلیغ، ورود روزانه و جوایز سکه دو برابر می‌شوند. سکه بیشتر، جایزه بیشتر!</div>
-            <div style="font-size:12px; color:#fde047; font-weight:800; margin-top:4px;" id="ui-vip-desc"></div>
+            <div style="font-size:13px; color:var(--vip-title-col); font-weight:900; margin-top:5px;" id="ui-vip-desc"></div>
           </div>
-          <div class="vip-crown-art" id="ui-vip-crown-art"></div>
+          <div class="vip-badge-art" id="ui-vip-badge-art"></div>
+        </div>
+
+        <!-- کارت معلق VIP PASS که پس از دریافت/فعال شدن VIP نمایش داده می‌شود -->
+        <div class="vip-floating-pass-wrap" id="ui-vip-active-pass-box" style="display:none;">
+          <div>
+            <div style="font-size:14px; font-weight:900; color:var(--vip-title-col);" data-i18n="vipPassActiveTitle">کارت VIP فعال شما</div>
+            <div style="font-size:12px; color:var(--vip-desc-col); margin-top:2px;" id="ui-vip-remaining-hm"></div>
+          </div>
+          <div class="vip-floating-card-art" id="ui-vip-pass-art"></div>
         </div>
 
         <button class="gold-btn" style="width:100%; margin-top:12px;" id="btn-vip-activate" onclick="activateVipWithGems()"></button>
@@ -1587,15 +1643,15 @@
         <div class="vip-free-ad-box">
           <div class="vip-free-row">
             <div>
-              <div style="font-size:14px; font-weight:900; color:#ffe885;" data-i18n="vipFreeTitle">🎁 VIP رایگان با تماشای ۱۰ تبلیغ</div>
-              <div style="font-size:12px; color:#e7d8b8;" data-i18n="vipFreeSub">با تکمیل ۱۰ تبلیغ، ۱۲ ساعت عضویت VIP رایگان فعال می‌شود</div>
+              <div style="font-size:14px; font-weight:900; color:var(--vip-title-col);" data-i18n="vipFreeTitle">🎁 VIP رایگان با تماشای ۱۰ تبلیغ</div>
+              <div style="font-size:12px; color:var(--vip-desc-col);" data-i18n="vipFreeSub">با تکمیل ۱۰ تبلیغ، ۱ ساعت VIP رایگان فعال می‌شود (۱ بار در ۲۴ ساعت)</div>
             </div>
             <button class="gold-btn" style="padding:8px 12px; font-size:13px;" id="btn-vip-free-ad" onclick="watchAdForVip()"></button>
           </div>
-          <div class="progress-track" style="height:10px; background:rgba(255,255,255,0.16);">
+          <div class="progress-track" style="height:10px;">
             <div class="progress-fill vip-fill" id="ui-vip-free-bar"></div>
           </div>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:#fde047; font-weight:800; margin-top:5px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--vip-title-col); font-weight:800; margin-top:5px;">
             <span id="ui-vip-free-count">0 / 10</span>
             <span id="ui-vip-free-pct">0%</span>
           </div>
@@ -1772,16 +1828,19 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v19";
+    const STORAGE_KEY = "royal_gold_diamond_v20";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
     const AD_COOLDOWN_SEC = 15;
     const SPIN_COST_COINS = 10;
     const SPIN_MULTIPLIERS = [1, 2, 5, 10, 50, 100];
-    const VIP_DURATION_MS = 12 * 60 * 60 * 1000;
+    const VIP_GEM_DURATION_MS = 12 * 60 * 60 * 1000;
+    const VIP_FREE_DURATION_MS = 1 * 60 * 60 * 1000; // ۱ ساعت VIP رایگان
+    const VIP_FREE_COOLDOWN_MS = 24 * 60 * 60 * 1000; // یک بار در ۲۴ ساعت
     const VIP_GEM_COST = 20;
     const VIP_FREE_AD_GOAL = 10;
+    const FREE_AD_SPIN_REWARD = 2;
     const BOOST_DURATION_SEC = 30;
 
     const WELCOME_COINS = 25;
@@ -1804,10 +1863,8 @@
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
 
-    // آدرس وب‌هوک ربات (در صورت اتصال به Cloudflare Worker یا Apps Script اینجا قرار می‌گیرد)
     const BOT_API_ENDPOINT = "";
 
-    // پاداش ۳۰ روزه اقتصادی برای افزایش ماندگاری کاربر و سودآوری
     const MONTHLY_DAILY_REWARDS = [
       { day: 1, type: "coins", amount: 10 },
       { day: 2, type: "coins", amount: 12 },
@@ -1841,7 +1898,6 @@
       { day: 30, type: "spins", amount: 3 }
     ];
 
-    // بسته‌های خرید چرخش با استارز تلگرام
     const STARS_SPIN_PACKS = [
       { id: "sp1", spins: 15, stars: 5, discount: "" },
       { id: "sp2", spins: 45, stars: 13, discount: "10%-" },
@@ -1857,7 +1913,33 @@
 
     const BOOST_TRANSPARENT_SVG = `<svg class="slice-boost-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 46A19 19 0 0 1 30 13L27 8L42 12.5L33.5 24.5L32 18.5A14 14 0 0 0 21.5 43Z" fill="#fde047" stroke="#fef9c3" stroke-width="1.4"/><path d="M47 18.5A19 19 0 0 1 32 51" stroke="#fef9c3" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2.5 5.5"/><polygon points="34.5,18 22,35.5 31.5,35.5 29,48 42.5,29.5 33,29.5" fill="#facc15" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
-    const VIP_CROWN_SVG = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true"><ellipse cx="42" cy="68" rx="30" ry="8" fill="#b45309" stroke="#fde047" stroke-width="1.5"/><ellipse cx="42" cy="64" rx="26" ry="7" fill="#facc15" stroke="#fffbeb" stroke-width="1.5"/><path d="M18 54L13 26L30 39L42 18L54 39L71 26L66 54H18Z" fill="#facc15" stroke="#fffbeb" stroke-width="2" stroke-linejoin="round"/><path d="M42 18L54 39L71 26L66 54H42V18Z" fill="#eab308" opacity="0.55"/><circle cx="13" cy="23" r="4" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/><circle cx="42" cy="14" r="5" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/><circle cx="71" cy="23" r="4" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/><polygon points="42,35 46,42 42,49 38,42" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/><circle cx="14" cy="48" r="7" fill="#facc15" stroke="#fff" stroke-width="1.4"/><circle cx="70" cy="46" r="6" fill="#fde047" stroke="#fff" stroke-width="1.4"/></svg>`;
+    /* نشان تاج‌دار + لوگوی VIP بدون واترمارک */
+    const VIP_BADGE_CLEAN_SVG = `<svg viewBox="0 0 92 92" fill="none" aria-hidden="true">
+      <path d="M24 22L20 9L34 16L46 6L58 16L72 9L68 22H24Z" fill="#facc15" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="46" cy="54" r="31" fill="url(#vipGoldGrad)" stroke="#fef08a" stroke-width="2.5"/>
+      <circle cx="46" cy="54" r="25" fill="none" stroke="#92400e" stroke-width="1.3" opacity="0.5"/>
+      <text x="46" y="61" text-anchor="middle" fill="#1e1403" font-size="21" font-weight="900" font-family="system-ui, sans-serif" letter-spacing="1">VIP</text>
+      <defs>
+        <linearGradient id="vipGoldGrad" x1="18" y1="24" x2="74" y2="82" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fff0a8"/>
+          <stop offset="50%" stop-color="#eab308"/>
+          <stop offset="100%" stop-color="#92400e"/>
+        </linearGradient>
+      </defs>
+    </svg>`;
+
+    /* کارت معلق VIP PASS با بند زرد */
+    const VIP_PASS_CARD_SVG = `<svg viewBox="0 0 84 106" fill="none" aria-hidden="true">
+      <path d="M22 2L38 30H46L62 2H54L42 23L30 2H22Z" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>
+      <rect x="34" y="25" width="16" height="12" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+      <rect x="14" y="34" width="56" height="68" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+      <text x="42" y="49" text-anchor="middle" fill="#facc15" font-size="6.5" font-weight="900">★ ★ ★ ★ ★</text>
+      <text x="42" y="60" text-anchor="middle" fill="#fde047" font-size="9.5" font-weight="900">VIP PASS</text>
+      <line x1="21" y1="63" x2="63" y2="63" stroke="#eab308" stroke-width="1"/>
+      <text x="42" y="70" text-anchor="middle" fill="#fef08a" font-size="6" font-weight="800">ADMIT ONE</text>
+      <circle cx="42" cy="85" r="11" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+      <text x="42" y="87.5" text-anchor="middle" fill="#1e1403" font-size="7.5" font-weight="900">VIP</text>
+    </svg>`;
 
     function makeCoinSvg(clsName) {
       return `<svg class="${clsName}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#facc15" stroke="#ffffff" stroke-width="2.2"/><circle cx="32" cy="32" r="22" fill="#eab308" stroke="#fef9c3" stroke-width="1.6"/><path d="M14 31C19 22 45 22 50 31C43 27 21 27 14 31Z" fill="#fef9c3" opacity="0.88"/><circle cx="32" cy="32" r="14" fill="none" stroke="#b45309" stroke-width="1.4" opacity="0.55"/></svg>`;
@@ -1873,6 +1955,13 @@
       top: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><path d="M10 7H26V15C26 19.4 22.4 23 18 23C13.6 23 10 19.4 10 15V7Z" fill="#facc15" stroke="#92400e" stroke-width="2"/><path d="M10 10H6.5C6.5 14 8.5 16.5 10.5 17M26 10H29.5C29.5 14 27.5 16.5 25.5 17" stroke="#d97706" stroke-width="2" stroke-linecap="round"/><path d="M15 23H21L22.5 29H13.5L15 23Z" fill="#eab308" stroke="#92400e" stroke-width="1.8"/><rect x="11" y="29" width="14" height="3.5" rx="1.5" fill="#fde047" stroke="#92400e" stroke-width="1.5"/></svg>`,
       me: `<svg class="nav-custom-ico" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="12" r="6.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><path d="M7 29.5C7.5 24 12 20.5 18 20.5C24 20.5 28.5 24 29 29.5" fill="#38bdf8" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/></svg>`
     };
+
+    function formatHoursMinutes(remMs) {
+      const totalMins = Math.max(0, Math.ceil(remMs / 60000));
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      return `${h} ساعت و ${m} دقیقه`;
+    }
 
     function renderBoostGauge(now) {
       const box = document.getElementById("ui-boost-gauge");
@@ -1918,6 +2007,9 @@
         powerLbl: "قدرت استخراج (POWER)",
         remPrefix: "باقیمانده تا برداشت:",
         spinBtn: "چرخش", multPrefix: "ضریب", autoSpin: "چرخش خودکار", stopAuto: "توقف خودکار",
+        outOfSpinsTitle: "سکه و اسپین تمام شد!",
+        outOfSpinsSub: "با تماشای تبلیغ ۲ اسپین بگیرید و دوباره بچرخانید",
+        watchAdForSpinBtn: "🎬 تبلیغ (+۲ اسپین)",
         buySpinsTitle: "خرید چرخش با استارز (⭐)",
         buySpinsSub: "بسته‌های ویژه چرخش فوری با Telegram Stars",
         buySpinsBtn: "خرید ⭐",
@@ -1959,8 +2051,9 @@
         topTitle: "آمار فصل یک‌ماهه (۳۰ روز)", tabTicket: "تیکت", tabInvite: "دعوت", tabSpin: "اسپین",
         vipHeroTitle: "سکه ۲ برابر · عضویت VIP",
         vipHeroDesc: "تبلیغ، ورود روزانه و جوایز سکه دو برابر می‌شوند. سکه بیشتر، جایزه بیشتر!",
+        vipPassActiveTitle: "کارت VIP فعال شما",
         vipFreeTitle: "🎁 VIP رایگان با تماشای ۱۰ تبلیغ",
-        vipFreeSub: "با تکمیل ۱۰ تبلیغ، ۱۲ ساعت عضویت VIP رایگان فعال می‌شود",
+        vipFreeSub: "با تکمیل ۱۰ تبلیغ، ۱ ساعت VIP رایگان فعال می‌شود (۱ بار در ۲۴ ساعت)",
         coinToTonTitle: "تبدیل سکه به TON", coinToTonSub: "حداقل ۱,۰۰۰ سکه · هر ۱,۰۰۰ سکه = 0.0080 TON",
         tonToCoinTitle: "تبدیل TON به سکه", tonToCoinSub: "حداقل 0.0100 TON · هر 0.0100 TON = ۱,۰۰۰ سکه",
         tonToGemTitle: "تبدیل TON به الماس (💎)", tonToGemSub: "حداقل 0.0150 TON · هر 0.0150 TON = ۵ الماس 💎",
@@ -1993,6 +2086,9 @@
         powerLbl: "قوة التعدين (POWER)",
         remPrefix: "المتبقي للسحب:",
         spinBtn: "لف", multPrefix: "المضاعف", autoSpin: "دوران تلقائي", stopAuto: "إيقاف التلقائي",
+        outOfSpinsTitle: "انتهت العملات واللفات!",
+        outOfSpinsSub: "شاهد إعلاناً واحصل على لفتين لإكمال اللعب",
+        watchAdForSpinBtn: "🎬 إعلان (+٢ لفة)",
         buySpinsTitle: "شراء لفات بالنجوم (⭐)",
         buySpinsSub: "باقات لفات فورية عبر Telegram Stars",
         buySpinsBtn: "شراء ⭐",
@@ -2034,8 +2130,9 @@
         topTitle: "إحصائيات الموسم الشهري (٣٠ يوماً)", tabTicket: "تذاكر", tabInvite: "دعوات", tabSpin: "دوران",
         vipHeroTitle: "عملات ٢x · عضوية VIP",
         vipHeroDesc: "مكافآت الإعلانات والدخول اليومي تتضاعف مرتين!",
+        vipPassActiveTitle: "بطاقة VIP النشطة",
         vipFreeTitle: "🎁 VIP مجاني بمشاهدة ١٠ إعلانات",
-        vipFreeSub: "أكمل ١٠ إعلانات لتفعيل ١٢ ساعة VIP مجاناً",
+        vipFreeSub: "أكمل ١٠ إعلانات لتفعيل ساعة VIP مجانية (مرة كل ٢٤ ساعة)",
         coinToTonTitle: "تحويل العملات إلى TON", coinToTonSub: "الحد الأدنى ١,٠٠٠ عملة · كل ١,٠٠٠ عملة = 0.0080 TON",
         tonToCoinTitle: "تحويل TON إلى عملات", tonToCoinSub: "الحد الأدنى 0.0100 TON · كل 0.0100 TON = ١,٠٠٠ عملة",
         tonToGemTitle: "تحويل TON إلى ماس (💎)", tonToGemSub: "الحد الأدنى 0.0150 TON · كل 0.0150 TON = ٥ ماسات 💎",
@@ -2068,6 +2165,9 @@
         powerLbl: "Mining Power",
         remPrefix: "Remaining to cash out:",
         spinBtn: "SPIN", multPrefix: "Mult", autoSpin: "Auto Spin", stopAuto: "Stop Auto",
+        outOfSpinsTitle: "Out of Coins & Spins!",
+        outOfSpinsSub: "Watch an ad to claim 2 spins and keep spinning",
+        watchAdForSpinBtn: "🎬 Ad (+2 Spins)",
         buySpinsTitle: "Buy Spins with Stars (⭐)",
         buySpinsSub: "Instant spin packs via Telegram Stars",
         buySpinsBtn: "Buy ⭐",
@@ -2109,8 +2209,9 @@
         topTitle: "Monthly Season Stats (30 Days)", tabTicket: "Tickets", tabInvite: "Invites", tabSpin: "Spins",
         vipHeroTitle: "2x Coins · VIP Membership",
         vipHeroDesc: "Ads, daily check-in, and coin prizes are doubled. More coins, better rewards!",
+        vipPassActiveTitle: "Your Active VIP Pass",
         vipFreeTitle: "🎁 Free VIP by Watching 10 Ads",
-        vipFreeSub: "Watch 10 ads to unlock 12 hours of free VIP",
+        vipFreeSub: "Watch 10 ads to unlock 1h free VIP (once every 24h)",
         coinToTonTitle: "Convert Coins to TON", coinToTonSub: "Min 1,000 Coins · 1,000 Coins = 0.0080 TON",
         tonToCoinTitle: "Convert TON to Coins", tonToCoinSub: "Min 0.0100 TON · 0.0100 TON = 1,000 Coins",
         tonToGemTitle: "Convert TON to Gems (💎)", tonToGemSub: "Min 0.0150 TON · 0.0150 TON = 5 Gems 💎",
@@ -2186,6 +2287,7 @@
         ticketsEarned: 0,
         vipUntil: 0,
         vipFreeAdCount: 0,
+        lastFreeVipClaimAt: 0,
         boostUntil: 0,
         dailyStreakDay: 1,
         lastDailyClaimDay: "",
@@ -2346,7 +2448,6 @@
         state.spinsToday = 0;
         state.claimedMilestones = [];
 
-        // بررسی تداوم دوره ۳۰ روزه ورود روزانه
         if (state.lastDailyClaimDay && state.lastDailyClaimDay !== yestKey && state.lastDailyClaimDay !== todayKey) {
           state.dailyStreakDay = 1;
         }
@@ -2376,7 +2477,6 @@
       saveState();
     }
 
-    /* برگه نیم‌صفحه‌ای پاداش روزانه ۳۰ روزه */
     function openDailyCheckinModal() {
       syncTime();
       renderDailyCheckinSheet();
@@ -2463,7 +2563,6 @@
       }
     }
 
-    /* برگه خرید چرخش با استارز تلگرام */
     function openBuySpinsModal() {
       const grid = document.getElementById("ui-stars-packs-grid");
       if (grid) {
@@ -2483,7 +2582,6 @@
       const pack = STARS_SPIN_PACKS.find(x => x.id === packId);
       if (!pack) return;
 
-      // اگر وب‌هوک ربات متصل باشد، صورتحساب واقعی استارز تلگرام باز می‌شود
       if (BOT_API_ENDPOINT && tg && tg.openInvoice) {
         fetch(`${BOT_API_ENDPOINT}/create-stars-invoice`, {
           method: "POST",
@@ -2515,8 +2613,19 @@
         return;
       }
 
-      // حالت پیش‌نمایش تا زمان اتصال وب‌هوک ربات
       showToast(`بسته ${pack.spins} اسپین (${pack.stars} ⭐) آماده اتصال به ربات استارز است.`);
+    }
+
+    /* دریافت اسپین با تبلیغ وقتی سکه و اسپین تمام شده است */
+    function watchAdForSpins() {
+      playAdLoadingTransition(() => {
+        state.spins += FREE_AD_SPIN_REWARD;
+        const msg = `+${FREE_AD_SPIN_REWARD} اسپین با تماشای تبلیغ`;
+        addLog(msg);
+        saveState();
+        render();
+        showToast(msg);
+      });
     }
 
     function claimMinedCoins() {
@@ -2707,7 +2816,7 @@
         state.coins -= costCoins;
       } else {
         stopAutoSpin();
-        showToast("اسپین یا سکه کافی نیست.");
+        showToast("اسپین یا سکه کافی نیست؛ با تبلیغ اسپین بگیرید.");
         render();
         return;
       }
@@ -2758,6 +2867,7 @@
           state.gems += wonGems;
           infoMsg = `+${wonGems} 💎 (x${mult})`;
         } else if (slice.type === "ton") {
+          // دقیقاً همان مقدار نمایش‌داده‌شده روی نشانگر × ضریب به موجودی TON اضافه می‌شود
           const wonTon = +(slice.amount * mult).toFixed(5);
           state.tonBalance = +(state.tonBalance + wonTon).toFixed(5);
           infoMsg = `+${wonTon.toFixed(4)} TON (x${mult})`;
@@ -2867,7 +2977,6 @@
       });
     }
 
-    /* اجرای دو تسک جدید تب تسک */
     function handleSocialTask(kind) {
       syncTime();
       if (kind === "channel") {
@@ -2914,7 +3023,7 @@
     function activateVipWithGems() {
       if (state.gems < VIP_GEM_COST) return;
       state.gems -= VIP_GEM_COST;
-      state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_DURATION_MS;
+      state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_GEM_DURATION_MS;
       const msg = `VIP 12h (-${VIP_GEM_COST} 💎)`;
       addLog(msg);
       saveState();
@@ -2922,14 +3031,22 @@
       showToast(msg);
     }
 
-    /* تماشای ۱۰ تبلیغ برای فعال‌سازی VIP رایگان */
+    /* دریافت VIP رایگان با ۱۰ تبلیغ: ۱ ساعت و یک بار در ۲۴ ساعت */
     function watchAdForVip() {
+      const now = Date.now();
+      const cdRem = (state.lastFreeVipClaimAt || 0) + VIP_FREE_COOLDOWN_MS - now;
+      if (cdRem > 0) {
+        showToast(`VIP رایگان هر ۲۴ ساعت یک‌بار قابل دریافت است (${formatHoursMinutes(cdRem)} مانده).`);
+        return;
+      }
+
       playAdLoadingTransition(() => {
         state.vipFreeAdCount = (state.vipFreeAdCount || 0) + 1;
         if (state.vipFreeAdCount >= VIP_FREE_AD_GOAL) {
           state.vipFreeAdCount = 0;
-          state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_DURATION_MS;
-          const msg = "🎉 تبریک! ۱۲ ساعت VIP رایگان فعال شد.";
+          state.lastFreeVipClaimAt = Date.now();
+          state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_FREE_DURATION_MS;
+          const msg = "🎉 ۱ ساعت VIP رایگان فعال شد! (تا ۲۴ ساعت دیگر دوباره قابل دریافت است)";
           addLog(msg);
           saveState();
           render();
@@ -3151,8 +3268,11 @@
       const modalSpinIco = document.getElementById("ui-modal-spin-ico");
       if (modalSpinIco) modalSpinIco.innerHTML = SPIN_TRANSPARENT_SVG;
 
-      const vipCrownEl = document.getElementById("ui-vip-crown-art");
-      if (vipCrownEl) vipCrownEl.innerHTML = VIP_CROWN_SVG;
+      const vipBadgeEl = document.getElementById("ui-vip-badge-art");
+      if (vipBadgeEl) vipBadgeEl.innerHTML = VIP_BADGE_CLEAN_SVG;
+
+      const vipPassArtEl = document.getElementById("ui-vip-pass-art");
+      if (vipPassArtEl) vipPassArtEl.innerHTML = VIP_PASS_CARD_SVG;
 
       const rew3El = document.getElementById("ui-rew-3coins");
       if (rew3El) rew3El.innerHTML = dict.rew3Coins;
@@ -3217,7 +3337,9 @@
       btnUpPower.textContent = `+${GEM_POWER_GAIN} PWR (${GEM_POWER_UPGRADE_COST} 💎)`;
       btnUpPower.disabled = state.gems < GEM_POWER_UPGRADE_COST;
 
-      const vipStatusTxt = isVipActive() ? "VIP ✓" : "VIP ✕";
+      const vipActive = isVipActive();
+      const vipRemMs = Math.max(0, state.vipUntil - now);
+      const vipStatusTxt = vipActive ? `VIP (${formatHoursMinutes(vipRemMs)})` : "VIP ✕";
       const boostStatusTxt = now < state.boostUntil ? `2x (${Math.ceil((state.boostUntil - now) / 1000)}s)` : "2x ✕";
       document.getElementById("ui-goal-text").innerHTML = `${dict.remPrefix} <b dir="ltr" style="color:#0284c7">${remGoal} TON</b>`;
       document.getElementById("ui-goal-pct").textContent = `${pct}%`;
@@ -3229,6 +3351,12 @@
       document.getElementById("ui-mult-val").textContent = `x${mult}`;
       document.getElementById("ui-spin-cost-label").textContent = `${SPIN_COST_COINS * mult}`;
       document.getElementById("btn-center-spin").disabled = state.isSpinning;
+
+      /* نمایش باکس دریافت اسپین با تبلیغ وقتی سکه و اسپین برای چرخش کافی نباشد */
+      const outOfSpinsBox = document.getElementById("ui-out-of-spins-ad-box");
+      if (outOfSpinsBox) {
+        outOfSpinsBox.style.display = !canAffordMult(mult) ? "flex" : "none";
+      }
 
       const btnAuto = document.getElementById("btn-auto-spin");
       btnAuto.classList.toggle("auto-active", state.autoSpinEnabled);
@@ -3269,7 +3397,6 @@
         bAlt.disabled = state.altAdsToday >= DAILY_AD_CAP;
       }
 
-      /* وضعیت دو تسک جدید در تب تسک */
       const btnCh = document.getElementById("btn-task-channel");
       if (btnCh) {
         btnCh.textContent = state.channelTaskClaimed ? "✓" : dict.startBtn;
@@ -3342,22 +3469,38 @@
         <div class="real-stat-line"><span>🥉 ${dict.tabInvite}</span><b>${state.refsCount}</b></div>
       `;
 
-      /* وضعیت VIP و نمودار ۱۰ تبلیغ رایگان */
-      const vipHoursLeft = Math.max(0, (state.vipUntil - now) / (60 * 60 * 1000));
-      document.getElementById("ui-vip-desc").textContent = isVipActive()
-        ? `فعال تا ${vipHoursLeft.toFixed(1)} ساعت دیگر`
+      /* وضعیت VIP و کارت معلق */
+      const vipDescEl = document.getElementById("ui-vip-desc");
+      vipDescEl.textContent = vipActive
+        ? `زمان باقیمانده VIP: ${formatHoursMinutes(vipRemMs)}`
         : `${VIP_GEM_COST} 💎 · ۱۲ ساعت فعال‌سازی فوری`;
+
+      const passBoxEl = document.getElementById("ui-vip-active-pass-box");
+      const passRemEl = document.getElementById("ui-vip-remaining-hm");
+      if (passBoxEl) {
+        passBoxEl.style.display = vipActive ? "flex" : "none";
+      }
+      if (passRemEl && vipActive) {
+        passRemEl.textContent = `زمان باقیمانده: ${formatHoursMinutes(vipRemMs)}`;
+      }
+
       const btnVip = document.getElementById("btn-vip-activate");
       btnVip.textContent = `فعال‌سازی VIP (${VIP_GEM_COST} 💎)`;
       btnVip.disabled = state.gems < VIP_GEM_COST;
 
+      const freeVipCdRem = Math.max(0, (state.lastFreeVipClaimAt || 0) + VIP_FREE_COOLDOWN_MS - now);
       const vipAdCur = Math.min(VIP_FREE_AD_GOAL, state.vipFreeAdCount || 0);
       const vipAdPct = Math.round((vipAdCur / VIP_FREE_AD_GOAL) * 100);
       document.getElementById("ui-vip-free-bar").style.width = `${vipAdPct}%`;
-      document.getElementById("ui-vip-free-count").textContent = `${vipAdCur} / ${VIP_FREE_AD_GOAL}`;
+      document.getElementById("ui-vip-free-count").textContent = freeVipCdRem > 0
+        ? `بازه ۲۴ ساعته: ${formatHoursMinutes(freeVipCdRem)}`
+        : `${vipAdCur} / ${VIP_FREE_AD_GOAL}`;
       document.getElementById("ui-vip-free-pct").textContent = `${vipAdPct}%`;
       const btnVipFree = document.getElementById("btn-vip-free-ad");
-      if (btnVipFree) btnVipFree.textContent = dict.watchAdBtn;
+      if (btnVipFree) {
+        btnVipFree.textContent = freeVipCdRem > 0 ? "۲۴h ⏳" : dict.watchAdBtn;
+        btnVipFree.disabled = freeVipCdRem > 0;
+      }
 
       document.getElementById("ui-me-coins").textContent = state.coins.toLocaleString("en-US");
       document.getElementById("ui-me-gems").textContent = state.gems.toLocaleString("en-US");
