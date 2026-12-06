@@ -25,13 +25,15 @@
       --input-bg: rgba(12, 9, 5, 0.96);
       --line-border: rgba(255, 255, 255, 0.08);
       --wheel-shadow: 0 22px 38px rgba(0, 0, 0, 0.88), 0 8px 18px rgba(247, 201, 72, 0.16);
+      --sheet-bg: linear-gradient(180deg, #241b0e 0%, #140f08 100%);
+      --slot-bg: rgba(255, 255, 255, 0.04);
     }
 
     body.light-theme {
       --bg-dark: #85ced1;
       --bg-grad: radial-gradient(circle at 50% 0%, #a9dfe1 0%, #85ced1 60%, #6cbac0 100%);
       --card: rgba(247, 253, 253, 0.92);
-      --card-elev: rgba(255, 255, 255, 0.96);
+      --card-elev: rgba(255, 255, 255, 0.97);
       --gold: #b47b06;
       --gold-bright: #8a5a00;
       --gold-deep: #5c3d00;
@@ -46,6 +48,8 @@
       --input-bg: rgba(255, 255, 255, 0.94);
       --line-border: rgba(11, 36, 39, 0.12);
       --wheel-shadow: 0 22px 36px rgba(10, 48, 54, 0.45), 0 8px 16px rgba(255, 255, 255, 0.45);
+      --sheet-bg: linear-gradient(180deg, #ffffff 0%, #e7f6f7 100%);
+      --slot-bg: rgba(15, 76, 84, 0.06);
     }
 
     * {
@@ -74,13 +78,38 @@
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(100%); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes rainbowBlurSpin {
       0% { transform: rotate(0deg) scale(1.02); }
       100% { transform: rotate(1440deg) scale(1.02); }
+    }
+
+    @keyframes adOrbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes adOrbitReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes vipShimmer {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
     }
 
     .ico-3d {
@@ -322,6 +351,7 @@
       height: 9px;
       border-radius: 50%;
       background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
     }
 
     .goal-card {
@@ -371,6 +401,10 @@
       background: linear-gradient(90deg, #0284c7, #38bdf8);
       border-radius: 999px;
       transition: width 0.3s ease;
+    }
+
+    .progress-fill.vip-fill {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
     }
 
     .goal-sub {
@@ -528,7 +562,6 @@
       transition: opacity 0.35s ease;
     }
 
-    /* آیکون سکه طلایی براق با رنگ ثابت و بدون ID تکراری تا در هر دو تم کاملاً نمایان باشد */
     .coin-inline-ico {
       width: 22px;
       height: 22px;
@@ -552,7 +585,6 @@
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
     }
 
-    /* آیکون اسپین درشت‌تر */
     .slice-spin-ico {
       width: 35px;
       height: 35px;
@@ -560,7 +592,6 @@
       filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.75));
     }
 
-    /* آیکون بوست درشت‌تر */
     .slice-boost-ico {
       width: 35px;
       height: 35px;
@@ -731,6 +762,16 @@
       gap: 10px;
     }
 
+    /* کارت خرید چرخش با استارز در بخش چرخ شانس */
+    .buy-spins-promo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(247, 201, 72, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid var(--gold);
+    }
+
     .ref-box-item {
       display: flex;
       justify-content: space-between;
@@ -774,12 +815,77 @@
 
     .real-stat-line:last-child { border-bottom: none; }
 
-    .vip-banner {
-      background: var(--card-elev);
-      border: 1px solid var(--gold);
-      border-radius: 17px;
+    /* بنر VIP بهبودیافته */
+    .vip-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
+      background: linear-gradient(135deg, #2d1e07 0%, #171005 55%, #3a2709 100%);
+      border: 1.5px solid #f7c948;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 2px rgba(255, 243, 176, 0.45);
+      color: #fffbeb;
+    }
+
+    .vip-hero-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 244, 179, 0.2), transparent);
+      animation: vipShimmer 4.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .vip-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vip-hero-texts {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vip-hero-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffe885;
+      margin-bottom: 4px;
+    }
+
+    .vip-hero-desc {
+      font-size: 13px;
+      color: #e7d8b8;
+      line-height: 1.5;
+    }
+
+    .vip-crown-art {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+      animation: floatGift 3s infinite ease-in-out;
+    }
+
+    .vip-free-ad-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(247, 201, 72, 0.35);
+    }
+
+    .vip-free-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
     .stats-4 {
@@ -871,11 +977,12 @@
     .task-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .reward-txt { color: var(--gold-bright); font-weight: 800; }
 
+    /* برگه‌های نیم‌صفحه‌ای (Daily Check-in و Buy Spins Stars) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(4, 3, 2, 0.78);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(7px);
       z-index: 40;
       display: none;
       align-items: flex-end;
@@ -887,26 +994,268 @@
     .modal-sheet {
       width: 100%;
       max-width: 560px;
-      max-height: 82vh;
+      max-height: 85vh;
       overflow-y: auto;
-      background: var(--card-elev);
+      background: var(--sheet-bg);
+      color: var(--text);
       border-top: 2px solid var(--gold);
-      border-radius: 22px 22px 0 0;
-      padding: 18px 16px 26px;
-      animation: fadeSlideUp 0.2s ease;
+      border-radius: 24px 24px 0 0;
+      padding: 16px 16px 26px;
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.55);
+      animation: sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sheet-grabber {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-gold);
+      margin: 0 auto 12px;
     }
 
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .modal-title {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 900;
       color: var(--gold-bright);
+    }
+
+    /* شبکه پاداش روزانه ۳۰ روزه */
+    .daily-hero-wrap {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .daily-gift-svg {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 4px;
+      display: block;
+      animation: floatGift 2.4s infinite ease-in-out;
+      filter: drop-shadow(0 6px 12px rgba(247, 201, 72, 0.35));
+    }
+
+    .daily-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 10px 0 8px;
+      padding: 0 2px;
+    }
+
+    .daily-grid-30 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 255px;
+      overflow-y: auto;
+      padding: 4px 2px 8px;
+    }
+
+    .day-cell {
+      background: var(--slot-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 13px;
+      padding: 7px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 12px;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .day-cell.day-today {
+      border: 2px solid var(--gold);
+      background: rgba(247, 201, 72, 0.18);
+      box-shadow: 0 0 14px rgba(247, 201, 72, 0.32);
+      transform: scale(1.03);
+    }
+
+    .day-cell.day-claimed {
+      opacity: 0.65;
+      border-color: #22c55e;
+    }
+
+    .day-cell.day-milestone {
+      background: linear-gradient(180deg, rgba(247, 201, 72, 0.18), rgba(56, 189, 248, 0.14));
+    }
+
+    .day-num {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .day-val {
+      font-weight: 900;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* بسته‌های خرید چرخش با استارز */
+    .stars-pack-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .stars-pack-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .stars-pack-card:active {
+      transform: scale(0.97);
+    }
+
+    .pack-badge {
+      position: absolute;
+      top: 8px;
+      inset-inline-start: 8px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 8px;
+    }
+
+    .pack-spins-amt {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 6px 0 8px;
+      color: var(--text);
+    }
+
+    .pack-star-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #ffe885, #eab308);
+      color: #161004;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* پنجره انیمیشن مکث لحظه‌ای لود شدن تبلیغ */
+    .ad-loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 3, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .ad-loader-overlay.open {
+      display: flex;
+    }
+
+    .ad-loader-card {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      background: var(--card-elev);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 28px 20px 22px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(247, 201, 72, 0.22);
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    .ad-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .ad-corner.tl { top: 10px; left: 10px; border-width: 2.5px 0 0 2.5px; border-radius: 4px 0 0 0; }
+    .ad-corner.tr { top: 10px; right: 10px; border-width: 2.5px 2.5px 0 0; border-radius: 0 4px 0 0; }
+    .ad-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 4px; }
+    .ad-corner.br { bottom: 10px; right: 10px; border-width: 0 2.5px 2.5px 0; border-radius: 0 0 4px 0; }
+
+    .ad-orbit-box {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ad-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px dashed var(--gold);
+      animation: adOrbitSpin 2.4s linear infinite;
+    }
+
+    .ad-ring-inner {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: #38bdf8;
+      border-bottom-color: #ffe885;
+      animation: adOrbitReverse 1.2s linear infinite;
+    }
+
+    .ad-core-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #facc15 60%, #b45309);
+      box-shadow: 0 0 14px #facc15;
+    }
+
+    .ad-loader-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(128, 128, 128, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .ad-loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #eab308, #ffe885);
+      border-radius: 999px;
+      transition: width 0.1s linear;
     }
 
     .bottom-nav {
@@ -966,7 +1315,7 @@
       border-radius: 14px;
       font-size: 14px;
       font-weight: 800;
-      z-index: 60;
+      z-index: 80;
       display: none;
       max-width: 92%;
       text-align: center;
@@ -1005,6 +1354,26 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- انیمیشن مکث لحظه‌ای لود شدن تبلیغ -->
+  <div class="ad-loader-overlay" id="ad-loader-overlay">
+    <div class="ad-loader-card">
+      <span class="ad-corner tl"></span>
+      <span class="ad-corner tr"></span>
+      <span class="ad-corner bl"></span>
+      <span class="ad-corner br"></span>
+      <div class="ad-orbit-box">
+        <div class="ad-ring-outer"></div>
+        <div class="ad-ring-inner"></div>
+        <div class="ad-core-dot"></div>
+      </div>
+      <div style="font-size:17px; font-weight:900; color:var(--gold-bright);" data-i18n="adLoadingTitle">در حال بارگذاری تبلیغ</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:4px;" data-i18n="adLoadingSub">لطفاً چند لحظه صبر کنید...</div>
+      <div class="ad-loader-bar-track">
+        <div class="ad-loader-bar-fill" id="ad-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <section class="section active" id="tab-spin">
       <div class="live-banner" onclick="openInfoModal('log')">
@@ -1031,7 +1400,11 @@
       </div>
 
       <div class="quick-4">
-        <button class="quick-btn" onclick="claimDailyBonus()"><span class="quick-ico">🎁</span><span data-i18n="qBonus">بونوس</span></button>
+        <button class="quick-btn" onclick="openDailyCheckinModal()">
+          <span class="dot-alert" id="daily-bonus-dot"></span>
+          <span class="quick-ico">🎁</span>
+          <span data-i18n="qBonus">بونوس</span>
+        </button>
         <button class="quick-btn" onclick="switchTabByName('tasks')"><span class="dot-alert"></span><span class="quick-ico">🚩</span><span data-i18n="qQuests">مأموریت</span></button>
         <button class="quick-btn" onclick="openInfoModal('goals')"><span class="quick-ico">🎯</span><span data-i18n="qGoals">اهداف</span></button>
         <button class="quick-btn" onclick="openInfoModal('rewards')"><span class="quick-ico">💎</span><span data-i18n="qRewards">پاداش‌ها</span></button>
@@ -1090,6 +1463,18 @@
         </button>
       </div>
 
+      <!-- خرید چرخش با استارز در قسمت چرخ شانس -->
+      <div class="card buy-spins-promo">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="ui-buy-spin-card-ico"></div>
+          <div>
+            <div class="card-title" data-i18n="buySpinsTitle">خرید چرخش با استارز (⭐)</div>
+            <div class="card-sub" data-i18n="buySpinsSub">بسته‌های ویژه چرخش فوری با Telegram Stars</div>
+          </div>
+        </div>
+        <button class="gold-btn" onclick="openBuySpinsModal()" data-i18n="buySpinsBtn">خرید ⭐</button>
+      </div>
+
       <div class="card invite-strip">
         <div>
           <div class="card-title" data-i18n="dailyInviteTitle">دعوت برای چرخش اضافه (۱ بار در روز)</div>
@@ -1119,6 +1504,26 @@
           <div class="task-meta"><span class="reward-txt" id="ui-rew-2coins"></span> · <span id="ui-altad-count">0/10</span></div>
         </div>
         <button id="btn-ad-alt" onclick="handleAdTaskClick('alt')"></button>
+      </div>
+
+      <!-- دو تسک جدید اضافه شده در تب تسک -->
+      <div class="group-label" data-i18n="socialTasksGroup">مأموریت‌های ویژه و شبکه‌های اجتماعی</div>
+      <div class="task-row">
+        <div class="task-icon" style="background:rgba(56,189,248,0.2);">✈️</div>
+        <div class="task-info">
+          <div class="task-name" data-i18n="taskUpdatesTitle">به‌روزرسانی‌ها را ببینید</div>
+          <div class="task-meta"><span class="reward-txt" id="ui-rew-20coins"></span> · <span data-i18n="taskUpdatesSub">عضویت در کانال اخبار و کدها</span></div>
+        </div>
+        <button id="btn-task-channel" onclick="handleSocialTask('channel')"></button>
+      </div>
+
+      <div class="task-row">
+        <div class="task-icon" style="background:rgba(168,85,247,0.2);">🔗</div>
+        <div class="task-info">
+          <div class="task-name" data-i18n="taskShareTitle">با دوستان به اشتراک بگذارید</div>
+          <div class="task-meta"><span class="reward-txt" id="ui-rew-15coins"></span> · <span data-i18n="taskShareSub">ارسال دعوت‌نامه به یک دوست یا گروه</span></div>
+        </div>
+        <button id="btn-task-share" onclick="handleSocialTask('share')"></button>
       </div>
 
       <div class="group-label" data-i18n="milestonesGroup">۱۰ مرحله پاداش امروز (شروع از ۵ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)</div>
@@ -1166,10 +1571,35 @@
     </section>
 
     <section class="section" id="tab-me">
-      <div class="vip-banner">
-        <div class="card-title" style="font-size:17px;" data-i18n="vipTitle">👑 عضویت VIP (تا ۱۲ ساعت · ۲ برابر سکه)</div>
-        <div class="card-sub" id="ui-vip-desc"></div>
-        <button class="gold-btn" style="width:100%; margin-top:10px;" id="btn-vip-activate" onclick="activateVipWithGems()"></button>
+      <!-- بنر VIP جدید و بهبودیافته + دریافت رایگان با ۱۰ تبلیغ -->
+      <div class="vip-hero-card">
+        <div class="vip-hero-top">
+          <div class="vip-hero-texts">
+            <div class="vip-hero-title" data-i18n="vipHeroTitle">سکه ۲ برابر · عضویت VIP</div>
+            <div class="vip-hero-desc" data-i18n="vipHeroDesc">تبلیغ، ورود روزانه و جوایز سکه دو برابر می‌شوند. سکه بیشتر، جایزه بیشتر!</div>
+            <div style="font-size:12px; color:#fde047; font-weight:800; margin-top:4px;" id="ui-vip-desc"></div>
+          </div>
+          <div class="vip-crown-art" id="ui-vip-crown-art"></div>
+        </div>
+
+        <button class="gold-btn" style="width:100%; margin-top:12px;" id="btn-vip-activate" onclick="activateVipWithGems()"></button>
+
+        <div class="vip-free-ad-box">
+          <div class="vip-free-row">
+            <div>
+              <div style="font-size:14px; font-weight:900; color:#ffe885;" data-i18n="vipFreeTitle">🎁 VIP رایگان با تماشای ۱۰ تبلیغ</div>
+              <div style="font-size:12px; color:#e7d8b8;" data-i18n="vipFreeSub">با تکمیل ۱۰ تبلیغ، ۱۲ ساعت عضویت VIP رایگان فعال می‌شود</div>
+            </div>
+            <button class="gold-btn" style="padding:8px 12px; font-size:13px;" id="btn-vip-free-ad" onclick="watchAdForVip()"></button>
+          </div>
+          <div class="progress-track" style="height:10px; background:rgba(255,255,255,0.16);">
+            <div class="progress-fill vip-fill" id="ui-vip-free-bar"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#fde047; font-weight:800; margin-top:5px;">
+            <span id="ui-vip-free-count">0 / 10</span>
+            <span id="ui-vip-free-pct">0%</span>
+          </div>
+        </div>
       </div>
 
       <div class="stats-4">
@@ -1252,13 +1682,78 @@
     </section>
   </div>
 
-  <div class="modal-backdrop" id="info-modal" onclick="onModalBackdrop(event)">
+  <!-- مودال عمومی اطلاعات -->
+  <div class="modal-backdrop" id="info-modal" onclick="onModalBackdrop(event, 'info-modal')">
     <div class="modal-sheet">
+      <div class="sheet-grabber"></div>
       <div class="modal-head">
         <span class="modal-title" id="ui-modal-title"></span>
-        <button style="width:36px; height:36px; padding:0; border-radius:999px;" onclick="closeInfoModal()">✕</button>
+        <button style="width:36px; height:36px; padding:0; border-radius:999px;" onclick="closeModalById('info-modal')">✕</button>
       </div>
       <div class="card-sub" id="ui-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- برگه نیم‌صفحه‌ای پاداش ورود روزانه (دوره ۳۰ روزه) -->
+  <div class="modal-backdrop" id="daily-checkin-modal" onclick="onModalBackdrop(event, 'daily-checkin-modal')">
+    <div class="modal-sheet">
+      <div class="sheet-grabber"></div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button style="width:36px; height:36px; padding:0; border-radius:999px;" onclick="closeModalById('daily-checkin-modal')">✕</button>
+      </div>
+
+      <div class="daily-hero-wrap">
+        <svg class="daily-gift-svg" viewBox="0 0 64 64" fill="none">
+          <rect x="12" y="26" width="40" height="30" rx="5" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+          <rect x="9" y="19" width="46" height="9" rx="3" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+          <rect x="29" y="19" width="6" height="37" fill="#ef4444"/>
+          <path d="M32 19C25 19 20 14 23 10C26 7 31 12 32 19Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+          <path d="M32 19C39 19 44 14 41 10C38 7 33 12 32 19Z" fill="#f87171" stroke="#b91c1c" stroke-width="1.5"/>
+        </svg>
+        <div class="modal-title" style="font-size:20px;" data-i18n="dailyTitle">پاداش ورود روزانه</div>
+        <div class="card-sub" style="font-size:13px;" data-i18n="dailySub">هر روز سر بزنید تا پاداش بیشتری بگیرید؛ یک روز غیبت دوره را از نو شروع می‌کند.</div>
+      </div>
+
+      <div class="daily-meta-bar">
+        <span id="ui-daily-week-lbl">هفته ۱ از ۴</span>
+        <span id="ui-daily-day-lbl">روز ۱ از ۳۰</span>
+      </div>
+
+      <div class="daily-grid-30" id="ui-daily-grid-30"></div>
+
+      <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px;">
+        <button class="gold-btn" id="btn-daily-claim-2x" onclick="claimMonthlyDailyBonus(true)"></button>
+        <button style="padding:10px; font-size:14px;" id="btn-daily-claim-1x" onclick="claimMonthlyDailyBonus(false)"></button>
+        <button style="background:transparent; border-color:var(--border-gold); padding:10px;" onclick="closeModalById('daily-checkin-modal')" data-i18n="laterBtn">بعداً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- برگه نیم‌صفحه‌ای خرید چرخش با استارز -->
+  <div class="modal-backdrop" id="buy-spins-modal" onclick="onModalBackdrop(event, 'buy-spins-modal')">
+    <div class="modal-sheet">
+      <div class="sheet-grabber"></div>
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="ui-modal-spin-ico"></span>
+          <div>
+            <div class="modal-title" data-i18n="buySpinsModalTitle">خرید چرخش با ستاره تلگرام</div>
+            <div style="font-size:12px; color:var(--muted);" data-i18n="buySpinsModalSub">گردونه را بیشتر بچرخانید و شانس جوایز را بالا ببرید</div>
+          </div>
+        </div>
+        <button style="width:36px; height:36px; padding:0; border-radius:999px;" onclick="closeModalById('buy-spins-modal')">✕</button>
+      </div>
+
+      <div style="background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:9px; text-align:center; font-weight:900; font-size:14px; color:var(--gold-bright);">
+        ⭐ Telegram Stars
+      </div>
+
+      <div class="stars-pack-grid" id="ui-stars-packs-grid"></div>
+
+      <div class="card-sub" style="font-size:12px; text-align:center;" data-i18n="buySpinsFooter">
+        پس از تأیید پرداخت استارز تلگرام، چرخش‌ها بلافاصله به حساب شما اضافه می‌شوند.
+      </div>
+      <button style="width:100%; margin-top:10px;" onclick="closeModalById('buy-spins-modal')" data-i18n="closeBtn">بستن</button>
     </div>
   </div>
 
@@ -1267,7 +1762,7 @@
     <button class="nav-btn" id="nav-share" onclick="switchTabByName('share')"><span class="nav-ico" id="nav-share-ico"></span><span data-i18n="navShare">دعوت</span></button>
     <button class="nav-btn active" id="nav-spin" onclick="switchTabByName('spin')"><span class="nav-ico" id="nav-spin-ico"></span><span data-i18n="navSpin">چرخش</span></button>
     <button class="nav-btn" id="nav-top" onclick="switchTabByName('top')"><span class="nav-ico" id="nav-top-ico"></span><span data-i18n="navTop">رتبه</span></button>
-    <button class="nav-btn" id="nav-me" onclick="switchTabByName('me')"><span class="nav-ico" id="nav-me-ico"></span><span data-i18n="navMe">من</span></button>
+    <button class="nav-btn" id="nav-me" onclick="switchTabByName('me')"><span class="nav-ico" id="nav-me-ico"></span><span data-i18n="navMe">کیف و VIP</span></button>
   </nav>
 
   <script>
@@ -1277,7 +1772,7 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "royal_gold_diamond_v18";
+    const STORAGE_KEY = "royal_gold_diamond_v19";
     const DAY_MS = 24 * 60 * 60 * 1000;
     const SEASON_MS = 30 * DAY_MS;
     const DAILY_AD_CAP = 10;
@@ -1286,6 +1781,7 @@
     const SPIN_MULTIPLIERS = [1, 2, 5, 10, 50, 100];
     const VIP_DURATION_MS = 12 * 60 * 60 * 1000;
     const VIP_GEM_COST = 20;
+    const VIP_FREE_AD_GOAL = 10;
     const BOOST_DURATION_SEC = 30;
 
     const WELCOME_COINS = 25;
@@ -1308,19 +1804,61 @@
     const CASH_OUT_GOAL = 0.15;
     const WITHDRAW_FEE_TON = 0.02;
 
-    // آیکون TON از نمای مستقیم (روبه‌رو) بدون <defs> تکراری
+    // آدرس وب‌هوک ربات (در صورت اتصال به Cloudflare Worker یا Apps Script اینجا قرار می‌گیرد)
+    const BOT_API_ENDPOINT = "";
+
+    // پاداش ۳۰ روزه اقتصادی برای افزایش ماندگاری کاربر و سودآوری
+    const MONTHLY_DAILY_REWARDS = [
+      { day: 1, type: "coins", amount: 10 },
+      { day: 2, type: "coins", amount: 12 },
+      { day: 3, type: "coins", amount: 15 },
+      { day: 4, type: "coins", amount: 18 },
+      { day: 5, type: "coins", amount: 20 },
+      { day: 6, type: "coins", amount: 22 },
+      { day: 7, type: "spins", amount: 1 },
+      { day: 8, type: "coins", amount: 12 },
+      { day: 9, type: "coins", amount: 14 },
+      { day: 10, type: "coins", amount: 16 },
+      { day: 11, type: "coins", amount: 18 },
+      { day: 12, type: "coins", amount: 20 },
+      { day: 13, type: "coins", amount: 24 },
+      { day: 14, type: "spins", amount: 1 },
+      { day: 15, type: "coins", amount: 15 },
+      { day: 16, type: "coins", amount: 18 },
+      { day: 17, type: "coins", amount: 20 },
+      { day: 18, type: "coins", amount: 22 },
+      { day: 19, type: "coins", amount: 25 },
+      { day: 20, type: "coins", amount: 28 },
+      { day: 21, type: "spins", amount: 2 },
+      { day: 22, type: "coins", amount: 20 },
+      { day: 23, type: "coins", amount: 22 },
+      { day: 24, type: "coins", amount: 25 },
+      { day: 25, type: "coins", amount: 28 },
+      { day: 26, type: "coins", amount: 30 },
+      { day: 27, type: "coins", amount: 32 },
+      { day: 28, type: "coins", amount: 35 },
+      { day: 29, type: "gems", amount: 2 },
+      { day: 30, type: "spins", amount: 3 }
+    ];
+
+    // بسته‌های خرید چرخش با استارز تلگرام
+    const STARS_SPIN_PACKS = [
+      { id: "sp1", spins: 15, stars: 5, discount: "" },
+      { id: "sp2", spins: 45, stars: 13, discount: "10%-" },
+      { id: "sp3", spins: 120, stars: 30, discount: "20%-" },
+      { id: "sp4", spins: 300, stars: 65, discount: "30%-" }
+    ];
+
     const TON_FRONT_SVG = `<svg class="ton-front-ico" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.6"/><path d="M8.5 10.5H23.5C24.7 10.5 25.4 11.8 24.8 12.8L17.1 25.6C16.6 26.4 15.4 26.4 14.9 25.6L7.2 12.8C6.6 11.8 7.3 10.5 8.5 10.5Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/><path d="M16 10.5V26" stroke="#0ea5e9" stroke-width="1.8"/></svg>`;
 
-    // تلاش مجدد
     const RETRY_TRANSPARENT_SVG = `<svg class="slice-retry-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/><circle cx="32" cy="32" r="22.5" fill="#2563eb" stroke="#0f172a" stroke-width="1.4"/><path d="M20 27.5A13 13 0 0 1 42.5 21.5L45.5 18.5L47.5 30.5L35.5 28.5L38.5 25.5A8.5 8.5 0 0 0 24.5 29.5Z" fill="#ffffff"/><path d="M22.5 39.5L26.5 37.5A8.5 8.5 0 0 0 30.5 40.2L29.5 44.5A13 13 0 0 1 22.5 39.5ZM32.5 40.6A8.5 8.5 0 0 0 35.8 39.6L38 43.3A13 13 0 0 1 32.5 44.9V40.6ZM38.2 38A8.5 8.5 0 0 0 40.2 35.6L43.8 37.6A13 13 0 0 1 40.3 41.4L38.2 38Z" fill="#f1f5f9"/></svg>`;
 
-    // اسپین (درشت‌تر)
     const SPIN_TRANSPARENT_SVG = `<svg class="slice-spin-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="34" r="25" fill="#ffffff" stroke="#1e293b" stroke-width="3"/><path d="M32 34L32 13A21 21 0 0 1 50.2 23.5Z" fill="#fb923c"/><path d="M32 34L50.2 23.5A21 21 0 0 1 50.2 44.5Z" fill="#ef4444"/><path d="M32 34L50.2 44.5A21 21 0 0 1 32 55Z" fill="#f472b6"/><path d="M32 34L32 55A21 21 0 0 1 13.8 44.5Z" fill="#8b5cf6"/><path d="M32 34L13.8 44.5A21 21 0 0 1 13.8 23.5Z" fill="#38bdf8"/><path d="M32 34L13.8 23.5A21 21 0 0 1 23 14.8Z" fill="#2dd4bf"/><path d="M32 34L23 14.8A21 21 0 0 1 32 13Z" fill="#facc15"/><circle cx="32" cy="34" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/><path d="M24.5 5H39.5L32 17.5Z" fill="#facc15" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 
-    // بوست (درشت‌تر)
     const BOOST_TRANSPARENT_SVG = `<svg class="slice-boost-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M17 46A19 19 0 0 1 30 13L27 8L42 12.5L33.5 24.5L32 18.5A14 14 0 0 0 21.5 43Z" fill="#fde047" stroke="#fef9c3" stroke-width="1.4"/><path d="M47 18.5A19 19 0 0 1 32 51" stroke="#fef9c3" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2.5 5.5"/><polygon points="34.5,18 22,35.5 31.5,35.5 29,48 42.5,29.5 33,29.5" fill="#facc15" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
-    // سکه طلایی درخشان بدون <defs> تکراری تا در هر دو تم کاملاً واضح دیده شود
+    const VIP_CROWN_SVG = `<svg viewBox="0 0 84 84" fill="none" aria-hidden="true"><ellipse cx="42" cy="68" rx="30" ry="8" fill="#b45309" stroke="#fde047" stroke-width="1.5"/><ellipse cx="42" cy="64" rx="26" ry="7" fill="#facc15" stroke="#fffbeb" stroke-width="1.5"/><path d="M18 54L13 26L30 39L42 18L54 39L71 26L66 54H18Z" fill="#facc15" stroke="#fffbeb" stroke-width="2" stroke-linejoin="round"/><path d="M42 18L54 39L71 26L66 54H42V18Z" fill="#eab308" opacity="0.55"/><circle cx="13" cy="23" r="4" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/><circle cx="42" cy="14" r="5" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/><circle cx="71" cy="23" r="4" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/><polygon points="42,35 46,42 42,49 38,42" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2"/><circle cx="14" cy="48" r="7" fill="#facc15" stroke="#fff" stroke-width="1.4"/><circle cx="70" cy="46" r="6" fill="#fde047" stroke="#fff" stroke-width="1.4"/></svg>`;
+
     function makeCoinSvg(clsName) {
       return `<svg class="${clsName}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#facc15" stroke="#ffffff" stroke-width="2.2"/><circle cx="32" cy="32" r="22" fill="#eab308" stroke="#fef9c3" stroke-width="1.6"/><path d="M14 31C19 22 45 22 50 31C43 27 21 27 14 31Z" fill="#fef9c3" opacity="0.88"/><circle cx="32" cy="32" r="14" fill="none" stroke="#b45309" stroke-width="1.4" opacity="0.55"/></svg>`;
     }
@@ -1373,20 +1911,39 @@
       fa: {
         dir: "rtl",
         coinsLabel: "سکه", gemsLabel: "الماس", spinsLabel: "اسپین",
-        navTasks: "تسک", navShare: "دعوت", navSpin: "چرخش", navTop: "رتبه", navMe: "من",
+        navTasks: "تسک", navShare: "دعوت", navSpin: "چرخش", navTop: "رتبه", navMe: "کیف و VIP",
         qBonus: "بونوس", qQuests: "مأموریت", qGoals: "اهداف", qRewards: "پاداش‌ها",
         levelLabel: "سطح", mineCycleLbl: "دوره استخراج",
         minedBalanceLbl: "سکه استخراج‌شده", claimMinedBtn: "برداشت استخراج",
         powerLbl: "قدرت استخراج (POWER)",
         remPrefix: "باقیمانده تا برداشت:",
         spinBtn: "چرخش", multPrefix: "ضریب", autoSpin: "چرخش خودکار", stopAuto: "توقف خودکار",
+        buySpinsTitle: "خرید چرخش با استارز (⭐)",
+        buySpinsSub: "بسته‌های ویژه چرخش فوری با Telegram Stars",
+        buySpinsBtn: "خرید ⭐",
+        buySpinsModalTitle: "خرید چرخش با ستاره تلگرام",
+        buySpinsModalSub: "گردونه را بیشتر بچرخانید و شانس جوایز را بالا ببرید",
+        buySpinsFooter: "پس از تأیید پرداخت استارز تلگرام، چرخش‌ها بلافاصله به حساب شما اضافه می‌شوند.",
+        closeBtn: "بستن",
+        dailyTitle: "پاداش ورود روزانه",
+        dailySub: "هر روز سر بزنید تا پاداش بیشتری بگیرید؛ یک روز غیبت دوره را از نو شروع می‌کند.",
+        laterBtn: "بعداً",
+        adLoadingTitle: "در حال بارگذاری تبلیغ",
+        adLoadingSub: "لطفاً چند لحظه صبر کنید...",
         dailyInviteTitle: "دعوت برای چرخش اضافه (۱ بار در روز)", inviteBtn: "دعوت + تبلیغ",
         dailyInviteReady: "امروز آماده است (ابتدا تبلیغ نمایش داده می‌شود)",
         dailyInviteDone: "امروز استفاده شده است؛ فردا دوباره فعال می‌شود.",
         adsGroup: "تماشای تبلیغ و برداشت سکه (تایمر ۱۵ ثانیه‌ای جداگانه)",
         adGramTitle: "تبلیغ AdsGram", altAdTitle: "تبلیغ مکمل",
         rew3Coins: `+3 ${COIN_INLINE_SVG}`, rew2Coins: `+2 ${COIN_INLINE_SVG}`,
+        rew20Coins: `+20 ${COIN_INLINE_SVG}`, rew15Coins: `+15 ${COIN_INLINE_SVG}`,
         watchAdBtn: "مشاهده تبلیغ", claimCoinBtn: "برداشت سکه",
+        socialTasksGroup: "مأموریت‌های ویژه و شبکه‌های اجتماعی",
+        taskUpdatesTitle: "به‌روزرسانی‌ها را ببینید",
+        taskUpdatesSub: "عضویت در کانال اخبار و کدها",
+        taskShareTitle: "با دوستان به اشتراک بگذارید",
+        taskShareSub: "ارسال دعوت‌نامه به یک دوست یا گروه",
+        startBtn: "شروع",
         milestonesGroup: "۱۰ مرحله پاداش امروز (شروع از ۵ تبلیغ · مرحله ۱۰ ویژه ۲۰۰ چرخش)",
         adMilestoneName: "تماشای تبلیغ امروز",
         spinMilestone200Name: "۲۰۰ چرخش چرخ شانس",
@@ -1400,7 +1957,10 @@
         refEarnedCoinsLbl: "سکه کسب‌شده از زیرمجموعه‌ها",
         noReferrals: "هنوز زیرمجموعه‌ای ثبت نشده است.",
         topTitle: "آمار فصل یک‌ماهه (۳۰ روز)", tabTicket: "تیکت", tabInvite: "دعوت", tabSpin: "اسپین",
-        vipTitle: "👑 عضویت VIP (تا ۱۲ ساعت · ۲ برابر سکه)",
+        vipHeroTitle: "سکه ۲ برابر · عضویت VIP",
+        vipHeroDesc: "تبلیغ، ورود روزانه و جوایز سکه دو برابر می‌شوند. سکه بیشتر، جایزه بیشتر!",
+        vipFreeTitle: "🎁 VIP رایگان با تماشای ۱۰ تبلیغ",
+        vipFreeSub: "با تکمیل ۱۰ تبلیغ، ۱۲ ساعت عضویت VIP رایگان فعال می‌شود",
         coinToTonTitle: "تبدیل سکه به TON", coinToTonSub: "حداقل ۱,۰۰۰ سکه · هر ۱,۰۰۰ سکه = 0.0080 TON",
         tonToCoinTitle: "تبدیل TON به سکه", tonToCoinSub: "حداقل 0.0100 TON · هر 0.0100 TON = ۱,۰۰۰ سکه",
         tonToGemTitle: "تبدیل TON به الماس (💎)", tonToGemSub: "حداقل 0.0150 TON · هر 0.0150 TON = ۵ الماس 💎",
@@ -1426,20 +1986,39 @@
       ar: {
         dir: "rtl",
         coinsLabel: "عملات", gemsLabel: "ماسات", spinsLabel: "لفات",
-        navTasks: "مهام", navShare: "دعوة", navSpin: "دوران", navTop: "الترتيب", navMe: "حسابي",
+        navTasks: "مهام", navShare: "دعوة", navSpin: "دوران", navTop: "الترتيب", navMe: "حساب VIP",
         qBonus: "مكافأة", qQuests: "مهام", qGoals: "الأهداف", qRewards: "المكافآت",
         levelLabel: "المستوى", mineCycleLbl: "دورة التعدين",
         minedBalanceLbl: "العملات المعدّنة", claimMinedBtn: "استلام التعدين",
         powerLbl: "قوة التعدين (POWER)",
         remPrefix: "المتبقي للسحب:",
         spinBtn: "لف", multPrefix: "المضاعف", autoSpin: "دوران تلقائي", stopAuto: "إيقاف التلقائي",
+        buySpinsTitle: "شراء لفات بالنجوم (⭐)",
+        buySpinsSub: "باقات لفات فورية عبر Telegram Stars",
+        buySpinsBtn: "شراء ⭐",
+        buySpinsModalTitle: "شراء لفات بنجوم تيليجرام",
+        buySpinsModalSub: "أدر العجلة أكثر وزد فرصك في الفوز",
+        buySpinsFooter: "تُضاف اللفات فوراً إلى حسابك بعد تأكيد الدفع بالنجوم.",
+        closeBtn: "إغلاق",
+        dailyTitle: "مكافأة الدخول اليومي",
+        dailySub: "سجّل دخولك يومياً لزيادة المكافأة؛ تفويت يوم يعيد الدورة من البداية.",
+        laterBtn: "لاحقاً",
+        adLoadingTitle: "جاري تحميل الإعلان",
+        adLoadingSub: "يرجى الانتظار لحظات...",
         dailyInviteTitle: "دعوة للفة إضافية (مرة واحدة يومياً)", inviteBtn: "دعوة + إعلان",
         dailyInviteReady: "متاح اليوم (يتم عرض إعلان أولاً)",
         dailyInviteDone: "تم الاستخدام اليوم؛ يعود غداً.",
         adsGroup: "مشاهدة الإعلان واستلام العملات (مؤقت ١٥ ثانية مستقل)",
         adGramTitle: "إعلان AdsGram", altAdTitle: "إعلان بديل",
         rew3Coins: `+3 ${COIN_INLINE_SVG}`, rew2Coins: `+2 ${COIN_INLINE_SVG}`,
+        rew20Coins: `+20 ${COIN_INLINE_SVG}`, rew15Coins: `+15 ${COIN_INLINE_SVG}`,
         watchAdBtn: "مشاهدة الإعلان", claimCoinBtn: "استلام العملات",
+        socialTasksGroup: "مهام خاصة ومجتمعية",
+        taskUpdatesTitle: "شاهد التحديثات",
+        taskUpdatesSub: "انضم لقناة الأخبار والأكواد",
+        taskShareTitle: "شارك مع الأصدقاء",
+        taskShareSub: "أرسل رابط الدعوة لصديق أو مجموعة",
+        startBtn: "ابدأ",
         milestonesGroup: "١٠ مراحل مكافآت اليوم (تبدأ من ٥ إعلانات · المرحلة ١٠ لـ ٢٠٠ لفة)",
         adMilestoneName: "مشاهدة إعلانات اليوم",
         spinMilestone200Name: "٢٠٠ لفة في عجلة الحظ",
@@ -1453,7 +2032,10 @@
         refEarnedCoinsLbl: "العملات المكتسبة من الإحالات",
         noReferrals: "لا توجد إحالات مسجلة حتى الآن.",
         topTitle: "إحصائيات الموسم الشهري (٣٠ يوماً)", tabTicket: "تذاكر", tabInvite: "دعوات", tabSpin: "دوران",
-        vipTitle: "👑 عضوية VIP (حتى ١٢ ساعة · عملات ٢x)",
+        vipHeroTitle: "عملات ٢x · عضوية VIP",
+        vipHeroDesc: "مكافآت الإعلانات والدخول اليومي تتضاعف مرتين!",
+        vipFreeTitle: "🎁 VIP مجاني بمشاهدة ١٠ إعلانات",
+        vipFreeSub: "أكمل ١٠ إعلانات لتفعيل ١٢ ساعة VIP مجاناً",
         coinToTonTitle: "تحويل العملات إلى TON", coinToTonSub: "الحد الأدنى ١,٠٠٠ عملة · كل ١,٠٠٠ عملة = 0.0080 TON",
         tonToCoinTitle: "تحويل TON إلى عملات", tonToCoinSub: "الحد الأدنى 0.0100 TON · كل 0.0100 TON = ١,٠٠٠ عملة",
         tonToGemTitle: "تحويل TON إلى ماس (💎)", tonToGemSub: "الحد الأدنى 0.0150 TON · كل 0.0150 TON = ٥ ماسات 💎",
@@ -1479,20 +2061,39 @@
       en: {
         dir: "ltr",
         coinsLabel: "Coins", gemsLabel: "Gems", spinsLabel: "Spins",
-        navTasks: "Tasks", navShare: "Invite", navSpin: "Spin", navTop: "Ranks", navMe: "Me",
+        navTasks: "Tasks", navShare: "Invite", navSpin: "Spin", navTop: "Ranks", navMe: "Wallet",
         qBonus: "Bonus", qQuests: "Quests", qGoals: "Goals", qRewards: "Rewards",
         levelLabel: "Level", mineCycleLbl: "Mining Cycle",
         minedBalanceLbl: "Mined Coins", claimMinedBtn: "Claim Mined",
         powerLbl: "Mining Power",
         remPrefix: "Remaining to cash out:",
         spinBtn: "SPIN", multPrefix: "Mult", autoSpin: "Auto Spin", stopAuto: "Stop Auto",
+        buySpinsTitle: "Buy Spins with Stars (⭐)",
+        buySpinsSub: "Instant spin packs via Telegram Stars",
+        buySpinsBtn: "Buy ⭐",
+        buySpinsModalTitle: "Buy Spins with Telegram Stars",
+        buySpinsModalSub: "Spin more and boost your reward chances",
+        buySpinsFooter: "Spins are credited immediately after Telegram Stars payment.",
+        closeBtn: "Close",
+        dailyTitle: "Daily Check-in Bonus",
+        dailySub: "Check in daily to increase rewards; missing a day resets the 30-day cycle.",
+        laterBtn: "Later",
+        adLoadingTitle: "Loading Ad",
+        adLoadingSub: "Please wait a moment...",
         dailyInviteTitle: "Daily Bonus Spin Invite (1x / Day)", inviteBtn: "Invite + Ad",
         dailyInviteReady: "Available today (ad plays before reward)",
         dailyInviteDone: "Used today; resets tomorrow.",
         adsGroup: "Watch Ad & Claim Coins (Separate 15s Cooldowns)",
         adGramTitle: "AdsGram Ad", altAdTitle: "Alternate Ad",
         rew3Coins: `+3 ${COIN_INLINE_SVG}`, rew2Coins: `+2 ${COIN_INLINE_SVG}`,
+        rew20Coins: `+20 ${COIN_INLINE_SVG}`, rew15Coins: `+15 ${COIN_INLINE_SVG}`,
         watchAdBtn: "Watch Ad", claimCoinBtn: "Claim Coins",
+        socialTasksGroup: "Featured & Social Tasks",
+        taskUpdatesTitle: "Watch Updates",
+        taskUpdatesSub: "Join our news & promo channel",
+        taskShareTitle: "Share with Friends",
+        taskShareSub: "Send your invite link to a friend or group",
+        startBtn: "Start",
         milestonesGroup: "Today's 10 Reward Stages (Starts at 5 Ads · Stage 10: 200 Spins)",
         adMilestoneName: "Ads Watched Today",
         spinMilestone200Name: "200 Wheel Spins Today",
@@ -1506,7 +2107,10 @@
         refEarnedCoinsLbl: "Coins Earned from Referrals",
         noReferrals: "No referrals recorded yet.",
         topTitle: "Monthly Season Stats (30 Days)", tabTicket: "Tickets", tabInvite: "Invites", tabSpin: "Spins",
-        vipTitle: "👑 VIP Pass (Up to 12h · 2x Coins)",
+        vipHeroTitle: "2x Coins · VIP Membership",
+        vipHeroDesc: "Ads, daily check-in, and coin prizes are doubled. More coins, better rewards!",
+        vipFreeTitle: "🎁 Free VIP by Watching 10 Ads",
+        vipFreeSub: "Watch 10 ads to unlock 12 hours of free VIP",
         coinToTonTitle: "Convert Coins to TON", coinToTonSub: "Min 1,000 Coins · 1,000 Coins = 0.0080 TON",
         tonToCoinTitle: "Convert TON to Coins", tonToCoinSub: "Min 0.0100 TON · 0.0100 TON = 1,000 Coins",
         tonToGemTitle: "Convert TON to Gems (💎)", tonToGemSub: "Min 0.0150 TON · 0.0150 TON = 5 Gems 💎",
@@ -1581,9 +2185,13 @@
         refEarnedCoins: 0,
         ticketsEarned: 0,
         vipUntil: 0,
+        vipFreeAdCount: 0,
         boostUntil: 0,
-        bonusClaimedDay: "",
+        dailyStreakDay: 1,
+        lastDailyClaimDay: "",
         dailyInviteClaimedDay: "",
+        channelTaskClaimed: false,
+        shareTaskClaimedDay: "",
         seasonStart: now,
         dayKey: new Date(now).toISOString().slice(0, 10),
         adsGramToday: 0,
@@ -1614,6 +2222,29 @@
     let autoSpinTimer = null;
     let pointerTickerId = null;
     let pointerSettleTimeout = null;
+
+    function playAdLoadingTransition(onComplete) {
+      const overlay = document.getElementById("ad-loader-overlay");
+      const bar = document.getElementById("ad-loader-bar");
+      if (!overlay || !bar) {
+        if (onComplete) onComplete();
+        return;
+      }
+      bar.style.width = "0%";
+      overlay.classList.add("open");
+      let pct = 0;
+      const stepTimer = setInterval(() => {
+        pct += 12;
+        bar.style.width = `${Math.min(100, pct)}%`;
+        if (pct >= 100) {
+          clearInterval(stepTimer);
+          setTimeout(() => {
+            overlay.classList.remove("open");
+            if (onComplete) onComplete();
+          }, 140);
+        }
+      }, 95);
+    }
 
     function buildWheelLabels() {
       const layer = document.getElementById("wheel-slices-layer");
@@ -1697,9 +2328,15 @@
       render();
     }
 
+    function getYesterdayKey(nowMs) {
+      return new Date(nowMs - DAY_MS).toISOString().slice(0, 10);
+    }
+
     function syncTime() {
       const now = Date.now();
       const todayKey = new Date(now).toISOString().slice(0, 10);
+      const yestKey = getYesterdayKey(now);
+
       if (state.dayKey !== todayKey) {
         state.dayKey = todayKey;
         state.adsGramToday = 0;
@@ -1708,7 +2345,13 @@
         state.pendingAltAdClaim = false;
         state.spinsToday = 0;
         state.claimedMilestones = [];
+
+        // بررسی تداوم دوره ۳۰ روزه ورود روزانه
+        if (state.lastDailyClaimDay && state.lastDailyClaimDay !== yestKey && state.lastDailyClaimDay !== todayKey) {
+          state.dailyStreakDay = 1;
+        }
       }
+
       if (now - state.seasonStart >= SEASON_MS) {
         state.seasonStart = now;
         state.ticketsEarned = 0;
@@ -1731,6 +2374,149 @@
         }
       }
       saveState();
+    }
+
+    /* برگه نیم‌صفحه‌ای پاداش روزانه ۳۰ روزه */
+    function openDailyCheckinModal() {
+      syncTime();
+      renderDailyCheckinSheet();
+      document.getElementById("daily-checkin-modal").classList.add("open");
+    }
+
+    function renderDailyCheckinSheet() {
+      const grid = document.getElementById("ui-daily-grid-30");
+      if (!grid) return;
+
+      const claimedToday = state.lastDailyClaimDay === state.dayKey;
+      const activeDay = Math.min(30, Math.max(1, state.dailyStreakDay || 1));
+      const weekNum = Math.min(4, Math.ceil(activeDay / 7));
+
+      document.getElementById("ui-daily-week-lbl").textContent = `هفته ${weekNum} از ۴`;
+      document.getElementById("ui-daily-day-lbl").textContent = `روز ${activeDay} از ۳۰`;
+
+      grid.innerHTML = MONTHLY_DAILY_REWARDS.map(item => {
+        const isPast = item.day < activeDay || (item.day === activeDay && claimedToday);
+        const isToday = item.day === activeDay && !claimedToday;
+        const isSpecial = item.type !== "coins";
+
+        let icoHtml = COIN_INLINE_SVG;
+        if (item.type === "spins") icoHtml = `<span style="font-size:15px;">🎡</span>`;
+        if (item.type === "gems") icoHtml = `<span style="font-size:15px;">💎</span>`;
+
+        return `
+          <div class="day-cell ${isToday ? "day-today" : ""} ${isPast ? "day-claimed" : ""} ${isSpecial ? "day-milestone" : ""}">
+            <span class="day-num">روز ${item.day}</span>
+            <span class="day-val">${isPast ? "✓" : `+${item.amount}`} ${icoHtml}</span>
+          </div>
+        `;
+      }).join("");
+
+      const todayItem = MONTHLY_DAILY_REWARDS[activeDay - 1] || MONTHLY_DAILY_REWARDS[0];
+      const unitTxt = todayItem.type === "coins" ? "سکه" : todayItem.type === "spins" ? "اسپین" : "الماس";
+      const btn2x = document.getElementById("btn-daily-claim-2x");
+      const btn1x = document.getElementById("btn-daily-claim-1x");
+
+      btn2x.disabled = claimedToday;
+      btn1x.disabled = claimedToday;
+      btn2x.textContent = claimedToday
+        ? "✓ پاداش امروز دریافت شد"
+        : `🎬 تبلیغ ببین و ۲x بگیر (+${todayItem.amount * 2} ${unitTxt})`;
+      btn1x.textContent = claimedToday
+        ? "فردا دوباره سر بزنید"
+        : `دریافت عادی (+${todayItem.amount} ${unitTxt})`;
+    }
+
+    function claimMonthlyDailyBonus(withAd2x) {
+      syncTime();
+      if (state.lastDailyClaimDay === state.dayKey) {
+        showToast("پاداش ورود امروز قبلاً دریافت شده است.");
+        return;
+      }
+
+      const executeReward = () => {
+        const activeDay = Math.min(30, Math.max(1, state.dailyStreakDay || 1));
+        const item = MONTHLY_DAILY_REWARDS[activeDay - 1] || MONTHLY_DAILY_REWARDS[0];
+        const mult = withAd2x ? 2 : 1;
+        const vipCoinMult = item.type === "coins" ? getCoinMult() : 1;
+        const finalAmt = item.amount * mult * vipCoinMult;
+
+        if (item.type === "coins") state.coins += finalAmt;
+        else if (item.type === "spins") state.spins += finalAmt;
+        else if (item.type === "gems") state.gems += finalAmt;
+
+        state.lastDailyClaimDay = state.dayKey;
+        state.dailyStreakDay = activeDay >= 30 ? 1 : activeDay + 1;
+
+        const unitTxt = item.type === "coins" ? "سکه" : item.type === "spins" ? "اسپین" : "الماس 💎";
+        const msg = `روز ${activeDay}: +${finalAmt} ${unitTxt}`;
+        addLog(msg);
+        saveState();
+        render();
+        renderDailyCheckinSheet();
+        showToast(msg);
+      };
+
+      if (withAd2x) {
+        playAdLoadingTransition(executeReward);
+      } else {
+        executeReward();
+      }
+    }
+
+    /* برگه خرید چرخش با استارز تلگرام */
+    function openBuySpinsModal() {
+      const grid = document.getElementById("ui-stars-packs-grid");
+      if (grid) {
+        grid.innerHTML = STARS_SPIN_PACKS.map(p => `
+          <div class="stars-pack-card" onclick="buySpinsWithStars('${p.id}')">
+            ${p.discount ? `<span class="pack-badge">${p.discount}</span>` : ""}
+            <div style="display:flex; justify-content:center; margin-top:4px;">${SPIN_TRANSPARENT_SVG}</div>
+            <div class="pack-spins-amt">${p.spins.toLocaleString("en-US")}</div>
+            <div class="pack-star-pill">${p.stars} ⭐</div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("buy-spins-modal").classList.add("open");
+    }
+
+    function buySpinsWithStars(packId) {
+      const pack = STARS_SPIN_PACKS.find(x => x.id === packId);
+      if (!pack) return;
+
+      // اگر وب‌هوک ربات متصل باشد، صورتحساب واقعی استارز تلگرام باز می‌شود
+      if (BOT_API_ENDPOINT && tg && tg.openInvoice) {
+        fetch(`${BOT_API_ENDPOINT}/create-stars-invoice`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            packId: pack.id,
+            spins: pack.spins,
+            stars: pack.stars,
+            userId: tg.initDataUnsafe?.user?.id || 0
+          })
+        })
+          .then(r => r.json())
+          .then(data => {
+            if (data.invoiceLink) {
+              tg.openInvoice(data.invoiceLink, status => {
+                if (status === "paid") {
+                  state.spins += pack.spins;
+                  const msg = `خرید موفق: +${pack.spins} اسپین (${pack.stars} ⭐)`;
+                  addLog(msg);
+                  saveState();
+                  render();
+                  closeModalById("buy-spins-modal");
+                  showToast(msg);
+                }
+              });
+            }
+          })
+          .catch(() => showToast("خطا در اتصال به درگاه استارز تلگرام"));
+        return;
+      }
+
+      // حالت پیش‌نمایش تا زمان اتصال وب‌هوک ربات
+      showToast(`بسته ${pack.spins} اسپین (${pack.stars} ⭐) آماده اتصال به ربات استارز است.`);
     }
 
     function claimMinedCoins() {
@@ -1768,7 +2554,7 @@
       saveState();
       render();
       showToast(msg);
-      closeInfoModal();
+      closeModalById("info-modal");
     }
 
     function recalcLevel() {
@@ -1997,7 +2783,7 @@
     function triggerDailyInviteWithAd() {
       syncTime();
       if (state.dailyInviteClaimedDay === state.dayKey) return;
-      setTimeout(() => {
+      playAdLoadingTransition(() => {
         state.dailyInviteClaimedDay = state.dayKey;
         state.spins += 1;
         state.coins += 10 * getCoinMult();
@@ -2007,23 +2793,7 @@
         saveState();
         render();
         showToast(msg);
-      }, 600);
-    }
-
-    function claimDailyBonus() {
-      syncTime();
-      if (state.bonusClaimedDay === state.dayKey) {
-        showToast("بونوس امروز قبلاً دریافت شده است.");
-        return;
-      }
-      state.bonusClaimedDay = state.dayKey;
-      state.spins += 2;
-      state.coins += 10 * getCoinMult();
-      const msg = `+۲ اسپین و +${10 * getCoinMult()} سکه`;
-      addLog(msg);
-      saveState();
-      render();
-      showToast(msg);
+      });
     }
 
     function inviteFriendReward() {
@@ -2088,11 +2858,40 @@
 
       if (now < cdUntil) return;
 
-      if (isGram) state.pendingAdGramClaim = true;
-      else state.pendingAltAdClaim = true;
-      saveState();
-      render();
-      showToast("تبلیغ آماده است؛ «برداشت سکه» را بزنید.");
+      playAdLoadingTransition(() => {
+        if (isGram) state.pendingAdGramClaim = true;
+        else state.pendingAltAdClaim = true;
+        saveState();
+        render();
+        showToast("تبلیغ آماده است؛ «برداشت سکه» را بزنید.");
+      });
+    }
+
+    /* اجرای دو تسک جدید تب تسک */
+    function handleSocialTask(kind) {
+      syncTime();
+      if (kind === "channel") {
+        if (state.channelTaskClaimed) return;
+        state.channelTaskClaimed = true;
+        const gained = 20 * getCoinMult();
+        state.coins += gained;
+        const msg = `عضویت کانال: +${gained} سکه`;
+        addLog(msg);
+        saveState();
+        render();
+        showToast(msg);
+      } else if (kind === "share") {
+        if (state.shareTaskClaimedDay === state.dayKey) return;
+        copyInviteLink();
+        state.shareTaskClaimedDay = state.dayKey;
+        const gained = 15 * getCoinMult();
+        state.coins += gained;
+        const msg = `اشتراک‌گذاری با دوستان: +${gained} سکه`;
+        addLog(msg);
+        saveState();
+        render();
+        showToast(msg);
+      }
     }
 
     function claimDailyMilestone(id) {
@@ -2115,12 +2914,34 @@
     function activateVipWithGems() {
       if (state.gems < VIP_GEM_COST) return;
       state.gems -= VIP_GEM_COST;
-      state.vipUntil = Date.now() + VIP_DURATION_MS;
+      state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_DURATION_MS;
       const msg = `VIP 12h (-${VIP_GEM_COST} 💎)`;
       addLog(msg);
       saveState();
       render();
       showToast(msg);
+    }
+
+    /* تماشای ۱۰ تبلیغ برای فعال‌سازی VIP رایگان */
+    function watchAdForVip() {
+      playAdLoadingTransition(() => {
+        state.vipFreeAdCount = (state.vipFreeAdCount || 0) + 1;
+        if (state.vipFreeAdCount >= VIP_FREE_AD_GOAL) {
+          state.vipFreeAdCount = 0;
+          state.vipUntil = Math.max(Date.now(), state.vipUntil) + VIP_DURATION_MS;
+          const msg = "🎉 تبریک! ۱۲ ساعت VIP رایگان فعال شد.";
+          addLog(msg);
+          saveState();
+          render();
+          showToast(msg);
+        } else {
+          const msg = `پیشرفت VIP رایگان: ${state.vipFreeAdCount} از ${VIP_FREE_AD_GOAL}`;
+          addLog(msg);
+          saveState();
+          render();
+          showToast(msg);
+        }
+      });
     }
 
     function stepCoinToTon(delta) {
@@ -2288,12 +3109,13 @@
       document.getElementById("info-modal").classList.add("open");
     }
 
-    function closeInfoModal() {
-      document.getElementById("info-modal").classList.remove("open");
+    function closeModalById(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
     }
 
-    function onModalBackdrop(e) {
-      if (e.target.id === "info-modal") closeInfoModal();
+    function onModalBackdrop(e, id) {
+      if (e.target.id === id) closeModalById(id);
     }
 
     function switchTabByName(name) {
@@ -2323,11 +3145,26 @@
         if (el) el.innerHTML = NAV_ICONS[k];
       });
 
+      const buySpinCardIco = document.getElementById("ui-buy-spin-card-ico");
+      if (buySpinCardIco) buySpinCardIco.innerHTML = SPIN_TRANSPARENT_SVG;
+
+      const modalSpinIco = document.getElementById("ui-modal-spin-ico");
+      if (modalSpinIco) modalSpinIco.innerHTML = SPIN_TRANSPARENT_SVG;
+
+      const vipCrownEl = document.getElementById("ui-vip-crown-art");
+      if (vipCrownEl) vipCrownEl.innerHTML = VIP_CROWN_SVG;
+
       const rew3El = document.getElementById("ui-rew-3coins");
       if (rew3El) rew3El.innerHTML = dict.rew3Coins;
 
       const rew2El = document.getElementById("ui-rew-2coins");
       if (rew2El) rew2El.innerHTML = dict.rew2Coins;
+
+      const rew20El = document.getElementById("ui-rew-20coins");
+      if (rew20El) rew20El.innerHTML = dict.rew20Coins;
+
+      const rew15El = document.getElementById("ui-rew-15coins");
+      if (rew15El) rew15El.innerHTML = dict.rew15Coins;
 
       const refRewValEl = document.getElementById("ui-ref-reward-val");
       if (refRewValEl) refRewValEl.innerHTML = dict.refRewardVal;
@@ -2359,6 +3196,11 @@
       document.getElementById("ui-top-ton").textContent = curTon.toFixed(4);
 
       document.getElementById("ui-live-ticker").textContent = state.logs[0] || `سطح ${state.level} · قدرت ${state.miningPower}`;
+
+      const bonusDot = document.getElementById("daily-bonus-dot");
+      if (bonusDot) {
+        bonusDot.style.display = state.lastDailyClaimDay === state.dayKey ? "none" : "block";
+      }
 
       document.getElementById("ui-level").textContent = state.level;
       const remCycleMs = Math.max(0, DAY_MS - (now - state.miningCycleStart));
@@ -2427,6 +3269,22 @@
         bAlt.disabled = state.altAdsToday >= DAILY_AD_CAP;
       }
 
+      /* وضعیت دو تسک جدید در تب تسک */
+      const btnCh = document.getElementById("btn-task-channel");
+      if (btnCh) {
+        btnCh.textContent = state.channelTaskClaimed ? "✓" : dict.startBtn;
+        btnCh.disabled = state.channelTaskClaimed;
+        btnCh.classList.toggle("claim-ready", !state.channelTaskClaimed);
+      }
+
+      const btnSh = document.getElementById("btn-task-share");
+      const shareDone = state.shareTaskClaimedDay === state.dayKey;
+      if (btnSh) {
+        btnSh.textContent = shareDone ? "✓" : dict.startBtn;
+        btnSh.disabled = shareDone;
+        btnSh.classList.toggle("claim-ready", !shareDone);
+      }
+
       const totalAdsToday = state.adsGramToday + state.altAdsToday;
       const mList = document.getElementById("milestones-tasks-list");
       mList.innerHTML = "";
@@ -2484,13 +3342,22 @@
         <div class="real-stat-line"><span>🥉 ${dict.tabInvite}</span><b>${state.refsCount}</b></div>
       `;
 
+      /* وضعیت VIP و نمودار ۱۰ تبلیغ رایگان */
       const vipHoursLeft = Math.max(0, (state.vipUntil - now) / (60 * 60 * 1000));
       document.getElementById("ui-vip-desc").textContent = isVipActive()
-        ? `${vipHoursLeft.toFixed(1)}h`
-        : `${VIP_GEM_COST} 💎 · 12h`;
+        ? `فعال تا ${vipHoursLeft.toFixed(1)} ساعت دیگر`
+        : `${VIP_GEM_COST} 💎 · ۱۲ ساعت فعال‌سازی فوری`;
       const btnVip = document.getElementById("btn-vip-activate");
-      btnVip.textContent = `${VIP_GEM_COST} 💎`;
+      btnVip.textContent = `فعال‌سازی VIP (${VIP_GEM_COST} 💎)`;
       btnVip.disabled = state.gems < VIP_GEM_COST;
+
+      const vipAdCur = Math.min(VIP_FREE_AD_GOAL, state.vipFreeAdCount || 0);
+      const vipAdPct = Math.round((vipAdCur / VIP_FREE_AD_GOAL) * 100);
+      document.getElementById("ui-vip-free-bar").style.width = `${vipAdPct}%`;
+      document.getElementById("ui-vip-free-count").textContent = `${vipAdCur} / ${VIP_FREE_AD_GOAL}`;
+      document.getElementById("ui-vip-free-pct").textContent = `${vipAdPct}%`;
+      const btnVipFree = document.getElementById("btn-vip-free-ad");
+      if (btnVipFree) btnVipFree.textContent = dict.watchAdBtn;
 
       document.getElementById("ui-me-coins").textContent = state.coins.toLocaleString("en-US");
       document.getElementById("ui-me-gems").textContent = state.gems.toLocaleString("en-US");
@@ -2521,7 +3388,7 @@
       document.getElementById("ui-g2c-coins-out").textContent = (g2cPacks * COINS_PER_5_GEMS).toLocaleString("en-US");
       document.getElementById("btn-g2c").disabled = state.gems < g2cCost;
 
-      const netCashout = Math.max(0, +(curTon - WITHDRAW_FEE_TON)).toFixed(4);
+      const netCashout = Math.max(0, +(curTon - WITHDRAW_FEE_TON).toFixed(4));
       const hasActivity = (state.adsGramToday + state.altAdsToday) >= 1 || state.totalSpinsAllTime >= 5;
       document.getElementById("ui-fee-info").innerHTML = `${dict.withdrawFeeLbl} <b dir="ltr">-${WITHDRAW_FEE_TON.toFixed(4)} TON</b>`;
       document.getElementById("ui-me-cashout").textContent = `${netCashout} TON`;
